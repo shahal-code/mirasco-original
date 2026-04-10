@@ -1,0 +1,70 @@
+import express from 'express';
+import mongoose from 'mongoose';
+import dotenv from 'dotenv';
+import cors from 'cors';
+
+dotenv.config();
+
+const app = express();
+const PORT = process.env.PORT || 5000;
+
+// Middleware
+app.use(cors());
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+
+// Cache-Control Middleware to prevent browser caching of dynamic API data
+app.use((req, res, next) => {
+  res.set('Cache-Control', 'no-store, no-cache, must-revalidate, private');
+  res.set('Pragma', 'no-cache');
+  res.set('Expires', '0');
+  next();
+});
+
+// Database connection
+const connectDB = async () => {
+  try {
+    if (!process.env.MONGODB_URI) {
+      console.warn("MONGODB_URI is not set in environment variables.");
+      return;
+    }
+    await mongoose.connect(process.env.MONGODB_URI);
+    console.log('MongoDB connected');
+  } catch (error) {
+    console.error('MongoDB connection error:', error);
+    process.exit(1);
+  }
+};
+
+connectDB();
+
+// Basic route
+app.get('/', (req, res) => {
+  res.send('Mirasco Event Canvas API is running');
+});
+
+// Import Routes
+import authRoutes from './routes/auth.routes.js';
+import eventRoutes from './routes/event.routes.js';
+import bookingRoutes from './routes/booking.routes.js';
+import settingRoutes from './routes/setting.routes.js';
+import mediaRoutes from './routes/media.routes.js';
+
+app.use('/api/auth', authRoutes);
+app.use('/api/events', eventRoutes);
+app.use('/api/bookings', bookingRoutes);
+app.use('/api/settings', settingRoutes);
+app.use('/api/media', mediaRoutes);
+
+// Global Error Handler
+app.use((err, req, res, next) => {
+  console.error("GLOBAL ERROR CATCH:", err);
+  res.status(500).json({
+    message: err.message || "An unexpected error occurred",
+    error: err
+  });
+});
+
+app.listen(PORT, () => {
+  console.log(`Server running on port ${PORT}`);
+});
