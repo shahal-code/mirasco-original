@@ -1,6 +1,8 @@
 import { motion } from "framer-motion";
+import { useState, useEffect } from "react";
+import api from "../lib/api";
 
-const stats = [
+const defaultStats = [
   { label: "Years of Excellence", value: "12+" },
   { label: "Events Managed", value: "850+" },
   { label: "Luxury Venues", value: "45" },
@@ -8,6 +10,22 @@ const stats = [
 ];
 
 const StatsSection = () => {
+  const [stats, setStats] = useState(defaultStats);
+
+  useEffect(() => {
+    const fetchStats = async () => {
+      try {
+        const response = await api.get('/content/stats');
+        const statsItem = response.data.find((item: any) => item.key === 'home_stats');
+        if (statsItem && statsItem.value && statsItem.value.length > 0) {
+          setStats(statsItem.value);
+        }
+      } catch (error) {
+        console.error("Failed to load stats:", error);
+      }
+    };
+    fetchStats();
+  }, []);
   return (
     <section className="relative bg-background py-24 md:py-32 overflow-hidden border-y border-primary/5">
       <div className="absolute inset-0 bg-radial-gold opacity-5" />

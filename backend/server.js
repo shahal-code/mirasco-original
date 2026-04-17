@@ -57,8 +57,8 @@ app.use((req, res, next) => {
   res.set('Expires', '0');
   next();
 });
+
 import Admin from './models/Admin.model.js';
-import Setting from './models/Setting.model.js';
 const seedAdmin = async () => {
   try {
     const adminCount = await Admin.countDocuments();
@@ -75,23 +75,6 @@ const seedAdmin = async () => {
   }
 };
 
-const seedSettings = async () => {
-  try {
-    const settingsCount = await Setting.countDocuments();
-    if (settingsCount === 0) {
-      console.log('No settings found, initializing default WhatsApp configuration...');
-      await Setting.create({
-        whatsappNumber: '8848739685',
-        whatsappCountryCode: '91',
-        whatsappMessageTemplate: 'Hello Mirasco Events, I am interested in your services for my event.'
-      });
-      console.log('Default settings seeded.');
-    }
-  } catch (err) {
-    console.error('Error seeding settings:', err);
-  }
-};
-
 const connectDB = async () => {
   try {
     if (!process.env.MONGODB_URI) {
@@ -101,7 +84,6 @@ const connectDB = async () => {
     await mongoose.connect(process.env.MONGODB_URI);
     console.log('MongoDB connected');
     await seedAdmin();
-    await seedSettings();
   } catch (error) {
     console.error('MongoDB connection error:', error);
     process.exit(1);
@@ -126,12 +108,20 @@ import eventRoutes from './routes/event.routes.js';
 import bookingRoutes from './routes/booking.routes.js';
 import settingRoutes from './routes/setting.routes.js';
 import mediaRoutes from './routes/media.routes.js';
+import serviceRoutes from './routes/service.routes.js';
+import testimonialRoutes from './routes/testimonial.routes.js';
+import siteContentRoutes from './routes/siteContent.routes.js';
+import reelRoutes from './routes/reel.routes.js';
 
 app.use('/api/auth', authRoutes);
 app.use('/api/events', eventRoutes);
 app.use('/api/bookings', bookingRoutes);
 app.use('/api/settings', settingRoutes);
 app.use('/api/media', mediaRoutes);
+app.use('/api/services', serviceRoutes);
+app.use('/api/testimonials', testimonialRoutes);
+app.use('/api/content', siteContentRoutes);
+app.use('/api/reels', reelRoutes);
 
 // Global Error Handler
 app.use((err, req, res, next) => {
@@ -144,7 +134,7 @@ app.use((err, req, res, next) => {
 
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
-  
+
   // self-pinging to keep Render free tier awake
   const url = `https://mirasco-original.onrender.com/health`;
   setInterval(async () => {

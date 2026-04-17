@@ -32,8 +32,8 @@ const BookingSection = ({ isModal = false }: { isModal?: boolean }) => {
         {!isModal && (
           <div className="flex flex-col items-center text-center mb-20 md:mb-32">
             <motion.p
-              initial={{ opacity: 0, tracking: "0.1em" }}
-              whileInView={{ opacity: 1, tracking: "0.8em" }}
+              initial={{ opacity: 0, letterSpacing: "0.1em" }}
+              whileInView={{ opacity: 1, letterSpacing: "0.8em" }}
               viewport={{ once: true }}
               className="mb-8 font-body text-xs uppercase text-primary font-bold"
             >

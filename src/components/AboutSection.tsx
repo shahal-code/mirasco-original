@@ -1,6 +1,25 @@
 import { motion } from "framer-motion";
+import { useState, useEffect } from "react";
+import api from "../lib/api";
 
 const AboutSection = () => {
+  const [headline, setHeadline] = useState("Mastering the Cinematic Stage.");
+  const [description, setDescription] = useState("At Mirasco Events, we define the intersection of world-class architecture and advanced production.");
+
+  useEffect(() => {
+    const fetchAbout = async () => {
+      try {
+        const response = await api.get('/content/about');
+        const headlineItem = response.data.find((item: any) => item.key === 'about_headline');
+        const descItem = response.data.find((item: any) => item.key === 'about_description');
+        if (headlineItem) setHeadline(headlineItem.value);
+        if (descItem) setDescription(descItem.value);
+      } catch (error) {
+        console.error("Failed to load about content:", error);
+      }
+    };
+    fetchAbout();
+  }, []);
   return (
     <section id="about" className="relative bg-background py-24 md:py-40 overflow-hidden">
       <div className="mx-auto max-w-7xl px-6">
@@ -45,7 +64,11 @@ const AboutSection = () => {
             >
               <p className="font-body text-xs uppercase tracking-[0.5em] text-primary mb-8 font-bold">The Mirasco Legacy</p>
               <h2 className="font-display text-5xl md:text-9xl font-light italic leading-[0.9] text-foreground mb-10 tracking-tighter">
-                Mastering the <span className="text-gradient-gold block font-bold not-italic font-display">Cinematic</span> Stage.
+                {headline.split(' ').map((word, i) => (
+                   word.toLowerCase() === 'cinematic' 
+                   ? <span key={i} className="text-gradient-gold block font-bold not-italic font-display">{word} </span>
+                   : <span key={i}>{word} </span>
+                ))}
               </h2>
             </motion.div>
 
@@ -56,7 +79,7 @@ const AboutSection = () => {
               viewport={{ once: true }}
               className="font-body text-xl text-muted-foreground leading-relaxed md:text-2xl italic opacity-80"
             >
-              "At Mirasco Events, we define the intersection of world-class architecture and advanced production."
+              "{description}"
             </motion.p>
 
             <motion.div

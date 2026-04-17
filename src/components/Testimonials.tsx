@@ -1,7 +1,9 @@
 import { motion } from "framer-motion";
 import { Quote } from "lucide-react";
+import { useState, useEffect } from "react";
+import api from "../lib/api";
 
-const testimonials = [
+const defaultTestimonials = [
   {
     quote: "Mirasco didn't just plan our wedding; they choreographed a masterpiece. Every detail, from the grand stage to the intimate lighting, was a reflection of our vision but elevated to a level of luxury we hadn't even imagined.",
     author: "Aditya & Sneha",
@@ -20,6 +22,21 @@ const testimonials = [
 ];
 
 const Testimonials = () => {
+  const [testimonials, setTestimonials] = useState(defaultTestimonials);
+
+  useEffect(() => {
+    const fetchTestimonials = async () => {
+      try {
+        const response = await api.get('/testimonials');
+        if (response.data && response.data.length > 0) {
+          setTestimonials(response.data);
+        }
+      } catch (error) {
+        console.error("Failed to load testimonials:", error);
+      }
+    };
+    fetchTestimonials();
+  }, []);
   return (
     <section className="relative bg-background py-24 md:py-48 overflow-hidden border-t border-primary/5">
       <div className="absolute inset-0 bg-radial-gold opacity-5" />

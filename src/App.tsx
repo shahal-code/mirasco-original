@@ -3,14 +3,14 @@ import { BrowserRouter, Route, Routes, Navigate } from "react-router-dom";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import Index from "./pages/Index.tsx";
-import About from "./pages/About.tsx";
-import Stages from "./pages/Stages.tsx";
-import Sound from "./pages/Sound.tsx";
-import Lights from "./pages/Lights.tsx";
-import Contact from "./pages/Contact.tsx";
-import ProductionDetails from "./pages/ProductionDetails.tsx";
-import Maintenance from "./pages/Maintenance.tsx";
+import Index from "./pages/Index";
+import About from "./pages/About";
+import Stages from "./pages/Stages";
+import Sound from "./pages/Sound";
+import Lights from "./pages/Lights";
+import Contact from "./pages/Contact";
+import ProductionDetails from "./pages/ProductionDetails";
+import Maintenance from "./pages/Maintenance";
 import NotFound from "./pages/NotFound.tsx";
 import ScrollToTop from "./components/ScrollToTop";
 
@@ -22,6 +22,10 @@ import MediaUpload from "./pages/admin/MediaUpload";
 import ShowcaseControl from "./pages/admin/ShowcaseControl";
 import Bookings from "./pages/admin/Bookings";
 import Settings from "./pages/admin/Settings";
+import ManageHome from "./pages/admin/ManageHome.tsx";
+import ManageServices from "./pages/admin/ManageServices.tsx";
+import ManageTestimonials from "./pages/admin/ManageTestimonials.tsx";
+import ManageReels from "./pages/admin/ManageReels.tsx";
 
 const queryClient = new QueryClient();
 
@@ -54,6 +58,10 @@ const App = () => (
             <Route path="showcase" element={<ShowcaseControl />} />
             <Route path="bookings" element={<Bookings />} />
             <Route path="settings" element={<Settings />} />
+            <Route path="home" element={<ManageHome />} />
+            <Route path="services" element={<ManageServices />} />
+            <Route path="testimonials" element={<ManageTestimonials />} />
+            <Route path="reels" element={<ManageReels />} />
           </Route>
 
           <Route path="*" element={<NotFound />} />

@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, Play } from "lucide-react";
 import { Link } from "react-router-dom";
+import api from "../lib/api";
 import weddingImg from "@/assets/services/wedding.png";
 import corporateImg from "@/assets/services/corporate.png";
 import cateringImg from "@/assets/services/catering.png";
@@ -18,8 +19,23 @@ const slides = [
 
 const HeroSection = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [headline, setHeadline] = useState("The Art of Cinematic Event Production.");
+  const [subheadline, setSubheadline] = useState("Elite Stages, Sound & Lights in Kozichena");
 
   useEffect(() => {
+    const fetchHero = async () => {
+      try {
+        const response = await api.get('/content/hero');
+        const headlineItem = response.data.find((item: any) => item.key === 'hero_headline');
+        const subheadlineItem = response.data.find((item: any) => item.key === 'hero_subheadline');
+        if (headlineItem) setHeadline(headlineItem.value);
+        if (subheadlineItem) setSubheadline(subheadlineItem.value);
+      } catch (error) {
+        console.error("Failed to load hero content:", error);
+      }
+    };
+    fetchHero();
+
     const timer = setInterval(() => {
       setCurrentIndex((prev) => (prev + 1) % slides.length);
     }, 4000); // 4 seconds for a more professional pace
@@ -66,28 +82,17 @@ const HeroSection = () => {
             transition={{ delay: 0.5, duration: 1 }}
             className="font-body text-xs md:text-sm uppercase text-primary font-bold"
           >
-            Elite Stages, Sound & Lights in Kozichena
+            {subheadline}
           </motion.p>
           
           <div className="overflow-hidden">
             <motion.h1
-              initial={{ y: "100%" }}
-              animate={{ y: 0 }}
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.8, duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
-              className="font-display text-5xl md:text-9xl font-light italic text-white leading-tight"
+              className="font-display text-4xl md:text-8xl font-black text-white uppercase tracking-tighter leading-tight"
             >
-              The Art of <span className="text-gradient-gold block md:inline font-bold not-italic font-display">Cinematic</span>
-            </motion.h1>
-          </div>
-
-          <div className="overflow-hidden -mt-4 md:-mt-8">
-            <motion.h1
-              initial={{ y: "100%" }}
-              animate={{ y: 0 }}
-              transition={{ delay: 1.1, duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
-              className="font-display text-4xl md:text-8xl font-bold text-white uppercase tracking-tighter"
-            >
-              Event Production.
+              {headline}
             </motion.h1>
           </div>
 

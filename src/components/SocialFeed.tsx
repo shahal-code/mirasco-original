@@ -1,17 +1,66 @@
 import { motion } from "framer-motion";
-import { Instagram, Play } from "lucide-react";
+import { Instagram, ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { useState, useEffect, useRef } from "react";
+import api from "../lib/api";
 
-const reels = [
-  { id: 1, image: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?q=80&w=2069&auto=format&fit=crop" },
-  { id: 2, image: "https://images.unsplash.com/photo-1469334031218-e382a71b716b?q=80&w=2070&auto=format&fit=crop" },
-  { id: 3, image: "https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?q=80&w=2070&auto=format&fit=crop" },
-];
+interface ReelData {
+  _id: string;
+  title: string;
+  videoUrl: string;
+}
 
 const SocialFeed = () => {
+  const [reels, setReels] = useState<ReelData[]>([]);
+  const [loading, setLoading] = useState(true);
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const fetchReels = async () => {
+      try {
+        const response = await api.get('/reels');
+        setReels(response.data);
+      } catch (error) {
+        console.error("Failed to load reels:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchReels();
+  }, []);
+
+  // Instagram Embed Script Management
+  useEffect(() => {
+    if (reels.length > 0) {
+      // Remove any existing script to ensure a fresh reload
+      const existingScript = document.getElementById('instagram-embed-script');
+      if (existingScript) existingScript.remove();
+
+      const script = document.createElement('script');
+      script.id = 'instagram-embed-script';
+      script.src = "https://www.instagram.com/embed.js";
+      script.async = true;
+      document.body.appendChild(script);
+
+      // Trigger re-process if the script is already loaded
+      if ((window as any).instgrm) {
+        (window as any).instgrm.Embeds.process();
+      }
+    }
+  }, [reels]);
+
+  const scroll = (direction: 'left' | 'right') => {
+    if (scrollContainerRef.current) {
+      const { scrollLeft, clientWidth } = scrollContainerRef.current;
+      const scrollAmount = clientWidth * 0.8;
+      const scrollTo = direction === 'left' ? scrollLeft - scrollAmount : scrollLeft + scrollAmount;
+      scrollContainerRef.current.scrollTo({ left: scrollTo, behavior: 'smooth' });
+    }
+  };
+
   return (
-    <section className="relative bg-background py-24 md:py-48 overflow-hidden will-change-transform">
+    <section id="social" className="relative bg-[#FAFAFA] py-24 md:py-32 overflow-hidden">
       <div className="mx-auto max-w-7xl px-6 relative z-10">
-        <div className="mb-20 text-center">
+        <div className="mb-16 text-center">
           <motion.div
             initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -19,9 +68,9 @@ const SocialFeed = () => {
             viewport={{ once: true }}
             className="flex items-center justify-center gap-4 mb-4"
           >
-            <div className="h-[1px] w-12 bg-primary/30" />
-            <p className="font-body text-[10px] uppercase tracking-[0.4em] text-muted-foreground">Social Stories</p>
-            <div className="h-[1px] w-12 bg-primary/30" />
+            <div className="h-[1px] w-12 bg-[#800020]/30" />
+            <p className="font-body text-[10px] uppercase tracking-[0.4em] text-[#800020]">Social Stories</p>
+            <div className="h-[1px] w-12 bg-[#800020]/30" />
           </motion.div>
 
           <motion.h2
@@ -29,9 +78,9 @@ const SocialFeed = () => {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2, duration: 1 }}
             viewport={{ once: true }}
-            className="font-display text-4xl md:text-8xl leading-none mb-8"
+            className="font-display text-4xl md:text-7xl leading-none mb-8 text-[#5C4033]"
           >
-            <span className="italic text-primary">REELS</span> <span className="font-light italic">&</span> <span className="font-bold text-foreground">HIGHLIGHTS</span>
+            <span className="italic font-light">REELS</span> <span className="font-light italic">&</span> <span className="font-bold text-[#D4AF37]">HIGHLIGHTS</span>
           </motion.h2>
 
           <motion.p
@@ -39,75 +88,81 @@ const SocialFeed = () => {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.4, duration: 0.8 }}
             viewport={{ once: true }}
-            className="font-body text-muted-foreground text-sm md:text-base max-w-2xl mx-auto leading-relaxed italic opacity-70"
+            className="font-body text-[#5C4033]/70 text-sm md:text-base max-w-2xl mx-auto leading-relaxed italic"
           >
             Step inside the world of Mirasco through our latest cinematic highlights on Instagram.
           </motion.p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {reels.map((reel, i) => (
+        {/* Scroll Controls */}
+        <div className="flex justify-end gap-4 mb-8">
+          <button 
+            onClick={() => scroll('left')}
+            className="p-3 rounded-full border border-[#D4AF37]/20 hover:border-[#D4AF37] text-[#D4AF37] transition-all bg-white/50 backdrop-blur-md"
+          >
+            <ChevronLeft size={24} />
+          </button>
+          <button 
+            onClick={() => scroll('right')}
+            className="p-3 rounded-full border border-[#D4AF37]/20 hover:border-[#D4AF37] text-[#D4AF37] transition-all bg-white/50 backdrop-blur-md"
+          >
+            <ChevronRight size={24} />
+          </button>
+        </div>
+
+        {/* Reels Horizontal Scroll (Fiesta Style) */}
+        <div 
+          ref={scrollContainerRef}
+          className="flex gap-8 md:gap-12 overflow-x-auto pb-12 snap-x snap-mandatory no-scrollbar scroll-smooth"
+          style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+        >
+          {loading ? (
+             [1,2,3,4].map(i => (
+              <div key={i} className="flex-none w-[320px] h-[550px] bg-gray-100 animate-pulse rounded-lg" />
+             ))
+          ) : reels.map((reel, index) => (
             <motion.div
-              key={reel.id}
-              initial={{ opacity: 0, scale: 0.95 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              transition={{ delay: i * 0.1, duration: 0.8 }}
+              key={reel._id}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ delay: index * 0.1, duration: 0.8 }}
               viewport={{ once: true }}
-              className="group relative aspect-[9/16] bg-black/40 rounded-3xl overflow-hidden shadow-2xl border border-primary/10 will-change-transform"
+              className="flex-none w-[300px] md:w-[350px] flex flex-col items-center snap-center"
             >
-              <img
-                src={reel.image}
-                loading="lazy"
-                decoding="async"
-                className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
-                alt="Instagram reel"
-              />
-              <div className="absolute inset-0 bg-black/20 group-hover:bg-black/60 transition-colors" />
-
-              {/* Fake Instagram Header */}
-              <div className="absolute top-0 left-0 right-0 p-6 flex items-center justify-between bg-gradient-to-b from-black/80 to-transparent">
-                <div className="flex items-center gap-3">
-                  <div className="h-10 w-10 rounded-full border border-primary/30 bg-primary/20 flex items-center justify-center overflow-hidden">
-                    <span className="text-xs text-white font-bold tracking-tighter">MES</span>
-                  </div>
-                  <div>
-                    <p className="text-white text-xs font-bold font-display tracking-tight">mirasco_events</p>
-                    <p className="text-white/60 text-[8px] uppercase tracking-widest font-body">Original Audio</p>
-                  </div>
-                </div>
-                <a
-                  href="https://www.instagram.com/mirasco_events"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="bg-primary text-black text-[10px] uppercase font-bold px-4 py-1.5 rounded-lg shadow-lg hover:bg-white transition-colors"
+              <div className="w-full bg-white rounded-lg shadow-sm overflow-hidden min-h-[500px]">
+                <blockquote 
+                  className="instagram-media" 
+                  data-instgrm-permalink={reel.videoUrl} 
+                  data-instgrm-version="14"
+                  style={{ background:'#FFF', border:'0', margin: '0', padding:'0', width:'100%'}}
                 >
-                  View profile
+                </blockquote>
+              </div>
+
+              <div className="mt-8 text-center space-y-3">
+                <h3 className="text-[#5C4033] font-display text-lg uppercase tracking-widest font-bold">
+                  {reel.title || "Cinematic Magic"}
+                </h3>
+                <a 
+                  href={reel.videoUrl} 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-[#D4AF37] font-body text-[10px] uppercase tracking-[0.3em] font-bold hover:text-[#B8860B] transition-colors group"
+                >
+                  Watch on Instagram <ArrowRight size={12} className="group-hover:translate-x-1 transition-transform" />
                 </a>
-              </div>
-
-              {/* Center Play Button Overlay */}
-              <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                <div className="h-20 w-20 rounded-full bg-primary/20 backdrop-blur-xl flex items-center justify-center border border-primary/40">
-                  <Play className="text-primary fill-primary ml-1" size={32} />
-                </div>
-              </div>
-
-              {/* Bottom Decoration */}
-              <div className="absolute bottom-6 left-6 flex items-center gap-3 text-white/50">
-                <Instagram size={18} strokeWidth={1} />
-                <span className="text-[10px] font-body tracking-[0.2em] uppercase font-bold">mirasco_events</span>
               </div>
             </motion.div>
           ))}
         </div>
 
-        <div className="mt-20 text-center">
+        <div className="mt-24 text-center">
           <motion.a
             href="https://www.instagram.com/mirasco_events"
             target="_blank"
             rel="noopener noreferrer"
             whileHover={{ scale: 1.05 }}
-            className="inline-flex items-center gap-4 bg-primary text-black px-10 py-5 rounded-full font-body text-[10px] uppercase tracking-[0.3em] font-bold hover:bg-white transition-all shadow-2xl"
+            className="inline-flex items-center gap-4 bg-[#D4AF37] text-white px-10 py-5 rounded-full font-body text-[10px] uppercase tracking-[0.3em] font-bold hover:bg-[#B8860B] transition-all shadow-xl"
           >
             <Instagram size={20} />
             Follow on Instagram

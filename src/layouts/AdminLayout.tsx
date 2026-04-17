@@ -34,6 +34,10 @@ export default function AdminLayout() {
 
   const navItems = [
     { name: 'Dashboard', path: '/admin/dashboard', icon: LayoutDashboard },
+    { name: 'Home Content', path: '/admin/home', icon: LayoutDashboard },
+    { name: 'Services', path: '/admin/services', icon: ImageIcon },
+    { name: 'Testimonials', path: '/admin/testimonials', icon: Grid },
+    { name: 'Social Reels', path: '/admin/reels', icon: ImageIcon },
     { name: 'Events', path: '/admin/events', icon: Calendar },
     { name: 'Media Upload', path: '/admin/media', icon: ImageIcon },
     { name: 'Showcase Control', path: '/admin/showcase', icon: Grid },

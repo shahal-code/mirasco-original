@@ -1,6 +1,8 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { Mic2, Sparkles, Sliders, Zap } from "lucide-react";
+import { useState, useEffect } from "react";
+import api from "../lib/api";
 
 const features = [
   {
@@ -26,6 +28,26 @@ const features = [
 ];
 
 const ProductionSection = () => {
+  const [headline, setHeadline] = useState("Production & SFX Mastery");
+  const [description, setDescription] = useState("Impactful soundscapes and breathtaking effects that define the atmosphere of every grand milestone.");
+  const [image, setImage] = useState("https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?q=80&w=2070&auto=format&fit=crop");
+
+  useEffect(() => {
+    const fetchProduction = async () => {
+      try {
+        const response = await api.get('/content/production');
+        const headlineItem = response.data.find((item: any) => item.key === 'production_headline');
+        const descItem = response.data.find((item: any) => item.key === 'production_description');
+        const imageItem = response.data.find((item: any) => item.key === 'production_main_image');
+        if (headlineItem) setHeadline(headlineItem.value);
+        if (descItem) setDescription(descItem.value);
+        if (imageItem) setImage(imageItem.value);
+      } catch (error) {
+        console.error("Failed to load production content:", error);
+      }
+    };
+    fetchProduction();
+  }, []);
   return (
     <section className="relative bg-black py-24 md:py-48 overflow-hidden text-white">
       <div className="absolute inset-0 bg-radial-gold opacity-10" />
@@ -42,7 +64,7 @@ const ProductionSection = () => {
               className="relative aspect-[4/5] rounded-3xl overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.5)] border border-white/10"
             >
               <img 
-                src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?q=80&w=2070&auto=format&fit=crop" 
+                src={image} 
                 alt="Mirasco SFX & Audio Setup" 
                 className="h-full w-full object-cover grayscale-[0.2] hover:grayscale-0 transition-all duration-1000"
               />
@@ -71,11 +93,10 @@ const ProductionSection = () => {
                 <p className="font-body text-xs uppercase tracking-[0.5em] text-primary">Technical Excellence</p>
               </div>
               <h2 className="font-display text-5xl md:text-8xl font-light italic leading-tight mb-8">
-                Production <span className="text-primary font-bold not-italic font-display">&</span> <br /> 
-                <span className="font-bold not-italic">SFX Mastery</span>
+                {headline}
               </h2>
               <p className="font-body text-white/60 text-lg leading-relaxed max-w-xl italic mb-10">
-                "Impactful soundscapes and breathtaking effects that define the atmosphere of every grand milestone."
+                "{description}"
               </p>
               
               <Link

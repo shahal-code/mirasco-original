@@ -1,13 +1,9 @@
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
-import weddingImg from "@/assets/services/wedding.png";
-import corporateImg from "@/assets/services/corporate.png";
-import privateImg from "@/assets/services/private.png";
-import cateringImg from "@/assets/services/catering.png";
-import designImg from "@/assets/services/design.png";
-import photographyImg from "@/assets/services/photography.png";
+import { useState, useEffect } from "react";
+import api from "../lib/api";
 
-const services = [
+const defaultServices = [
   {
     image: "https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=2070&auto=format&fit=crop",
     title: "Cinematic Stages",
@@ -29,6 +25,27 @@ const services = [
 ];
 
 const ServicesSection = () => {
+  const [services, setServices] = useState<any[]>(defaultServices);
+
+  useEffect(() => {
+    const fetchServices = async () => {
+      try {
+        const response = await api.get('/services');
+        if (response.data && response.data.length > 0) {
+          const mappedServices = response.data.map((s: any) => ({
+            image: s.image.url,
+            title: s.title,
+            desc: s.description,
+            tag: s.tag
+          }));
+          setServices(mappedServices);
+        }
+      } catch (error) {
+        console.error("Failed to load services:", error);
+      }
+    };
+    fetchServices();
+  }, []);
   return (
     <section className="relative overflow-hidden bg-background py-24 md:py-40 will-change-transform">
       <div className="absolute inset-0 bg-radial-gold opacity-5" />
