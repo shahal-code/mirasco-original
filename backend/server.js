@@ -4,8 +4,6 @@ import dotenv from 'dotenv';
 import cors from 'cors';
 import helmet from 'helmet';
 import rateLimit from 'express-rate-limit';
-import mongoSanitize from 'express-mongo-sanitize';
-import xss from 'xss-clean';
 
 dotenv.config();
 
@@ -14,8 +12,6 @@ const PORT = process.env.PORT || 5000;
 
 // Security Shields
 app.use(helmet()); // Sets security headers
-app.use(mongoSanitize()); // Prevents NoSQL Injection
-app.use(xss()); // Prevents XSS attacks
 
 // Rate Limiting (Prevents Brute-Force trials on login)
 const loginLimiter = rateLimit({
