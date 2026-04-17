@@ -16,6 +16,15 @@ export const getSettings = async (req, res) => {
 export const updateSettings = async (req, res) => {
   try {
     const { whatsappNumber, whatsappCountryCode, whatsappMessageTemplate } = req.body;
+    
+    // Validation
+    if (whatsappNumber && !/^\d+$/.test(whatsappNumber.replace(/\s/g, ''))) {
+      return res.status(400).json({ message: 'WhatsApp number must contain only digits' });
+    }
+    if (whatsappNumber && (whatsappNumber.length < 7 || whatsappNumber.length > 15)) {
+      return res.status(400).json({ message: 'Invalid WhatsApp number length' });
+    }
+
     let settings = await Setting.findOne();
     
     if (!settings) {

@@ -27,6 +27,7 @@ export default function Settings() {
   const [settings, setSettings] = useState({ whatsappNumber: '', whatsappCountryCode: '91', whatsappMessageTemplate: '' });
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [error, setError] = useState('');
   const [showCountryModal, setShowCountryModal] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
 
@@ -46,6 +47,23 @@ export default function Settings() {
 
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
+    
+    // Validation
+    const cleanNumber = settings.whatsappNumber.replace(/\s/g, '');
+    if (!cleanNumber) {
+      setError('Phone number is required');
+      return;
+    }
+    if (!/^\d+$/.test(cleanNumber)) {
+      setError('Phone number must contain only digits');
+      return;
+    }
+    if (cleanNumber.length < 7 || cleanNumber.length > 15) {
+      setError('Phone number must be between 7 and 15 digits');
+      return;
+    }
+
+    setError('');
     setSaving(true);
     try {
       await api.put('/settings', settings);
@@ -96,10 +114,11 @@ export default function Settings() {
                 <input 
                   type="text" 
                   value={settings.whatsappNumber} 
-                  onChange={e => setSettings({...settings, whatsappNumber: e.target.value})}
+                  onChange={e => {setSettings({...settings, whatsappNumber: e.target.value}); setError('')}}
                   placeholder="e.g. 501234567" 
-                  className="w-full bg-gray-950 border border-gray-800 rounded-lg p-3 text-white focus:border-teal-500 focus:ring-1 focus:ring-teal-500 transition-all outline-none" 
+                  className={`w-full bg-gray-950 border ${error ? 'border-red-500' : 'border-gray-800'} rounded-lg p-3 text-white focus:border-teal-500 focus:ring-1 focus:ring-teal-500 transition-all outline-none`} 
                 />
+                {error && <p className="text-red-500 text-xs mt-1 ml-1">{error}</p>}
               </div>
             </div>
 

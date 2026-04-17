@@ -20,6 +20,7 @@ export default function ManageEvents() {
     mediaUrl: '',
     displaySection: 'portfolio'
   });
+  const [formErrors, setFormErrors] = useState({ title: '', description: '', media: '' });
 
   const fetchEvents = async () => {
     try {
@@ -56,8 +57,33 @@ export default function ManageEvents() {
     }
   };
 
+  const validateForm = () => {
+    let isValid = true;
+    const errors = { title: '', description: '', media: '' };
+
+    if (!formData.title || formData.title.trim().length < 3) {
+      errors.title = 'Title must be at least 3 characters long';
+      isValid = false;
+    }
+
+    if (!formData.description || formData.description.trim().length < 10) {
+      errors.description = 'Description must be at least 10 characters long';
+      isValid = false;
+    }
+
+    if (!formData.mediaUrl) {
+      errors.media = 'Please upload an image or video';
+      isValid = false;
+    }
+
+    setFormErrors(errors);
+    return isValid;
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!validateForm()) return;
+    
     try {
       const payload = {
         title: formData.title,
@@ -94,6 +120,7 @@ export default function ManageEvents() {
   };
 
   const openEditModal = (event: any) => {
+    setFormErrors({ title: '', description: '', media: '' });
     setEditingEvent(event);
     setFormData({
       title: event.title,
@@ -106,6 +133,7 @@ export default function ManageEvents() {
   };
 
   const openNewModal = () => {
+    setFormErrors({ title: '', description: '', media: '' });
     setEditingEvent(null);
     setFormData({ title: '', description: '', category: 'Wedding', displaySection: 'portfolio', mediaUrl: '' });
     setIsModalOpen(true);
@@ -231,7 +259,8 @@ export default function ManageEvents() {
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <label className="block text-sm font-medium text-gray-400 mb-1">Title</label>
-                  <input required type="text" value={formData.title} onChange={e => setFormData({...formData, title: e.target.value})} className="w-full bg-gray-950 border border-gray-800 rounded p-2 text-white" />
+                  <input type="text" value={formData.title} onChange={e => {setFormData({...formData, title: e.target.value}); setFormErrors({...formErrors, title: ''})}} className={`w-full bg-gray-950 border ${formErrors.title ? 'border-red-500' : 'border-gray-800'} rounded p-2 text-white`} />
+                  {formErrors.title && <p className="text-red-500 text-[10px] mt-1">{formErrors.title}</p>}
                 </div>
                 <div>
                     <label className="block text-sm font-medium text-gray-400 mb-1">Display Section</label>
@@ -255,9 +284,10 @@ export default function ManageEvents() {
                 <div>
                     <label className="block text-sm font-medium text-gray-400 mb-1">Upload Media</label>
                     <div className="flex items-center space-x-3">
-                        <input type="file" onChange={handleFileUpload} accept="image/*,video/*" disabled={uploadingMedia} className="block w-full text-xs text-gray-400 file:mr-2 file:py-1 file:px-2 file:rounded file:border-0 file:text-xs file:font-semibold file:bg-gray-800 file:text-teal-400 hover:file:bg-gray-700" />
+                        <input type="file" onChange={(e) => {handleFileUpload(e); setFormErrors({...formErrors, media: ''})}} accept="image/*,video/*" disabled={uploadingMedia} className="block w-full text-xs text-gray-400 file:mr-2 file:py-1 file:px-2 file:rounded file:border-0 file:text-xs file:font-semibold file:bg-gray-800 file:text-teal-400 hover:file:bg-gray-700" />
                         {uploadingMedia && <Loader2 className="animate-spin text-teal-400" size={16} />}
                     </div>
+                    {formErrors.media && <p className="text-red-500 text-[10px] mt-1">{formErrors.media}</p>}
                 </div>
               </div>
 
@@ -269,7 +299,8 @@ export default function ManageEvents() {
 
               <div>
                 <label className="block text-sm font-medium text-gray-400 mb-1">Description</label>
-                <textarea required rows={3} value={formData.description} onChange={e => setFormData({...formData, description: e.target.value})} className="w-full bg-gray-950 border border-gray-800 rounded p-2 text-white resize-none" />
+                <textarea rows={3} value={formData.description} onChange={e => {setFormData({...formData, description: e.target.value}); setFormErrors({...formErrors, description: ''})}} className={`w-full bg-gray-950 border ${formErrors.description ? 'border-red-500' : 'border-gray-800'} rounded p-2 text-white resize-none`} />
+                {formErrors.description && <p className="text-red-500 text-[10px] mt-1">{formErrors.description}</p>}
               </div>
 
               <div className="flex justify-end space-x-3 pt-4 border-t border-gray-800 font-medium">

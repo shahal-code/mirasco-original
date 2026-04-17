@@ -17,6 +17,7 @@ export default function Login() {
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [errors, setErrors] = useState({ email: '', password: '' });
   const [isLoading, setIsLoading] = useState(false);
   const navigate = useNavigate();
 
@@ -33,14 +34,39 @@ export default function Login() {
     }
   }
 
+  const validate = () => {
+    let isValid = true;
+    const newErrors = { email: '', password: '' };
+
+    if (!email) {
+      newErrors.email = 'Email is required';
+      isValid = false;
+    } else if (!/\S+@\S+\.\S+/.test(email)) {
+      newErrors.email = 'Please enter a valid email address';
+      isValid = false;
+    }
+
+    if (!password) {
+      newErrors.password = 'Password is required';
+      isValid = false;
+    } else if (password.length < 5) {
+      newErrors.password = 'Password must be at least 5 characters long';
+      isValid = false;
+    }
+
+    setErrors(newErrors);
+    return isValid;
+  };
+
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!validate()) return;
+    
     setIsLoading(true);
     try {
       const response = await api.post('/auth/login', { email, password });
       localStorage.setItem('adminInfo', JSON.stringify(response.data));
       toast.success('Logged in successfully');
-      // replace: true prevents pushing the login page into the browser history stack
       navigate('/admin/dashboard', { replace: true });
     } catch (error: any) {
       toast.error(error.response?.data?.message || 'Login failed');
@@ -75,11 +101,11 @@ export default function Login() {
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full pl-10 pr-4 py-3 bg-gray-950/50 border border-gray-800 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent transition-all"
+                className={`w-full pl-10 pr-4 py-3 bg-gray-950/50 border ${errors.email ? 'border-red-500' : 'border-gray-800'} rounded-xl text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent transition-all`}
                 placeholder="admin@mirasco.com"
-                required
               />
             </div>
+            {errors.email && <p className="text-red-500 text-xs mt-1 ml-1">{errors.email}</p>}
           </div>
 
           <div className="space-y-2">
@@ -92,11 +118,11 @@ export default function Login() {
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full pl-10 pr-4 py-3 bg-gray-950/50 border border-gray-800 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent transition-all"
+                className={`w-full pl-10 pr-4 py-3 bg-gray-950/50 border ${errors.password ? 'border-red-500' : 'border-gray-800'} rounded-xl text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent transition-all`}
                 placeholder="••••••••"
-                required
               />
             </div>
+            {errors.password && <p className="text-red-500 text-xs mt-1 ml-1">{errors.password}</p>}
           </div>
 
           <button

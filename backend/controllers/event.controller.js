@@ -37,6 +37,17 @@ export const createEvent = async (req, res) => {
   try {
     const { title, description, category, media, order, featured, displaySection } = req.body;
 
+    // Proper Validation
+    if (!title || title.trim().length < 3) {
+      return res.status(400).json({ message: 'Title must be at least 3 characters long' });
+    }
+    if (!description || description.trim().length < 10) {
+      return res.status(400).json({ message: 'Description must be at least 10 characters long' });
+    }
+    if (!media || !Array.isArray(media) || media.length === 0) {
+      return res.status(400).json({ message: 'At least one media item (image or video) is required' });
+    }
+
     const event = new Event({
       title,
       description,
@@ -61,6 +72,17 @@ export const createEvent = async (req, res) => {
 export const updateEvent = async (req, res) => {
   try {
     const { title, description, category, media, order, featured, displaySection } = req.body;
+
+    // Proper Validation
+    if (title && title.trim().length < 3) {
+      return res.status(400).json({ message: 'Title must be at least 3 characters long' });
+    }
+    if (description && description.trim().length < 10) {
+      return res.status(400).json({ message: 'Description must be at least 10 characters long' });
+    }
+    if (media !== undefined && (!Array.isArray(media) || media.length === 0)) {
+      return res.status(400).json({ message: 'At least one media item is required' });
+    }
 
     const event = await Event.findById(req.params.id);
 
