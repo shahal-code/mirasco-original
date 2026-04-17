@@ -75,6 +75,11 @@ app.get('/', (req, res) => {
   res.send('Mirasco Event Canvas API is running');
 });
 
+// Health check route for UptimeRobot
+app.get('/health', (req, res) => {
+  res.status(200).send('OK');
+});
+
 // Import Routes
 import authRoutes from './routes/auth.routes.js';
 import eventRoutes from './routes/event.routes.js';
