@@ -57,8 +57,8 @@ app.use((req, res, next) => {
   res.set('Expires', '0');
   next();
 });
-
 import Admin from './models/Admin.model.js';
+import Setting from './models/Setting.model.js';
 const seedAdmin = async () => {
   try {
     const adminCount = await Admin.countDocuments();
@@ -75,6 +75,23 @@ const seedAdmin = async () => {
   }
 };
 
+const seedSettings = async () => {
+  try {
+    const settingsCount = await Setting.countDocuments();
+    if (settingsCount === 0) {
+      console.log('No settings found, initializing default WhatsApp configuration...');
+      await Setting.create({
+        whatsappNumber: '8848739685',
+        whatsappCountryCode: '91',
+        whatsappMessageTemplate: 'Hello Mirasco Events, I am interested in your services for my event.'
+      });
+      console.log('Default settings seeded.');
+    }
+  } catch (err) {
+    console.error('Error seeding settings:', err);
+  }
+};
+
 const connectDB = async () => {
   try {
     if (!process.env.MONGODB_URI) {
@@ -84,6 +101,7 @@ const connectDB = async () => {
     await mongoose.connect(process.env.MONGODB_URI);
     console.log('MongoDB connected');
     await seedAdmin();
+    await seedSettings();
   } catch (error) {
     console.error('MongoDB connection error:', error);
     process.exit(1);
