@@ -5,7 +5,7 @@ import { useAdminAuth } from '../hooks/useAdminAuth';
 import { motion, AnimatePresence } from 'framer-motion';
 
 // Only allow access from admin.mirasco.in or localhost (for dev)
-const ALLOWED_HOSTS = ['admin.mirasco.in', 'localhost', '127.0.0.1'];
+const ALLOWED_HOSTS = ['adminpanel.mirasco.in', 'localhost', '127.0.0.1'];
 const isAllowedHost = ALLOWED_HOSTS.some(h => window.location.hostname === h || window.location.hostname.startsWith('localhost'));
 
 export default function AdminLayout() {

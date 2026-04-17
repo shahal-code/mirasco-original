@@ -25,7 +25,7 @@ import Settings from "./pages/admin/Settings";
 
 const queryClient = new QueryClient();
 
-const isAdminSubdomain = window.location.hostname === 'admin.mirasco.in';
+const isAdminSubdomain = window.location.hostname === 'adminpanel.mirasco.in';
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
