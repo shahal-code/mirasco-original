@@ -11,21 +11,30 @@ const generateToken = (id) => {
 export const loginAdmin = async (req, res) => {
   try {
     const { email, password } = req.body;
+    console.log(`Login attempt for email: ${email}`);
 
     // Check if admin exists
     const admin = await Admin.findOne({ email });
 
-    if (admin && (await admin.matchPassword(password))) {
+    if (!admin) {
+      console.log(`Login failed: No admin found with email ${email}`);
+      return res.status(401).json({ message: 'Invalid email or password' });
+    }
+
+    const isMatch = await admin.matchPassword(password);
+    if (isMatch) {
+      console.log(`Login successful for: ${email}`);
       res.json({
         _id: admin._id,
         email: admin.email,
         token: generateToken(admin._id),
       });
     } else {
+      console.log(`Login failed: Incorrect password for ${email}`);
       res.status(401).json({ message: 'Invalid email or password' });
     }
   } catch (error) {
-    console.error(error);
+    console.error('Login error:', error);
     res.status(500).json({ message: 'Server error' });
   }
 };

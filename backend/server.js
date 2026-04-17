@@ -9,9 +9,16 @@ const app = express();
 const PORT = process.env.PORT || 5000;
 
 // Middleware
+app.use((req, res, next) => {
+  console.log(`Incoming Request: ${req.method} ${req.url} from Origin: ${req.get('origin')}`);
+  next();
+});
+
 app.use(cors({
   origin: [
     'https://mirasco.in',
+    'https://www.mirasco.in',
+    'https://mirasco-original.onrender.com',
     'https://mirasco-original.vercel.app',
     'http://localhost:8080',
     'http://localhost:5173',
@@ -29,7 +36,23 @@ app.use((req, res, next) => {
   next();
 });
 
-// Database connection
+import Admin from './models/Admin.model.js';
+const seedAdmin = async () => {
+  try {
+    const adminCount = await Admin.countDocuments();
+    if (adminCount === 0) {
+      console.log('No admin found, creating default admin...');
+      await Admin.create({
+        email: process.env.ADMIN_EMAIL || 'admin@mirasco.com',
+        password: process.env.ADMIN_PASSWORD || 'admin'
+      });
+      console.log('Default admin created.');
+    }
+  } catch (err) {
+    console.error('Error seeding admin:', err);
+  }
+};
+
 const connectDB = async () => {
   try {
     if (!process.env.MONGODB_URI) {
@@ -38,6 +61,7 @@ const connectDB = async () => {
     }
     await mongoose.connect(process.env.MONGODB_URI);
     console.log('MongoDB connected');
+    await seedAdmin();
   } catch (error) {
     console.error('MongoDB connection error:', error);
     process.exit(1);

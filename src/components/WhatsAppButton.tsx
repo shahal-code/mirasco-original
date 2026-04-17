@@ -4,9 +4,9 @@ import { useSettings } from "../hooks/useSettings";
 const WhatsAppButton = () => {
   const { settings, loading, getFullWhatsAppNumber } = useSettings();
 
-  if (loading) return null;
+  if (loading || !settings) return null;
 
-  const fullNumber = getFullWhatsAppNumber() || "910000000000";
+  const fullNumber = getFullWhatsAppNumber();
   const message = encodeURIComponent(settings.whatsappMessageTemplate);
 
   return (

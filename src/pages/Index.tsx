@@ -12,7 +12,6 @@ import SocialFeed from "@/components/SocialFeed";
 import ContactSection from "@/components/ContactSection";
 import BookingModal from "@/components/BookingModal";
 import MainLayout from "@/layouts/MainLayout";
-import ErrorBoundary from "@/components/ErrorBoundary";
 
 const Index = () => {
   const [loading, setLoading] = useState(true);
@@ -23,35 +22,47 @@ const Index = () => {
     return () => clearTimeout(timer);
   }, []);
 
-  return (
-    <>
-      {/* Loading screen overlays the page — exits smoothly via AnimatePresence */}
-      <LoadingScreen visible={loading} />
+  if (loading) return <LoadingScreen visible={true} />;
 
-      {/* Always render the page below so it's ready when loading ends */}
-      {!loading && (
-        <ErrorBoundary>
-          <MainLayout>
-            <div className="flex flex-col">
-              <HeroSection />
-              <TrustCore />
-              <StatsSection />
-              <AboutSection />
-              <ServicesSection />
-              <ProductionSection />
-              <SocialFeed />
-              <Testimonials />
-              <WorksShowcase />
-              <ContactSection onBookClick={() => setIsBookingOpen(true)} />
-              <BookingModal
-                isOpen={isBookingOpen}
-                onClose={() => setIsBookingOpen(false)}
-              />
-            </div>
-          </MainLayout>
-        </ErrorBoundary>
-      )}
-    </>
+  return (
+    <MainLayout>
+      <div className="flex flex-col">
+        {/* Cinematic Video Hero (Direct Landing) */}
+        <HeroSection />
+
+        {/* Core Values / Hygiene / Professionalism (Bar) */}
+        <TrustCore />
+
+        {/* Top Priority Trust Signals (Stats) */}
+        <StatsSection />
+
+        {/* Professional Presence Preview (About Us) */}
+        <AboutSection />
+
+        {/* Detailed Service Portfolio (What We Do) */}
+        <ServicesSection />
+
+        {/* Technical Mastery / Production & SFX */}
+        <ProductionSection />
+
+        {/* Social Proof / Reels & Highlights */}
+        <SocialFeed />
+
+        {/* Global Testimonials */}
+        <Testimonials />
+
+        {/* Event Portfolio / Stage Gallery */}
+        <WorksShowcase />
+
+        {/* Final Action / Inquiry */}
+        <ContactSection onBookClick={() => setIsBookingOpen(true)} />
+
+        <BookingModal
+          isOpen={isBookingOpen}
+          onClose={() => setIsBookingOpen(false)}
+        />
+      </div>
+    </MainLayout>
   );
 };
 
