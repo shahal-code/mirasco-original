@@ -25,12 +25,15 @@ app.use(cors({
 }));
 
 // 2. Security Shields
-app.use(helmet()); // Sets security headers
+app.use(helmet({
+  contentSecurityPolicy: false, // Disable CSP for now as it can be too strict for cross-domain auth
+  crossOriginResourcePolicy: { policy: "cross-origin" }
+})); // Sets security headers
 
 // Rate Limiting (Prevents Brute-Force trials on login)
 const loginLimiter = rateLimit({
   windowMs: 15 * 60 * 1000, // 15 minutes
-  max: 10, // Limit each IP to 10 attempts
+  max: 100, // Relaxed to 100 attempts to prevent accidental lockouts during testing
   message: { message: 'Too many login attempts, please try again later.' },
   standardHeaders: true,
   legacyHeaders: false,
