@@ -1,7 +1,11 @@
 import axios from 'axios';
 
+// In production (Vercel), use the Render backend URL.
+// In development, use the local Vite proxy (/api → localhost:5000).
+const BASE_URL = import.meta.env.VITE_API_URL || '/api';
+
 const api = axios.create({
-  baseURL: '/api',
+  baseURL: BASE_URL,
 });
 
 // Request interceptor for adding the bearer token
@@ -29,7 +33,6 @@ api.interceptors.response.use(
   (error) => {
     if (error.response && error.response.status === 401) {
       localStorage.removeItem('adminInfo');
-      // Dispatch an event to notify the app to logout
       window.dispatchEvent(new Event('auth-unauthorized'));
     }
     return Promise.reject(error);
