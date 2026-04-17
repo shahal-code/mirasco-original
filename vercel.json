@@ -1,12 +1,4 @@
 {
-  "redirects": [
-    {
-      "source": "/",
-      "has": [{ "type": "host", "value": "admin.mirasco.in" }],
-      "destination": "https://mirasco.in/admin/login",
-      "permanent": false
-    }
-  ],
   "rewrites": [
     {
       "source": "/(.*)",

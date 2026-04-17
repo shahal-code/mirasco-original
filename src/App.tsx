@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Route, Routes, Navigate } from "react-router-dom";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -25,6 +25,8 @@ import Settings from "./pages/admin/Settings";
 
 const queryClient = new QueryClient();
 
+const isAdminSubdomain = window.location.hostname === 'admin.mirasco.in';
+
 const App = () => (
   <QueryClientProvider client={queryClient}>
     <TooltipProvider>
@@ -33,7 +35,7 @@ const App = () => (
       <BrowserRouter>
         <ScrollToTop />
         <Routes>
-          <Route path="/" element={<Maintenance />} />
+          <Route path="/" element={isAdminSubdomain ? <Navigate to="/admin/login" replace /> : <Maintenance />} />
           <Route path="/home" element={<Maintenance />} />
           <Route path="/test" element={<Index />} />
           <Route path="/about" element={<About />} />
