@@ -1,5 +1,6 @@
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
+import waiterImg from "@/assets/waiter.png";
 
 const SceneVision = () => {
   const ref = useRef<HTMLDivElement>(null);
@@ -59,6 +60,41 @@ const SceneVision = () => {
         >
           "Where imagination meets precision."
         </motion.p>
+
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1, delay: 0.8 }}
+          viewport={{ once: true }}
+          className="mt-16 flex flex-col items-center gap-8 md:gap-12"
+        >
+          {/* Image optimized for mobile portrait */}
+          <div className="relative w-full overflow-hidden rounded-2xl border border-primary/20 shadow-[0_0_40px_rgba(212,175,55,0.1)] md:max-w-md">
+            <img 
+              src={waiterImg} 
+              alt="Gourmet luxury catering" 
+              className="w-full h-[50vh] object-cover md:h-auto"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/20 to-transparent" />
+            <div className="absolute bottom-6 left-0 w-full text-center px-4">
+              <p className="font-body text-sm uppercase tracking-widest text-primary mb-2">Exquisite Service</p>
+              <h3 className="font-display text-3xl font-bold text-white mb-0">Impeccable Taste</h3>
+            </div>
+          </div>
+          
+          {/* Text writing space */}
+          <div className="w-full relative z-20 glass-panel border border-primary/20 rounded-xl p-6 md:p-8 md:max-w-md">
+            <h4 className="text-gradient-gold font-body text-sm uppercase tracking-[0.2em] mb-4 text-left">Your Vision</h4>
+            <textarea 
+              rows={4}
+              placeholder="Describe your perfect experience to us..."
+              className="w-full resize-none border border-primary/30 bg-background/50 text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none p-4 rounded-lg font-body text-base transition-colors"
+            ></textarea>
+            <button className="w-full mt-4 bg-primary text-primary-foreground font-body uppercase tracking-[0.2em] text-xs py-4 rounded-lg hover:bg-primary/90 transition-colors font-semibold">
+              Save Notes
+            </button>
+          </div>
+        </motion.div>
       </motion.div>
 
       {/* Decorative floating elements */}

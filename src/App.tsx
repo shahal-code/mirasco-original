@@ -4,8 +4,15 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import Index from "./pages/Index.tsx";
+import About from "./pages/About.tsx";
+import Stages from "./pages/Stages.tsx";
+import Sound from "./pages/Sound.tsx";
+import Lights from "./pages/Lights.tsx";
+import Contact from "./pages/Contact.tsx";
+import ProductionDetails from "./pages/ProductionDetails.tsx";
 import Maintenance from "./pages/Maintenance.tsx";
 import NotFound from "./pages/NotFound.tsx";
+import ScrollToTop from "./components/ScrollToTop";
 
 import AdminLayout from "./layouts/AdminLayout";
 import Login from "./pages/admin/Login";
@@ -24,10 +31,18 @@ const App = () => (
       <Toaster />
       <Sonner />
       <BrowserRouter>
+        <ScrollToTop />
         <Routes>
           <Route path="/" element={<Maintenance />} />
-          <Route path="/home" element={<Index />} />
-          
+          <Route path="/home" element={<Maintenance />} />
+          <Route path="/test" element={<Index />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/stages" element={<Stages />} />
+          <Route path="/sound" element={<Sound />} />
+          <Route path="/lights" element={<Lights />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="/production" element={<ProductionDetails />} />
+
           {/* Admin Routes */}
           <Route path="/admin/login" element={<Login />} />
           <Route path="/admin" element={<AdminLayout />}>

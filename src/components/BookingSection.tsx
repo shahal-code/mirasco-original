@@ -1,11 +1,11 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
-import { Calendar, PartyPopper, User, ArrowRight, ArrowLeft, MessageCircle } from "lucide-react";
+import { Calendar, PartyPopper, User, ArrowRight, ArrowLeft, MessageCircle, CheckCircle2 } from "lucide-react";
 import { useSettings } from "../hooks/useSettings";
 
 const eventTypes = ["Wedding", "Corporate Event", "Birthday Party", "Concert", "Gala Dinner", "Private Party"];
 
-const BookingSection = () => {
+const BookingSection = ({ isModal = false }: { isModal?: boolean }) => {
   const { settings, getFullWhatsAppNumber } = useSettings();
   const [step, setStep] = useState(1);
   const [eventType, setEventType] = useState("");
@@ -21,174 +21,234 @@ const BookingSection = () => {
     window.open(`https://wa.me/${fullNumber}?text=${msg}`, "_blank");
   };
 
+  const containerClass = isModal ? "p-0" : "relative overflow-hidden py-32 md:py-48 px-6";
+
   return (
-    <section className="relative overflow-hidden py-32">
-      <div className="absolute inset-0 bg-radial-gold opacity-20" />
+    <section className={containerClass}>
+      {!isModal && <div className="absolute inset-0 bg-radial-gold opacity-10" />}
+      
+      <div className={`relative z-10 mx-auto ${isModal ? "max-w-full" : "max-w-4xl"}`}>
+        {!isModal && (
+          <div className="flex flex-col items-center text-center mb-20 md:mb-32">
+            <motion.p
+              initial={{ opacity: 0, tracking: "0.1em" }}
+              whileInView={{ opacity: 1, tracking: "0.8em" }}
+              viewport={{ once: true }}
+              className="mb-8 font-body text-xs uppercase text-primary font-bold"
+            >
+              Reservations
+            </motion.p>
 
-      <div className="relative z-10 mx-auto max-w-2xl px-6">
-        <motion.p
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          className="mb-6 text-center font-body text-xs uppercase tracking-[0.5em] text-primary"
-        >
-          Book Now
-        </motion.p>
 
-        <motion.h2
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 0.2 }}
-          viewport={{ once: true }}
-          className="text-gradient-gold mb-4 text-center font-display text-3xl font-bold sm:text-5xl md:text-6xl"
-        >
-          Create Your Moment
-        </motion.h2>
+          <motion.h2
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1, delay: 0.2 }}
+            viewport={{ once: true }}
+            className="text-gradient-gold mb-8 font-display text-5xl md:text-8xl font-light italic leading-tight"
+          >
+            Create Your <span className="font-bold not-italic">Moment.</span>
+          </motion.h2>
 
-        <p className="mb-12 text-center font-body text-muted-foreground">
-          Three simple steps to begin your journey
-        </p>
+            <p className="max-w-xl font-body text-muted-foreground text-sm uppercase tracking-widest opacity-60">
+              A bespoke selection process to begin your cinematic journey with Mirasco.
+            </p>
+          </div>
+        )}
 
-        {/* Progress */}
-        <div className="mb-12 flex items-center justify-center gap-4">
-          {[1, 2, 3].map((s) => (
-            <div key={s} className="flex items-center gap-4">
-              <div
-                className={`flex h-10 w-10 items-center justify-center rounded-full font-body text-sm font-semibold transition-all ${
-                  step >= s
-                    ? "bg-primary text-primary-foreground glow-gold"
-                    : "border border-border text-muted-foreground"
-                }`}
-              >
-                {s}
-              </div>
-              {s < 3 && (
-                <div className={`h-px w-12 transition-all ${step > s ? "bg-primary" : "bg-border"}`} />
-              )}
+        <div className={`grid grid-cols-1 ${isModal ? "" : "lg:grid-cols-12 gap-16 items-start"}`}>
+          {/* Progress Indicators (Left Side on Desktop) */}
+          {!isModal && (
+            <div className="lg:col-span-3 flex lg:flex-col items-center lg:items-start justify-center lg:justify-start gap-8 lg:gap-12">
+              {[1, 2, 3].map((s) => (
+                <div key={s} className="flex items-center gap-6 group cursor-pointer" onClick={() => step > s && setStep(s)}>
+                  <div
+                    className={`relative flex h-14 w-14 items-center justify-center rounded-full font-display text-lg transition-all duration-700 ${
+                      step >= s
+                        ? "bg-primary text-black glow-gold-strong"
+                        : "border border-primary/20 text-muted-foreground bg-black/40"
+                    }`}
+                  >
+                    {s}
+                    {step > s && (
+                      <motion.div 
+                        layoutId="check"
+                        className="absolute inset-0 flex items-center justify-center bg-primary rounded-full"
+                      >
+                        <CheckCircle2 size={24} className="text-black" />
+                      </motion.div>
+                    )}
+                  </div>
+                  <div className="hidden lg:block">
+                    <p className={`font-body text-[10px] uppercase tracking-widest ${step >= s ? "text-primary" : "text-muted-foreground opacity-40"}`}>
+                      Step 0{s}
+                    </p>
+                    <p className={`font-display text-sm font-bold ${step >= s ? "text-foreground" : "text-muted-foreground opacity-40"}`}>
+                      {s === 1 ? "Event Type" : s === 2 ? "Schedule" : "Finishing"}
+                    </p>
+                  </div>
+                </div>
+              ))}
             </div>
-          ))}
-        </div>
+          )}
 
-        {/* Steps */}
-        <div className="glass-panel min-h-[300px] rounded-2xl p-8">
-          <AnimatePresence mode="wait">
-            {step === 1 && (
-              <motion.div
-                key="step1"
-                initial={{ opacity: 0, x: 30 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -30 }}
-                className="space-y-6"
-              >
-                <div className="flex items-center gap-3 text-primary">
-                  <PartyPopper size={24} />
-                  <h3 className="font-display text-xl font-semibold text-foreground">Select Event Type</h3>
-                </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {eventTypes.map((type) => (
+          {/* Step Content (Main Area) */}
+          <div className={isModal ? "w-full" : "lg:col-span-9"}>
+            <div className={`glass-panel relative rounded-[2rem] p-8 md:p-12 overflow-hidden ${isModal ? "border-none bg-transparent shadow-none p-4" : ""}`}>
+              <div className="absolute top-0 right-0 p-8 opacity-5">
+                <PartyPopper size={120} className="text-primary" />
+              </div>
+
+              <AnimatePresence mode="wait">
+                {step === 1 && (
+                  <motion.div
+                    key="step1"
+                    initial={{ opacity: 0, x: 20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={{ opacity: 0, x: -20 }}
+                    className="space-y-10"
+                  >
+                    <div className="flex flex-col gap-2">
+                      <h3 className="font-display text-3xl font-bold text-foreground">Select Venue Archetype</h3>
+                      <p className="font-body text-sm text-muted-foreground">What cinematic backdrop are we crafting today?</p>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      {eventTypes.map((type) => (
+                        <button
+                          key={type}
+                          onClick={() => setEventType(type)}
+                          className={`group relative rounded-2xl border p-6 text-left transition-all duration-500 overflow-hidden ${
+                            eventType === type
+                              ? "border-primary bg-primary/10"
+                              : "border-primary/10 bg-black/20 hover:border-primary/30"
+                          }`}
+                        >
+                          <div className={`absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500`} />
+                          <span className={`relative font-display text-lg font-bold block mb-1 ${eventType === type ? "text-primary" : "text-foreground"}`}>
+                            {type}
+                          </span>
+                          <span className="relative font-body text-[10px] uppercase tracking-widest text-muted-foreground">Premium Experience</span>
+                          
+                          {eventType === type && (
+                            <motion.div layoutId="active-type" className="absolute right-6 top-1/2 -translate-y-1/2 text-primary">
+                              <ArrowRight size={20} />
+                            </motion.div>
+                          )}
+                        </button>
+                      ))}
+                    </div>
+
                     <button
-                      key={type}
-                      onClick={() => setEventType(type)}
-                      className={`rounded-xl border px-4 py-3 font-body text-sm transition-all ${
-                        eventType === type
-                          ? "border-primary bg-primary/10 text-primary glow-gold"
-                          : "border-border text-muted-foreground hover:border-primary/50 hover:text-foreground"
-                      }`}
+                      onClick={() => eventType && setStep(2)}
+                      disabled={!eventType}
+                      className="group flex w-full items-center justify-center gap-4 rounded-2xl bg-primary py-5 font-body text-xs uppercase tracking-[0.3em] font-bold text-black transition-all hover:bg-white disabled:opacity-20"
                     >
-                      {type}
+                      Continue To Schedule
+                      <ArrowRight size={16} className="group-hover:translate-x-2 transition-transform" />
                     </button>
-                  ))}
-                </div>
-                <button
-                  onClick={() => eventType && setStep(2)}
-                  disabled={!eventType}
-                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-primary py-3 font-body text-sm font-semibold text-primary-foreground transition-opacity disabled:opacity-30"
-                >
-                  Continue <ArrowRight size={16} />
-                </button>
-              </motion.div>
-            )}
+                  </motion.div>
+                )}
 
-            {step === 2 && (
-              <motion.div
-                key="step2"
-                initial={{ opacity: 0, x: 30 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -30 }}
-                className="space-y-6"
-              >
-                <div className="flex items-center gap-3 text-primary">
-                  <Calendar size={24} />
-                  <h3 className="font-display text-xl font-semibold text-foreground">Pick a Date</h3>
-                </div>
-                <input
-                  type="date"
-                  value={date}
-                  onChange={(e) => setDate(e.target.value)}
-                  className="w-full rounded-xl border border-border bg-secondary px-4 py-3 font-body text-foreground outline-none focus:border-primary"
-                />
-                <div className="flex gap-3">
-                  <button
-                    onClick={() => setStep(1)}
-                    className="flex items-center gap-2 rounded-xl border border-border px-6 py-3 font-body text-sm text-muted-foreground hover:text-foreground"
+                {step === 2 && (
+                  <motion.div
+                    key="step2"
+                    initial={{ opacity: 0, x: 20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={{ opacity: 0, x: -20 }}
+                    className="space-y-10"
                   >
-                    <ArrowLeft size={16} /> Back
-                  </button>
-                  <button
-                    onClick={() => date && setStep(3)}
-                    disabled={!date}
-                    className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-primary py-3 font-body text-sm font-semibold text-primary-foreground disabled:opacity-30"
-                  >
-                    Continue <ArrowRight size={16} />
-                  </button>
-                </div>
-              </motion.div>
-            )}
+                    <div className="flex flex-col gap-2">
+                      <h3 className="font-display text-3xl font-bold text-foreground">Secure the Date</h3>
+                      <p className="font-body text-sm text-muted-foreground">Availability for elite production is limited.</p>
+                    </div>
 
-            {step === 3 && (
-              <motion.div
-                key="step3"
-                initial={{ opacity: 0, x: 30 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -30 }}
-                className="space-y-6"
-              >
-                <div className="flex items-center gap-3 text-primary">
-                  <User size={24} />
-                  <h3 className="font-display text-xl font-semibold text-foreground">Your Details</h3>
-                </div>
-                <input
-                  type="text"
-                  placeholder="Your Name"
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  className="w-full rounded-xl border border-border bg-secondary px-4 py-3 font-body text-foreground placeholder:text-muted-foreground outline-none focus:border-primary"
-                />
-                <textarea
-                  placeholder="Tell us about your dream event..."
-                  value={details}
-                  onChange={(e) => setDetails(e.target.value)}
-                  rows={3}
-                  className="w-full resize-none rounded-xl border border-border bg-secondary px-4 py-3 font-body text-foreground placeholder:text-muted-foreground outline-none focus:border-primary"
-                />
-                <div className="flex gap-3">
-                  <button
-                    onClick={() => setStep(2)}
-                    className="flex items-center gap-2 rounded-xl border border-border px-6 py-3 font-body text-sm text-muted-foreground hover:text-foreground"
+                    <div className="relative group">
+                      <Calendar className="absolute left-6 top-1/2 -translate-y-1/2 text-primary group-focus-within:opacity-100 transition-opacity pointer-events-none z-10" size={24} />
+                      <input
+                        type="date"
+                        value={date}
+                        onChange={(e) => setDate(e.target.value)}
+                        style={{ colorScheme: 'dark' }}
+                        className="w-full rounded-2xl border border-primary/20 bg-white/5 pl-16 pr-8 py-6 font-display text-xl text-primary outline-none focus:border-primary/50 transition-all cursor-pointer hover:bg-white/10"
+                      />
+                    </div>
+
+                    <div className="flex flex-col sm:flex-row gap-4">
+                      <button
+                        onClick={() => setStep(1)}
+                        className="flex items-center justify-center gap-3 rounded-2xl border border-primary/20 px-10 py-5 font-body text-xs uppercase tracking-widest text-muted-foreground hover:text-primary transition-all"
+                      >
+                        <ArrowLeft size={16} /> Back
+                      </button>
+                      <button
+                        onClick={() => date && setStep(3)}
+                        disabled={!date}
+                        className="flex-1 flex items-center justify-center gap-4 rounded-2xl bg-primary py-5 font-body text-xs uppercase tracking-[0.3em] font-bold text-black transition-all hover:bg-white disabled:opacity-20"
+                      >
+                        Finalize Details
+                        <ArrowRight size={16} />
+                      </button>
+                    </div>
+                  </motion.div>
+                )}
+
+                {step === 3 && (
+                  <motion.div
+                    key="step3"
+                    initial={{ opacity: 0, x: 20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={{ opacity: 0, x: -20 }}
+                    className="space-y-10"
                   >
-                    <ArrowLeft size={16} /> Back
-                  </button>
-                  <button
-                    onClick={handleWhatsApp}
-                    disabled={!name}
-                    className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#25D366] py-3 font-body text-sm font-semibold text-primary-foreground disabled:opacity-30"
-                  >
-                    <MessageCircle size={16} /> Book via WhatsApp
-                  </button>
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
+                    <div className="flex flex-col gap-2">
+                      <h3 className="font-display text-3xl font-bold text-foreground">Direct Concierge</h3>
+                      <p className="font-body text-sm text-muted-foreground">Connecting you with our head production team.</p>
+                    </div>
+
+                    <div className="space-y-4">
+                      <div className="relative group">
+                        <User className="absolute left-6 top-1/2 -translate-y-1/2 text-primary opacity-40 group-focus-within:opacity-100 transition-opacity" size={20} />
+                        <input
+                          type="text"
+                          placeholder="Honorable Full Name"
+                          value={name}
+                          onChange={(e) => setName(e.target.value)}
+                          className="w-full rounded-2xl border border-primary/10 bg-black/40 pl-16 pr-8 py-5 font-body text-foreground placeholder:text-muted-foreground/30 outline-none focus:border-primary/40 transition-all"
+                        />
+                      </div>
+                      <textarea
+                        placeholder="Share your cinematic vision with us..."
+                        value={details}
+                        onChange={(e) => setDetails(e.target.value)}
+                        rows={4}
+                        className="w-full resize-none rounded-2xl border border-primary/10 bg-black/40 p-8 font-body text-foreground placeholder:text-muted-foreground/30 outline-none focus:border-primary/40 transition-all"
+                      />
+                    </div>
+
+                    <div className="flex flex-col sm:flex-row gap-4">
+                      <button
+                        onClick={() => setStep(2)}
+                        className="flex items-center justify-center gap-3 rounded-2xl border border-primary/20 px-10 py-5 font-body text-xs uppercase tracking-widest text-muted-foreground hover:text-primary transition-all"
+                      >
+                        <ArrowLeft size={16} /> Back
+                      </button>
+                      <button
+                        onClick={handleWhatsApp}
+                        disabled={!name}
+                        className="flex-1 group flex items-center justify-center gap-4 rounded-2xl bg-[#25D366] py-5 font-body text-xs uppercase tracking-[0.3em] font-bold text-black hover:bg-white transition-all disabled:opacity-20"
+                      >
+                        <MessageCircle size={18} /> Send to Concierge
+                        <motion.div animate={{ x: [0, 5, 0] }} transition={{ repeat: Infinity, duration: 1.5 }}>
+                          <ArrowRight size={16} />
+                        </motion.div>
+                      </button>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+          </div>
         </div>
       </div>
     </section>

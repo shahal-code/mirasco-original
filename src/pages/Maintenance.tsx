@@ -11,11 +11,11 @@ const Maintenance = () => {
       </div>
 
       {/* Grid Pattern Overlay */}
-      <div 
-        className="absolute inset-0 opacity-[0.03]" 
-        style={{ 
+      <div
+        className="absolute inset-0 opacity-[0.03]"
+        style={{
           backgroundImage: `radial-gradient(circle at 2px 2px, hsl(var(--gold)) 1px, transparent 0)`,
-          backgroundSize: '40px 40px' 
+          backgroundSize: '40px 40px'
         }}
       />
 
@@ -28,17 +28,17 @@ const Maintenance = () => {
         <div className="glass-panel p-6 sm:p-8 md:p-12 rounded-[1.5rem] md:rounded-[2rem] border-gold-subtle shadow-2xl relative overflow-hidden group">
           {/* Animated border glow */}
           <div className="absolute inset-0 bg-gradient-to-r from-transparent via-gold/10 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000 ease-in-out" />
-          
+
           <div className="flex flex-col items-center text-center space-y-6 md:space-y-8 relative z-10">
             <motion.div
-               animate={{ rotate: 360 }}
-               transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-               className="relative"
+              animate={{ rotate: 360 }}
+              transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+              className="relative"
             >
               <div className="w-20 h-20 md:w-24 md:h-24 rounded-2xl bg-gradient-to-br from-gold/20 to-gold-dark/40 flex items-center justify-center border border-gold/30 shadow-lg glow-gold">
                 <Hammer className="w-10 h-10 md:w-12 md:h-12 text-gold-light opacity-90" />
               </div>
-              <motion.div 
+              <motion.div
                 animate={{ scale: [1, 1.2, 1], opacity: [0.3, 0.6, 0.3] }}
                 transition={{ duration: 3, repeat: Infinity }}
                 className="absolute -inset-4 bg-gold/10 blur-xl rounded-full -z-10"
@@ -46,7 +46,7 @@ const Maintenance = () => {
             </motion.div>
 
             <div className="space-y-3 md:space-y-4">
-              <motion.h1 
+              <motion.h1
                 className="text-3xl sm:text-4xl md:text-6xl font-display font-bold tracking-tight text-foreground"
               >
                 Under <span className="text-gradient-gold">Maintenance</span>
@@ -94,7 +94,7 @@ const Maintenance = () => {
           <div className="w-6 h-6 rounded-full bg-gold/10 blur-md" />
         </motion.div>
       </motion.div>
-      
+
 
     </div>
   );

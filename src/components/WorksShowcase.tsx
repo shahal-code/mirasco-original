@@ -11,11 +11,11 @@ import eventConcert from "@/assets/event-concert.jpg";
 import eventGala from "@/assets/event-gala.jpg";
 
 const dynamicFallbackWorks = [
-  { src: eventGala, title: "The Grand Gala", desc: "A 500-guest luxury gala featuring live orchestra, bespoke dining, and an atmosphere of pure elegance.", category: "Gala" },
-  { src: eventWedding, title: "Eternal Vows", desc: "An intimate destination wedding under the stars, where every moment was a work of art.", category: "Wedding" },
-  { src: eventConcert, title: "Neon Horizon", desc: "A multi-stage concert production with cutting-edge visuals and immersive sound design.", category: "Concert" },
-  { src: eventCorporate, title: "Vision Summit", desc: "A tech industry summit with futuristic staging, holographic presentations, and VIP networking.", category: "Corporate" },
-  { src: eventBirthday, title: "Golden Jubilee", desc: "A milestone celebration dripping in gold, with custom entertainment and theatrical reveals.", category: "Celebration" },
+  { src: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?q=80&w=2069&auto=format&fit=crop", title: "Royal Stage Architecture", desc: "A massive multi-tiered stage for a royal wedding, featuring P2.5 LED integration and custom gold-leaf accents.", category: "Stages" },
+  { src: "https://images.unsplash.com/photo-1590602847861-f357a9332bbc?q=80&w=2070&auto=format&fit=crop", title: "Sonic Clarity Arena", desc: "Concert-grade audio setup for 5000+ guests using premium JBL line arrays and digital Dante networking.", category: "Sound" },
+  { src: "https://images.unsplash.com/photo-1514525253344-99a42999aa2e?q=80&w=2070&auto=format&fit=crop", title: "Luminescent Gala", desc: "Archi-lighting and intelligent SFX production for an elite corporate summit, featuring real-time visual synchronicity.", category: "Lights" },
+  { src: "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?q=80&w=2070&auto=format&fit=crop", title: "Precision Rigging", desc: "High-complexity lighting rig and laser architecture for a stadium-level event.", category: "Production" },
+  { src: "https://images.unsplash.com/photo-1516280440614-37939bbacd81?q=80&w=2070&auto=format&fit=crop", title: "Acoustic Excellence", desc: "Surgical frequency management and RF distribution for a high-profile institutional convocation.", category: "Sound" },
 ];
 
 const WorksShowcase = () => {
@@ -76,7 +76,7 @@ const WorksShowcase = () => {
           viewport={{ once: true }}
           className="text-gradient-gold mb-16 text-center font-display text-5xl font-bold md:text-7xl"
         >
-          Our Works
+          Production Portfolio
         </motion.h2>
 
         {/* Staggered masonry-like layout */}
@@ -95,9 +95,8 @@ const WorksShowcase = () => {
                 viewport={{ once: true }}
                 layoutId={`work-${i}`}
                 onClick={() => setSelected(i)}
-                className={`group relative cursor-pointer overflow-hidden rounded-xl border-gold-subtle ${
-                  i === 0 ? "md:col-span-2 md:row-span-2" : ""
-                } ${i === 0 ? "h-[400px] md:h-[500px]" : "h-[300px]"}`}
+                className={`group relative cursor-pointer overflow-hidden rounded-xl border-gold-subtle ${i === 0 ? "md:col-span-2 md:row-span-2" : ""
+                  } ${i === 0 ? "h-[400px] md:h-[500px]" : "h-[300px]"}`}
               >
                 {work.isVideo || (work.src && (work.src.includes('.mp4') || work.src.includes('.mov'))) ? (
                   <video
@@ -150,7 +149,7 @@ const WorksShowcase = () => {
               >
                 <X size={20} />
               </button>
-              
+
               {works[selected].isVideo || (works[selected].src && (works[selected].src.includes('.mp4') || works[selected].src.includes('.mov'))) ? (
                 <video
                   src={works[selected].src}
@@ -165,7 +164,7 @@ const WorksShowcase = () => {
                   className="h-64 w-full object-cover md:h-96"
                 />
               )}
-              
+
               <div className="p-8">
                 <p className="mb-2 text-xs uppercase tracking-[0.3em] text-primary">{works[selected].category}</p>
                 <h3 className="mb-4 font-display text-3xl font-bold text-foreground">{works[selected].title}</h3>
