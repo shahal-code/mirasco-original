@@ -3,6 +3,7 @@ import mongoose from 'mongoose';
 import dotenv from 'dotenv';
 import cors from 'cors';
 import helmet from 'helmet';
+import axios from 'axios';
 import rateLimit from 'express-rate-limit';
 
 dotenv.config();
@@ -125,4 +126,15 @@ app.use((err, req, res, next) => {
 
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
+  
+  // self-pinging to keep Render free tier awake
+  const url = `https://mirasco-original.onrender.com/health`;
+  setInterval(async () => {
+    try {
+      await axios.get(url);
+      console.log('Self-ping successful: Server is awake');
+    } catch (err) {
+      console.error('Self-ping failed:', err.message);
+    }
+  }, 10 * 60 * 1000); // Ping every 10 minutes
 });
