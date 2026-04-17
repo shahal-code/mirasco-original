@@ -4,10 +4,20 @@ import { LayoutDashboard, Calendar, Image as ImageIcon, Settings, LogOut, Grid, 
 import { useAdminAuth } from '../hooks/useAdminAuth';
 import { motion, AnimatePresence } from 'framer-motion';
 
+// Only allow access from admin.mirasco.in or localhost (for dev)
+const ALLOWED_HOSTS = ['admin.mirasco.in', 'localhost', '127.0.0.1'];
+const isAllowedHost = ALLOWED_HOSTS.some(h => window.location.hostname === h || window.location.hostname.startsWith('localhost'));
+
 export default function AdminLayout() {
   const { isAdmin, loading, logout } = useAdminAuth();
   const location = useLocation();
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+
+  // Block access if not on the admin subdomain
+  if (!isAllowedHost) {
+    window.location.replace('/');
+    return null;
+  }
 
   // Close sidebar on navigation and screen resize
   useEffect(() => {

@@ -4,7 +4,17 @@ import api from '../../lib/api';
 import { toast } from 'sonner';
 import { KeyRound, Mail, Loader2 } from 'lucide-react';
 
+// Only allow access from admin.mirasco.in or localhost (for dev)
+const ALLOWED_HOSTS = ['admin.mirasco.in', 'localhost', '127.0.0.1'];
+const isAllowedHost = ALLOWED_HOSTS.some(h => window.location.hostname === h || window.location.hostname.startsWith('localhost'));
+
 export default function Login() {
+  // If the user is on mirasco.in/admin, quietly redirect them home
+  if (!isAllowedHost) {
+    window.location.replace('/');
+    return null;
+  }
+
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [isLoading, setIsLoading] = useState(false);
