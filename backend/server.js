@@ -10,7 +10,21 @@ dotenv.config();
 const app = express();
 const PORT = process.env.PORT || 5000;
 
-// Security Shields
+// 1. CORS Setup (Top priority for cross-domain requests)
+app.use(cors({
+  origin: [
+    'https://mirasco.in',
+    'https://www.mirasco.in',
+    'https://adminpanel.mirasco.in',
+    'https://mirasco-original.onrender.com',
+    'https://mirasco-original.vercel.app',
+    'http://localhost:8080',
+    'http://localhost:5173',
+  ],
+  credentials: true,
+}));
+
+// 2. Security Shields
 app.use(helmet()); // Sets security headers
 
 // Rate Limiting (Prevents Brute-Force trials on login)
@@ -29,17 +43,6 @@ app.use((req, res, next) => {
   next();
 });
 
-app.use(cors({
-  origin: [
-    'https://mirasco.in',
-    'https://www.mirasco.in',
-    'https://mirasco-original.onrender.com',
-    'https://mirasco-original.vercel.app',
-    'http://localhost:8080',
-    'http://localhost:5173',
-  ],
-  credentials: true,
-}));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
