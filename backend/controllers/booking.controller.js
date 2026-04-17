@@ -14,6 +14,13 @@ export const createBooking = async (req, res) => {
   try {
     const { name, phone, eventType, date, message } = req.body;
 
+    if (!name || name.trim().length < 2) {
+      return res.status(400).json({ message: 'Name is required (min 2 chars)' });
+    }
+    if (!phone || phone.trim().length < 10) {
+      return res.status(400).json({ message: 'A valid phone number is required (min 10 digits)' });
+    }
+
     const booking = new Booking({
       name,
       phone,

@@ -11,12 +11,13 @@ const BookingSection = ({ isModal = false }: { isModal?: boolean }) => {
   const [eventType, setEventType] = useState("");
   const [date, setDate] = useState("");
   const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
   const [details, setDetails] = useState("");
 
   const handleWhatsApp = () => {
     const fullNumber = getFullWhatsAppNumber() || "1234567890"; // Fallback to avoid dead links
     const msg = encodeURIComponent(
-      `Hi Mirasco Events, I want to book a ${eventType} on ${date}.\n\nName: ${name}\nDetails: ${details}`
+      `Hi Mirasco Events, I want to book a ${eventType} on ${date}.\n\nName: ${name}\nPhone: ${phone}\nDetails: ${details}`
     );
     window.open(`https://wa.me/${fullNumber}?text=${msg}`, "_blank");
   };
@@ -217,6 +218,16 @@ const BookingSection = ({ isModal = false }: { isModal?: boolean }) => {
                           className="w-full rounded-2xl border border-primary/10 bg-black/40 pl-16 pr-8 py-5 font-body text-foreground placeholder:text-muted-foreground/30 outline-none focus:border-primary/40 transition-all"
                         />
                       </div>
+                      <div className="relative group">
+                        <MessageCircle className="absolute left-6 top-1/2 -translate-y-1/2 text-primary opacity-40 group-focus-within:opacity-100 transition-opacity" size={20} />
+                        <input
+                          type="tel"
+                          placeholder="Phone Number (WhatsApp Preferred)"
+                          value={phone}
+                          onChange={(e) => setPhone(e.target.value.replace(/\D/g, ''))}
+                          className="w-full rounded-2xl border border-primary/10 bg-black/40 pl-16 pr-8 py-5 font-body text-foreground placeholder:text-muted-foreground/30 outline-none focus:border-primary/40 transition-all font-mono"
+                        />
+                      </div>
                       <textarea
                         placeholder="Share your cinematic vision with us..."
                         value={details}
@@ -235,7 +246,7 @@ const BookingSection = ({ isModal = false }: { isModal?: boolean }) => {
                       </button>
                       <button
                         onClick={handleWhatsApp}
-                        disabled={!name}
+                        disabled={!name || phone.length < 10}
                         className="flex-1 group flex items-center justify-center gap-4 rounded-2xl bg-[#25D366] py-5 font-body text-xs uppercase tracking-[0.3em] font-bold text-black hover:bg-white transition-all disabled:opacity-20"
                       >
                         <MessageCircle size={18} /> Send to Concierge
