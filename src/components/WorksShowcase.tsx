@@ -1,6 +1,6 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { useState, useEffect } from "react";
-import { X, Loader2 } from "lucide-react";
+import { X } from "lucide-react";
 import api from "@/lib/api";
 
 // Fallback dummy images for demo
@@ -18,23 +18,27 @@ const dynamicFallbackWorks = [
   { src: "https://images.unsplash.com/photo-1516280440614-37939bbacd81?q=80&w=2070&auto=format&fit=crop", title: "Acoustic Excellence", desc: "Surgical frequency management and RF distribution for a high-profile institutional convocation.", category: "Sound" },
 ];
 
+const optimizeCloudinaryUrl = (url: string) => {
+  if (!url || !url.includes('cloudinary.com')) return url;
+  return url.replace('/upload/', '/upload/f_auto,q_auto,w_800/');
+};
+
 const WorksShowcase = () => {
   const [selected, setSelected] = useState<number | null>(null);
-  const [works, setWorks] = useState<any[]>([]);
-  const [loading, setLoading] = useState(true);
+  // Initialize with fallback immediately — no loading spinner on first render
+  const [works, setWorks] = useState<any[]>(dynamicFallbackWorks);
 
   useEffect(() => {
     const fetchDynamicEvents = async () => {
       try {
         const response = await api.get('/events');
         if (response.data && response.data.length > 0) {
-          // Map and filter backend event schema into UI props format
           const mappedWorks = response.data
             .filter((ev: any) => !ev.displaySection || ev.displaySection === 'portfolio')
             .map((ev: any) => {
               const mediaItem = ev.media && ev.media.length > 0 ? ev.media[0] : null;
               return {
-                src: mediaItem?.url,
+                src: mediaItem?.url ? optimizeCloudinaryUrl(mediaItem.url) : null,
                 title: ev.title,
                 desc: ev.description,
                 category: ev.category || 'Event',
@@ -43,15 +47,11 @@ const WorksShowcase = () => {
             })
             .filter((work: any) => work.src);
 
-          setWorks(mappedWorks.length > 0 ? mappedWorks : dynamicFallbackWorks);
-        } else {
-          setWorks(dynamicFallbackWorks); // Use fallback if DB is completely empty
+          if (mappedWorks.length > 0) setWorks(mappedWorks);
         }
       } catch (error) {
+        // Keep showing fallback silently — no crash
         console.error("Failed to load events:", error);
-        setWorks(dynamicFallbackWorks);
-      } finally {
-        setLoading(false);
       }
     };
     fetchDynamicEvents();
@@ -81,23 +81,18 @@ const WorksShowcase = () => {
 
         {/* Staggered masonry-like layout */}
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {loading ? (
-            <div className="col-span-full py-12 flex justify-center">
-              <Loader2 className="animate-spin text-primary w-12 h-12" />
-            </div>
-          ) : (
-            works.map((work, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 40 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: i * 0.1 }}
-                viewport={{ once: true }}
-                layoutId={`work-${i}`}
-                onClick={() => setSelected(i)}
-                className={`group relative cursor-pointer overflow-hidden rounded-xl border-gold-subtle ${i === 0 ? "md:col-span-2 md:row-span-2" : ""
-                  } ${i === 0 ? "h-[400px] md:h-[500px]" : "h-[300px]"}`}
-              >
+          {works.map((work, i) => (
+            <motion.div
+              key={i}
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: i * 0.1 }}
+              viewport={{ once: true }}
+              layoutId={`work-${i}`}
+              onClick={() => setSelected(i)}
+              className={`group relative cursor-pointer overflow-hidden rounded-xl border-gold-subtle ${i === 0 ? "md:col-span-2 md:row-span-2" : ""
+                } ${i === 0 ? "h-[400px] md:h-[500px]" : "h-[300px]"}`}
+            >
                 {work.isVideo || (work.src && (work.src.includes('.mp4') || work.src.includes('.mov'))) ? (
                   <video
                     src={work.src}
@@ -123,8 +118,7 @@ const WorksShowcase = () => {
                   </p>
                 </div>
               </motion.div>
-            ))
-          )}
+            ))}
         </div>
       </div>
 
