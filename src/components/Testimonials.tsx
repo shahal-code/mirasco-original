@@ -44,18 +44,11 @@ const Testimonials = () => {
       <div className="mx-auto max-w-7xl px-6">
         <div className="mb-20 text-center">
           <motion.p
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
             className="font-body text-xs uppercase tracking-[0.5em] text-primary mb-6"
           >
             Client Voices
           </motion.p>
           <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1 }}
-            viewport={{ once: true }}
             className="font-display text-4xl md:text-8xl italic leading-tight text-foreground"
           >
             Stories of <span className="font-bold not-italic">Excellence.</span>
@@ -66,10 +59,6 @@ const Testimonials = () => {
           {testimonials.map((t, i) => (
             <motion.div
               key={i}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: i * 0.2, duration: 0.8 }}
-              viewport={{ once: true }}
               className="glass-panel relative p-10 md:p-14 rounded-[2.5rem] border border-primary/10 shadow-2xl bg-black/20 flex flex-col justify-between group"
             >
               <Quote className="absolute top-10 right-10 text-primary/10 group-hover:text-primary/20 transition-colors" size={80} strokeWidth={1} />

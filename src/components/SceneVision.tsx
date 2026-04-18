@@ -18,20 +18,12 @@ const SceneVision = () => {
 
       <motion.div style={{ y, opacity }} className="relative z-10 mx-auto max-w-4xl px-6 text-center">
         <motion.p
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          transition={{ duration: 1 }}
-          viewport={{ once: true }}
           className="mb-6 font-body text-xs uppercase tracking-[0.5em] text-primary"
         >
           Scene 01
         </motion.p>
 
         <motion.h2
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 0.2 }}
-          viewport={{ once: true }}
           className="text-gradient-gold mb-8 font-display text-5xl font-bold md:text-7xl"
         >
           The Vision
@@ -40,10 +32,6 @@ const SceneVision = () => {
         <div className="mx-auto mb-12 line-gold w-20" />
 
         <motion.p
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.4 }}
-          viewport={{ once: true }}
           className="font-body text-lg leading-relaxed text-muted-foreground md:text-xl"
         >
           We don't just plan events — we architect unforgettable moments.
@@ -52,20 +40,12 @@ const SceneVision = () => {
         </motion.p>
 
         <motion.p
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.6 }}
-          viewport={{ once: true }}
           className="mt-6 font-display text-2xl italic text-foreground/80"
         >
           "Where imagination meets precision."
         </motion.p>
 
         <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 0.8 }}
-          viewport={{ once: true }}
           className="mt-16 flex flex-col items-center gap-8 md:gap-12"
         >
           {/* Image optimized for mobile portrait */}

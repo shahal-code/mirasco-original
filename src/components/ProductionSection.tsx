@@ -53,22 +53,18 @@ const ProductionSection = () => {
       <div className="absolute inset-0 bg-radial-gold opacity-10" />
       <div className="mx-auto max-w-7xl px-6 relative z-10">
         <div className="flex flex-col lg:flex-row gap-16 lg:gap-24 items-center">
-          
+
           {/* Left: Highlight Image */}
           <div className="w-full lg:w-5/12 relative">
             <motion.div
-              initial={{ opacity: 0, x: -50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 1 }}
-              viewport={{ once: true }}
               className="relative aspect-[4/5] rounded-3xl overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.5)] border border-white/10"
             >
-              <img 
-                src={image} 
-                alt="Mirasco SFX & Audio Setup" 
+              <img
+                src={image}
+                alt="Mirasco SFX & Audio Setup"
                 className="h-full w-full object-cover grayscale-[0.2] hover:grayscale-0 transition-all duration-1000"
               />
-              
+
               {/* Floating Badge */}
               <div className="absolute bottom-10 left-1/2 -translate-x-1/2 w-[85%]">
                 <div className="bg-primary p-6 rounded-xl shadow-2xl flex flex-col gap-1 glow-gold-strong transition-transform group-hover:scale-105 duration-700">
@@ -82,10 +78,6 @@ const ProductionSection = () => {
           {/* Right: Content Grid */}
           <div className="w-full lg:w-7/12">
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
-              viewport={{ once: true }}
               className="mb-12"
             >
               <div className="flex items-center gap-4 mb-6">
@@ -98,7 +90,7 @@ const ProductionSection = () => {
               <p className="font-body text-white/60 text-lg leading-relaxed max-w-xl italic mb-10">
                 "{description}"
               </p>
-              
+
               <Link
                 to="/sound"
                 className="inline-flex items-center gap-3 bg-primary text-black hover:bg-white transition-all px-10 py-5 rounded-full font-body text-[10px] uppercase tracking-[0.3em] font-bold shadow-2xl"
@@ -111,10 +103,6 @@ const ProductionSection = () => {
               {features.map((item, i) => (
                 <motion.div
                   key={i}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ delay: i * 0.1, duration: 0.8 }}
-                  viewport={{ once: true }}
                   className="bg-white/5 p-8 rounded-2xl border border-white/5 hover:bg-white/10 transition-all group"
                 >
                   <div className="mb-6 text-primary group-hover:scale-110 transition-transform duration-500">

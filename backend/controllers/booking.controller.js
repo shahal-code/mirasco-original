@@ -1,4 +1,17 @@
 import Booking from '../models/Booking.model.js';
+import nodemailer from 'nodemailer';
+
+// Configure Nodemailer transporter (Fallback to console if credentials missing)
+const transporter = nodemailer.createTransport({
+  service: 'gmail', // You can change this to another service
+  auth: {
+    user: process.env.EMAIL_USER || 'placeholder@gmail.com',
+    pass: process.env.EMAIL_PASS || 'placeholder_password',
+  },
+  tls: {
+    rejectUnauthorized: false
+  }
+});
 
 export const getBookings = async (req, res) => {
   try {
@@ -30,6 +43,36 @@ export const createBooking = async (req, res) => {
     });
 
     const createdBooking = await booking.save();
+
+    // Send Email Notification (Non-blocking)
+    if (process.env.EMAIL_USER && process.env.EMAIL_PASS) {
+      const mailOptions = {
+        from: process.env.EMAIL_USER,
+        to: process.env.ADMIN_EMAIL || process.env.EMAIL_USER,
+        subject: `New Mirasco Booking: ${eventType} by ${name}`,
+        html: `
+          <h3>New Bespoke Reservation</h3>
+          <p><strong>Name:</strong> ${name}</p>
+          <p><strong>Phone:</strong> ${phone}</p>
+          <p><strong>Event Type:</strong> ${eventType}</p>
+          <p><strong>Date:</strong> ${new Date(date).toLocaleDateString()}</p>
+          <p><strong>Message:</strong> ${message || 'N/A'}</p>
+          <br/>
+          <p>Please respond to the client promptly.</p>
+        `,
+      };
+
+      transporter.sendMail(mailOptions, (error, info) => {
+        if (error) {
+          console.error("Error sending booking email:", error);
+        } else {
+          console.log("Booking Email sent: " + info.response);
+        }
+      });
+    } else {
+      console.log("Mock Email Sent (EMAIL_USER not configured in .env):", `To ${name} for ${eventType}`);
+    }
+
     res.status(201).json(createdBooking);
   } catch (error) {
     console.error(error);

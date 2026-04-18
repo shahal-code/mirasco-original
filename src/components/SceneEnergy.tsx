@@ -64,20 +64,12 @@ const SceneEnergy = () => {
     <section ref={ref} className="relative min-h-screen overflow-hidden py-24 md:py-32">
       <motion.div style={{ y }} className="relative z-10 mx-auto max-w-7xl px-4 md:px-6">
         <motion.p
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          transition={{ duration: 1 }}
-          viewport={{ once: true }}
           className="mb-6 text-center font-body text-xs uppercase tracking-[0.5em] text-primary"
         >
           Scene 02
         </motion.p>
 
         <motion.h2
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 0.2 }}
-          viewport={{ once: true }}
           className="text-gradient-gold mb-16 text-center font-display text-5xl font-bold md:text-7xl"
         >
           The Energy
@@ -88,10 +80,6 @@ const SceneEnergy = () => {
           {images.map((img, i) => (
             <motion.div
               key={i}
-              initial={{ opacity: 0, scale: 0.9 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.6, delay: i * 0.1 }}
-              viewport={{ once: true }}
               className="overflow-hidden rounded-lg border-gold-subtle"
             >
               {img.isVideo ? (
@@ -125,10 +113,6 @@ const SceneEnergy = () => {
           ].map((pos, i) => (
             <motion.div
               key={i}
-              initial={{ opacity: 0, scale: 0.8 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.8, delay: i * 0.15 }}
-              viewport={{ once: true }}
               whileHover={{ scale: 1.05, zIndex: 10, rotate: 0 }}
               className="absolute overflow-hidden rounded-lg border-gold-subtle shadow-2xl transition-shadow duration-500 hover:glow-gold"
               style={{

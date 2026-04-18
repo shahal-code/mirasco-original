@@ -10,12 +10,10 @@ import ProductionSection from "@/components/ProductionSection";
 import Testimonials from "@/components/Testimonials";
 import SocialFeed from "@/components/SocialFeed";
 import ContactSection from "@/components/ContactSection";
-import BookingModal from "@/components/BookingModal";
 import MainLayout from "@/layouts/MainLayout";
 
 const Index = () => {
   const [loading, setLoading] = useState(true);
-  const [isBookingOpen, setIsBookingOpen] = useState(false);
 
   useEffect(() => {
     const timer = setTimeout(() => setLoading(false), 2800);
@@ -55,12 +53,7 @@ const Index = () => {
         <WorksShowcase />
 
         {/* Final Action / Inquiry */}
-        <ContactSection onBookClick={() => setIsBookingOpen(true)} />
-
-        <BookingModal
-          isOpen={isBookingOpen}
-          onClose={() => setIsBookingOpen(false)}
-        />
+        <ContactSection />
       </div>
     </MainLayout>
   );

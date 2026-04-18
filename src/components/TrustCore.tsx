@@ -29,10 +29,6 @@ const TrustCore = () => {
           {qualities.map((item, i) => (
             <motion.div
               key={i}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: i * 0.2, duration: 1, ease: [0.16, 1, 0.3, 1] }}
-              viewport={{ once: true }}
               className="flex flex-col items-center text-center group"
             >
               <div className="mb-10 relative">

@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 import { Instagram, Mail, MessageCircle, MapPin, ArrowRight } from "lucide-react";
 import { useSettings } from "../hooks/useSettings";
 
@@ -48,18 +49,11 @@ const ContactSection = ({ onBookClick }: ContactSectionProps) => {
       <div className="mx-auto max-w-7xl px-6 relative z-10">
         <div className="text-center mb-24">
           <motion.p
-            initial={{ opacity: 0, tracking: "0.2em" }}
-            whileInView={{ opacity: 1, tracking: "0.8em" }}
-            viewport={{ once: true }}
             className="mb-8 font-body text-xs uppercase text-primary font-bold"
           >
             Connect With Us
           </motion.p>
           <motion.h2
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1 }}
-            viewport={{ once: true }}
             className="font-display text-5xl md:text-9xl font-light italic text-foreground tracking-tighter leading-none"
           >
             Direct <span className="text-gradient-gold block md:inline font-bold not-italic">Lines.</span>
@@ -70,10 +64,6 @@ const ContactSection = ({ onBookClick }: ContactSectionProps) => {
           {contactMethods.map((method, i) => (
             <motion.div
               key={i}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: i * 0.1, duration: 0.8 }}
-              viewport={{ once: true }}
               onClick={method.action}
               className={`glass-panel group relative p-10 md:p-14 rounded-[3rem] border border-primary/10 cursor-pointer overflow-hidden transition-all duration-700 bg-black/20 ${method.color}`}
             >
@@ -105,15 +95,13 @@ const ContactSection = ({ onBookClick }: ContactSectionProps) => {
               <p className="font-body text-sm uppercase tracking-[0.4em] text-muted-foreground">Kozichena, Kerala, India</p>
             </div>
             
-            <motion.button
-              onClick={onBookClick}
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
+            <Link
+              to="/book"
               className="bg-primary text-black px-16 py-6 rounded-full font-body text-xs uppercase tracking-[0.3em] font-bold shadow-[0_20px_50px_rgba(212,175,55,0.3)] hover:bg-white transition-all flex items-center gap-4 group"
             >
               Start a Bespoke Project
               <ArrowRight size={18} className="group-hover:translate-x-2 transition-transform" />
-            </motion.button>
+            </Link>
           </div>
         </div>
       </div>

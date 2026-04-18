@@ -43,10 +43,6 @@ const Stages = () => {
           <div className="mx-auto max-w-7xl px-6">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
               <motion.div
-                initial={{ opacity: 0, x: -50 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                transition={{ duration: 1 }}
-                viewport={{ once: true }}
               >
                 <div className="flex items-center gap-4 mb-6">
                   <div className="h-px w-12 bg-[#D4af37]" />
@@ -77,10 +73,6 @@ const Stages = () => {
               </motion.div>
 
               <motion.div
-                initial={{ opacity: 0, scale: 0.9 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 1 }}
-                viewport={{ once: true }}
                 className="relative rounded-3xl overflow-hidden border border-white/10 shadow-2xl"
               >
                 <img 
@@ -110,10 +102,6 @@ const Stages = () => {
                ].map((item, i) => (
                 <motion.div
                   key={i}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ delay: i * 0.1 }}
-                  viewport={{ once: true }}
                   className="bg-white/5 rounded-2xl overflow-hidden border border-white/5 group hover:border-[#D4af37]/30 transition-all"
                 >
                   <div className="h-64 overflow-hidden">

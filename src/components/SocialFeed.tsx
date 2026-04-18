@@ -62,10 +62,6 @@ const SocialFeed = () => {
       <div className="mx-auto max-w-7xl px-6 relative z-10">
         <div className="mb-16 text-center">
           <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            viewport={{ once: true }}
             className="flex items-center justify-center gap-4 mb-4"
           >
             <div className="h-[1px] w-12 bg-[#800020]/30" />
@@ -74,20 +70,12 @@ const SocialFeed = () => {
           </motion.div>
 
           <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2, duration: 1 }}
-            viewport={{ once: true }}
             className="font-display text-4xl md:text-7xl leading-none mb-8 text-[#5C4033]"
           >
             <span className="italic font-light">REELS</span> <span className="font-light italic">&</span> <span className="font-bold text-[#D4AF37]">HIGHLIGHTS</span>
           </motion.h2>
 
           <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.4, duration: 0.8 }}
-            viewport={{ once: true }}
             className="font-body text-[#5C4033]/70 text-sm md:text-base max-w-2xl mx-auto leading-relaxed italic"
           >
             Step inside the world of Mirasco through our latest cinematic highlights on Instagram.
@@ -123,10 +111,6 @@ const SocialFeed = () => {
           ) : reels.map((reel, index) => (
             <motion.div
               key={reel._id}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: index * 0.1, duration: 0.8 }}
-              viewport={{ once: true }}
               className="flex-none w-[300px] md:w-[350px] flex flex-col items-center snap-center"
             >
               <div className="w-full bg-white rounded-lg shadow-sm overflow-hidden min-h-[500px]">

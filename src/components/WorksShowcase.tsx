@@ -61,19 +61,12 @@ const WorksShowcase = () => {
     <section className="relative overflow-hidden py-32">
       <div className="mx-auto max-w-7xl px-6">
         <motion.p
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
           className="mb-6 text-center font-body text-xs uppercase tracking-[0.5em] text-primary"
         >
           Portfolio
         </motion.p>
 
         <motion.h2
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 0.2 }}
-          viewport={{ once: true }}
           className="text-gradient-gold mb-16 text-center font-display text-5xl font-bold md:text-7xl"
         >
           Production Portfolio
@@ -84,10 +77,6 @@ const WorksShowcase = () => {
           {works.map((work, i) => (
             <motion.div
               key={i}
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: i * 0.1 }}
-              viewport={{ once: true }}
               layoutId={`work-${i}`}
               onClick={() => setSelected(i)}
               className={`group relative cursor-pointer overflow-hidden rounded-xl border-gold-subtle ${i === 0 ? "md:col-span-2 md:row-span-2" : ""

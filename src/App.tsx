@@ -11,8 +11,10 @@ import Lights from "./pages/Lights";
 import Contact from "./pages/Contact";
 import ProductionDetails from "./pages/ProductionDetails";
 import Maintenance from "./pages/Maintenance";
+import BookingPage from "./pages/BookingPage";
 import NotFound from "./pages/NotFound.tsx";
 import ScrollToTop from "./components/ScrollToTop";
+import ProtectedRoute from "./components/ProtectedRoute";
 
 import AdminLayout from "./layouts/AdminLayout";
 import Login from "./pages/admin/Login";
@@ -48,20 +50,23 @@ const App = () => (
           <Route path="/lights" element={<Lights />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/production" element={<ProductionDetails />} />
+          <Route path="/book" element={<BookingPage />} />
 
           {/* Admin Routes */}
           <Route path="/admin/login" element={<Login />} />
-          <Route path="/admin" element={<AdminLayout />}>
-            <Route path="dashboard" element={<Dashboard />} />
-            <Route path="events" element={<ManageEvents />} />
-            <Route path="media" element={<MediaUpload />} />
-            <Route path="showcase" element={<ShowcaseControl />} />
-            <Route path="bookings" element={<Bookings />} />
-            <Route path="settings" element={<Settings />} />
-            <Route path="home" element={<ManageHome />} />
-            <Route path="services" element={<ManageServices />} />
-            <Route path="testimonials" element={<ManageTestimonials />} />
-            <Route path="reels" element={<ManageReels />} />
+          <Route element={<ProtectedRoute />}>
+            <Route path="/admin" element={<AdminLayout />}>
+              <Route path="dashboard" element={<Dashboard />} />
+              <Route path="events" element={<ManageEvents />} />
+              <Route path="media" element={<MediaUpload />} />
+              <Route path="showcase" element={<ShowcaseControl />} />
+              <Route path="bookings" element={<Bookings />} />
+              <Route path="settings" element={<Settings />} />
+              <Route path="home" element={<ManageHome />} />
+              <Route path="services" element={<ManageServices />} />
+              <Route path="testimonials" element={<ManageTestimonials />} />
+              <Route path="reels" element={<ManageReels />} />
+            </Route>
           </Route>
 
           <Route path="*" element={<NotFound />} />

@@ -53,26 +53,14 @@ const ServicesSection = () => {
       <div className="relative z-10 mx-auto max-w-7xl px-6">
         <div className="mb-20 flex flex-col items-center text-center md:mb-32">
           <motion.div
-            initial={{ width: 0 }}
-            whileInView={{ width: 60 }}
-            transition={{ duration: 1 }}
-            viewport={{ once: true }}
             className="mb-8 h-px bg-primary"
           />
           <motion.p
-            initial={{ opacity: 0, y: 10 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            viewport={{ once: true }}
             className="mb-4 font-body text-xs uppercase tracking-[0.6em] text-primary"
           >
             The Portfolio
           </motion.p>
           <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.2 }}
-            viewport={{ once: true }}
             className="font-display text-5xl font-light italic leading-tight text-foreground md:text-8xl"
           >
             Elegance <span className="text-gradient-gold block font-bold not-italic font-display md:inline">Defined.</span>
@@ -83,10 +71,6 @@ const ServicesSection = () => {
           {services.map((service, i) => (
             <motion.div
               key={i}
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1, delay: i % 2 * 0.2 }}
-              viewport={{ once: true, margin: "-50px" }}
               className={`group relative flex flex-col will-change-transform ${i % 2 !== 0 ? "md:mt-32" : ""}`}
             >
               <div className="relative mb-8 aspect-[4/5] w-full overflow-hidden rounded-3xl border border-primary/10 shadow-2xl transition-transform duration-700 group-hover:border-primary/30">
@@ -101,9 +85,6 @@ const ServicesSection = () => {
 
                 <div className="absolute left-6 top-6 overflow-hidden md:left-8 md:top-8">
                   <motion.span
-                    initial={{ y: 20, opacity: 0 }}
-                    whileInView={{ y: 0, opacity: 1 }}
-                    transition={{ delay: 0.5 }}
                     className="glass-panel block rounded-full px-4 py-2 font-body text-[10px] uppercase tracking-widest text-primary border-primary/20"
                   >
                     {service.tag}

@@ -1,25 +1,100 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
-import { Calendar, PartyPopper, User, ArrowRight, ArrowLeft, MessageCircle, CheckCircle2 } from "lucide-react";
+import { useForm, Controller } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import * as z from "zod";
+import { Calendar, PartyPopper, User, ArrowRight, ArrowLeft, MessageCircle, CheckCircle2, Loader2 } from "lucide-react";
 import { useSettings } from "../hooks/useSettings";
+import { toast } from "sonner";
+import api from "../lib/api";
 
 const eventTypes = ["Wedding", "Corporate Event", "Birthday Party", "Concert", "Gala Dinner", "Private Party"];
+
+const bookingSchema = z.object({
+  eventType: z.string().min(1, "Please select an event type"),
+  date: z.string().min(1, "Please select a date"),
+  name: z.string().min(2, "Name must be at least 2 characters"),
+  phone: z.string().min(10, "Phone number must be at least 10 digits"),
+  message: z.string().optional()
+});
+
+type BookingFormValues = z.infer<typeof bookingSchema>;
 
 const BookingSection = ({ isModal = false }: { isModal?: boolean }) => {
   const { settings, getFullWhatsAppNumber } = useSettings();
   const [step, setStep] = useState(1);
-  const [eventType, setEventType] = useState("");
-  const [date, setDate] = useState("");
-  const [name, setName] = useState("");
-  const [phone, setPhone] = useState("");
-  const [details, setDetails] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleWhatsApp = () => {
-    const fullNumber = getFullWhatsAppNumber() || "1234567890"; // Fallback to avoid dead links
-    const msg = encodeURIComponent(
-      `Hi Mirasco Events, I want to book a ${eventType} on ${date}.\n\nName: ${name}\nPhone: ${phone}\nDetails: ${details}`
-    );
-    window.open(`https://wa.me/${fullNumber}?text=${msg}`, "_blank");
+  const {
+    control,
+    handleSubmit,
+    watch,
+    setValue,
+    trigger,
+    formState: { errors }
+  } = useForm<BookingFormValues>({
+    resolver: zodResolver(bookingSchema),
+    defaultValues: {
+      eventType: "",
+      date: "",
+      name: "",
+      phone: "",
+      message: ""
+    },
+    mode: "onChange" // validates on change so next button can be disabled accurately
+  });
+
+  const eventType = watch("eventType");
+  const date = watch("date");
+  const name = watch("name");
+  const phone = watch("phone");
+
+  const onSubmit = async (data: BookingFormValues) => {
+    setIsSubmitting(true);
+    try {
+      // 1. Submit to Backend API
+      await api.post('/bookings', {
+        name: data.name,
+        phone: data.phone,
+        eventType: data.eventType,
+        date: data.date,
+        message: data.message
+      });
+
+      // 2. Show Success Toast
+      toast.success("Reservation request sent successfully!", {
+        description: "Our team will contact you shortly."
+      });
+      
+      // 3. Open WhatsApp for immediate connection
+      const fullNumber = getFullWhatsAppNumber() || "1234567890";
+      const msg = encodeURIComponent(
+        `Hi Mirasco Events, I want to book a ${data.eventType} on ${data.date}.\n\nName: ${data.name}\nPhone: ${data.phone}\nDetails: ${data.message || 'N/A'}`
+      );
+      
+      setTimeout(() => {
+        window.open(`https://wa.me/${fullNumber}?text=${msg}`, "_blank");
+        // Reset form or close modal logic could go here
+      }, 1000);
+
+    } catch (error) {
+      console.error(error);
+      toast.error("Failed to send request", {
+        description: "Please try again or contact us directly."
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const handleNextStep = async (targetStep: number) => {
+    let isValid = false;
+    if (step === 1) isValid = await trigger("eventType");
+    if (step === 2) isValid = await trigger(["date"]);
+    
+    if (isValid || targetStep < step) {
+      setStep(targetStep);
+    }
   };
 
   const containerClass = isModal ? "p-0" : "relative overflow-hidden py-32 md:py-48 px-6";
@@ -32,20 +107,12 @@ const BookingSection = ({ isModal = false }: { isModal?: boolean }) => {
         {!isModal && (
           <div className="flex flex-col items-center text-center mb-20 md:mb-32">
             <motion.p
-              initial={{ opacity: 0, letterSpacing: "0.1em" }}
-              whileInView={{ opacity: 1, letterSpacing: "0.8em" }}
-              viewport={{ once: true }}
               className="mb-8 font-body text-xs uppercase text-primary font-bold"
             >
               Reservations
             </motion.p>
 
-
           <motion.h2
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.2 }}
-            viewport={{ once: true }}
             className="text-gradient-gold mb-8 font-display text-5xl md:text-8xl font-light italic leading-tight"
           >
             Create Your <span className="font-bold not-italic">Moment.</span>
@@ -62,7 +129,7 @@ const BookingSection = ({ isModal = false }: { isModal?: boolean }) => {
           {!isModal && (
             <div className="lg:col-span-3 flex lg:flex-col items-center lg:items-start justify-center lg:justify-start gap-8 lg:gap-12">
               {[1, 2, 3].map((s) => (
-                <div key={s} className="flex items-center gap-6 group cursor-pointer" onClick={() => step > s && setStep(s)}>
+                <div key={s} className="flex items-center gap-6 group cursor-pointer" onClick={() => handleNextStep(s)}>
                   <div
                     className={`relative flex h-14 w-14 items-center justify-center rounded-full font-display text-lg transition-all duration-700 ${
                       step >= s
@@ -118,7 +185,10 @@ const BookingSection = ({ isModal = false }: { isModal?: boolean }) => {
                       {eventTypes.map((type) => (
                         <button
                           key={type}
-                          onClick={() => setEventType(type)}
+                          onClick={() => {
+                            setValue("eventType", type);
+                            trigger("eventType");
+                          }}
                           className={`group relative rounded-2xl border p-6 text-left transition-all duration-500 overflow-hidden ${
                             eventType === type
                               ? "border-primary bg-primary/10"
@@ -139,9 +209,10 @@ const BookingSection = ({ isModal = false }: { isModal?: boolean }) => {
                         </button>
                       ))}
                     </div>
+                    {errors.eventType && <p className="text-red-500 text-sm">{errors.eventType.message}</p>}
 
                     <button
-                      onClick={() => eventType && setStep(2)}
+                      onClick={() => handleNextStep(2)}
                       disabled={!eventType}
                       className="group flex w-full items-center justify-center gap-4 rounded-2xl bg-primary py-5 font-body text-xs uppercase tracking-[0.3em] font-bold text-black transition-all hover:bg-white disabled:opacity-20"
                     >
@@ -165,15 +236,23 @@ const BookingSection = ({ isModal = false }: { isModal?: boolean }) => {
                     </div>
 
                     <div className="relative group">
-                      <Calendar className="absolute left-6 top-1/2 -translate-y-1/2 text-primary group-focus-within:opacity-100 transition-opacity pointer-events-none z-10" size={24} />
-                      <input
-                        type="date"
-                        value={date}
-                        onChange={(e) => setDate(e.target.value)}
-                        style={{ colorScheme: 'dark' }}
-                        className="w-full rounded-2xl border border-primary/20 bg-white/5 pl-16 pr-8 py-6 font-display text-xl text-primary outline-none focus:border-primary/50 transition-all cursor-pointer hover:bg-white/10"
+                       <Controller
+                        name="date"
+                        control={control}
+                        render={({ field }) => (
+                          <>
+                            <Calendar className="absolute left-6 top-1/2 -translate-y-1/2 text-primary group-focus-within:opacity-100 transition-opacity pointer-events-none z-10" size={24} />
+                            <input
+                              type="date"
+                              {...field}
+                              style={{ colorScheme: 'dark' }}
+                              className={`w-full rounded-2xl border ${errors.date ? 'border-red-500' : 'border-primary/20'} bg-white/5 pl-16 pr-8 py-6 font-display text-xl text-primary outline-none focus:border-primary/50 transition-all cursor-pointer hover:bg-white/10`}
+                            />
+                          </>
+                        )}
                       />
                     </div>
+                    {errors.date && <p className="text-red-500 text-sm mt-1">{errors.date.message}</p>}
 
                     <div className="flex flex-col sm:flex-row gap-4">
                       <button
@@ -183,7 +262,7 @@ const BookingSection = ({ isModal = false }: { isModal?: boolean }) => {
                         <ArrowLeft size={16} /> Back
                       </button>
                       <button
-                        onClick={() => date && setStep(3)}
+                        onClick={() => handleNextStep(3)}
                         disabled={!date}
                         className="flex-1 flex items-center justify-center gap-4 rounded-2xl bg-primary py-5 font-body text-xs uppercase tracking-[0.3em] font-bold text-black transition-all hover:bg-white disabled:opacity-20"
                       >
@@ -207,52 +286,83 @@ const BookingSection = ({ isModal = false }: { isModal?: boolean }) => {
                       <p className="font-body text-sm text-muted-foreground">Connecting you with our head production team.</p>
                     </div>
 
-                    <div className="space-y-4">
+                    <div className="space-y-6">
                       <div className="relative group">
-                        <User className="absolute left-6 top-1/2 -translate-y-1/2 text-primary opacity-40 group-focus-within:opacity-100 transition-opacity" size={20} />
-                        <input
-                          type="text"
-                          placeholder="Honorable Full Name"
-                          value={name}
-                          onChange={(e) => setName(e.target.value)}
-                          className="w-full rounded-2xl border border-primary/10 bg-black/40 pl-16 pr-8 py-5 font-body text-foreground placeholder:text-muted-foreground/30 outline-none focus:border-primary/40 transition-all"
+                        <Controller
+                          name="name"
+                          control={control}
+                          render={({ field }) => (
+                            <>
+                              <User className="absolute left-6 top-1/2 -translate-y-1/2 text-primary opacity-40 group-focus-within:opacity-100 transition-opacity" size={20} />
+                              <input
+                                type="text"
+                                {...field}
+                                placeholder="Honorable Full Name"
+                                className={`w-full rounded-2xl border ${errors.name ? 'border-red-500' : 'border-primary/10'} bg-black/40 pl-16 pr-8 py-5 font-body text-foreground placeholder:text-muted-foreground/30 outline-none focus:border-primary/40 transition-all`}
+                              />
+                            </>
+                          )}
+                        />
+                        {errors.name && <p className="text-red-500 text-sm mt-2">{errors.name.message}</p>}
+                      </div>
+                      
+                      <div className="relative group">
+                         <Controller
+                          name="phone"
+                          control={control}
+                          render={({ field }) => (
+                            <>
+                              <MessageCircle className="absolute left-6 top-1/2 -translate-y-1/2 text-primary opacity-40 group-focus-within:opacity-100 transition-opacity" size={20} />
+                              <input
+                                type="tel"
+                                {...field}
+                                onChange={(e) => field.onChange(e.target.value.replace(/\\D/g, ''))}
+                                placeholder="Phone Number (WhatsApp Preferred)"
+                                className={`w-full rounded-2xl border ${errors.phone ? 'border-red-500' : 'border-primary/10'} bg-black/40 pl-16 pr-8 py-5 font-body text-foreground placeholder:text-muted-foreground/30 outline-none focus:border-primary/40 transition-all font-mono`}
+                              />
+                            </>
+                          )}
+                        />
+                        {errors.phone && <p className="text-red-500 text-sm mt-2">{errors.phone.message}</p>}
+                      </div>
+
+                      <div className="relative group">
+                         <Controller
+                          name="message"
+                          control={control}
+                          render={({ field }) => (
+                            <textarea
+                              {...field}
+                              placeholder="Share your cinematic vision with us..."
+                              rows={4}
+                              className="w-full resize-none rounded-2xl border border-primary/10 bg-black/40 p-8 font-body text-foreground placeholder:text-muted-foreground/30 outline-none focus:border-primary/40 transition-all"
+                            />
+                          )}
                         />
                       </div>
-                      <div className="relative group">
-                        <MessageCircle className="absolute left-6 top-1/2 -translate-y-1/2 text-primary opacity-40 group-focus-within:opacity-100 transition-opacity" size={20} />
-                        <input
-                          type="tel"
-                          placeholder="Phone Number (WhatsApp Preferred)"
-                          value={phone}
-                          onChange={(e) => setPhone(e.target.value.replace(/\D/g, ''))}
-                          className="w-full rounded-2xl border border-primary/10 bg-black/40 pl-16 pr-8 py-5 font-body text-foreground placeholder:text-muted-foreground/30 outline-none focus:border-primary/40 transition-all font-mono"
-                        />
-                      </div>
-                      <textarea
-                        placeholder="Share your cinematic vision with us..."
-                        value={details}
-                        onChange={(e) => setDetails(e.target.value)}
-                        rows={4}
-                        className="w-full resize-none rounded-2xl border border-primary/10 bg-black/40 p-8 font-body text-foreground placeholder:text-muted-foreground/30 outline-none focus:border-primary/40 transition-all"
-                      />
                     </div>
 
                     <div className="flex flex-col sm:flex-row gap-4">
                       <button
                         onClick={() => setStep(2)}
                         className="flex items-center justify-center gap-3 rounded-2xl border border-primary/20 px-10 py-5 font-body text-xs uppercase tracking-widest text-muted-foreground hover:text-primary transition-all"
+                        type="button"
                       >
                         <ArrowLeft size={16} /> Back
                       </button>
                       <button
-                        onClick={handleWhatsApp}
-                        disabled={!name || phone.length < 10}
+                        onClick={handleSubmit(onSubmit)}
+                        disabled={isSubmitting || !name || phone.length < 10}
                         className="flex-1 group flex items-center justify-center gap-4 rounded-2xl bg-[#25D366] py-5 font-body text-xs uppercase tracking-[0.3em] font-bold text-black hover:bg-white transition-all disabled:opacity-20"
                       >
-                        <MessageCircle size={18} /> Send to Concierge
-                        <motion.div animate={{ x: [0, 5, 0] }} transition={{ repeat: Infinity, duration: 1.5 }}>
-                          <ArrowRight size={16} />
-                        </motion.div>
+                        {isSubmitting ? (
+                           <><Loader2 className="animate-spin" size={18} /> Processing...</>
+                        ) : (
+                           <><MessageCircle size={18} /> Confirm & Connect
+                           <motion.div animate={{ x: [0, 5, 0] }} transition={{ repeat: Infinity, duration: 1.5 }}>
+                             <ArrowRight size={16} />
+                           </motion.div></>
+                        )}
                       </button>
                     </div>
                   </motion.div>

@@ -74,17 +74,11 @@ const SceneMoments = () => {
       <section className="relative w-full bg-background py-20 px-4 overflow-hidden">
         <div className="mx-auto max-w-7xl mb-10">
           <motion.p
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
             className="mb-4 text-center font-body text-xs uppercase tracking-[0.5em] text-primary"
           >
             Scene 03
           </motion.p>
           <motion.h2
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
             className="text-gradient-gold text-center font-display text-4xl font-bold"
           >
             The Moments
@@ -137,19 +131,11 @@ const SceneMoments = () => {
         <div className="w-full">
             <div className="mx-auto max-w-7xl px-6 mb-12">
                 <motion.p
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
-                transition={{ duration: 1 }}
-                viewport={{ once: true }}
                 className="mb-4 text-center font-body text-xs uppercase tracking-[0.5em] text-primary"
                 >
                 Scene 03
                 </motion.p>
                 <motion.h2
-                initial={{ opacity: 0, y: 40 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 1, delay: 0.2 }}
-                viewport={{ once: true }}
                 className="text-gradient-gold text-center font-display text-5xl font-bold md:text-7xl"
                 >
                 The Moments
@@ -190,10 +176,6 @@ const SceneMoments = () => {
                     </h3>
                     <motion.div
                         className="mt-4 line-gold"
-                        initial={{ width: 0 }}
-                        whileInView={{ width: 60 }}
-                        transition={{ duration: 0.8, delay: 0.3 }}
-                        viewport={{ once: true }}
                     />
                     </div>
                 </motion.div>
