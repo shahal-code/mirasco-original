@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, ChevronLeft } from "lucide-react";
+import clientLogo from "@/assets/mirasco-client-logo.png";
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -63,9 +64,12 @@ const Navbar = () => {
               animate={{ opacity: 1, x: 0 }}
               className="relative"
             >
-              <span className="font-display text-2xl md:text-3xl font-bold tracking-tighter text-white group-hover:text-primary transition-colors duration-500">MIRASCO</span>
-              <span className="block font-body text-[8px] uppercase tracking-[0.5em] text-primary/80 group-hover:text-primary transition-colors duration-500">Events & Experiences</span>
-              <div className="absolute -bottom-1 left-0 w-0 h-px bg-primary group-hover:w-full transition-all duration-700" />
+              <img 
+                src={clientLogo} 
+                alt="Mirasco Logo" 
+                className="h-10 md:h-14 w-auto object-contain transition-transform duration-500 group-hover:scale-[1.02]"
+              />
+              <div className="absolute -bottom-2 left-0 w-0 h-[2px] bg-primary group-hover:w-full transition-all duration-700" />
             </motion.div>
           </Link>
 
