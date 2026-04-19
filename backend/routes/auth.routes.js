@@ -1,3 +1,4 @@
+import express from 'express';
 import { loginAdmin, createInitialAdmin, updateAdminProfile } from '../controllers/auth.controller.js';
 import { protectRoute } from '../middleware/auth.middleware.js';
 
