@@ -1,12 +1,13 @@
 import { useState, useEffect } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { Menu, X, ChevronLeft } from "lucide-react";
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const location = useLocation();
+  const navigate = useNavigate();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -51,22 +52,34 @@ const Navbar = () => {
         }`}
       >
         <div className="mx-auto max-w-7xl px-6 flex items-center justify-between">
-          {/* Logo */}
-          <Link
-            to="/"
-            onClick={() => setMobileMenuOpen(false)}
-            className="flex flex-col cursor-pointer group reltive z-[60]"
-          >
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              className="relative"
+          <div className="flex items-center gap-4">
+            {/* Back Button (Mobile Only, if not on home) */}
+            {location.pathname !== "/" && (
+              <button
+                onClick={() => navigate(-1)}
+                className="md:hidden p-2 rounded-full border border-white/10 bg-white/5 text-white/60 active:scale-95 transition-all"
+              >
+                <ChevronLeft size={20} />
+              </button>
+            )}
+
+            {/* Logo */}
+            <Link
+              to="/"
+              onClick={() => setMobileMenuOpen(false)}
+              className="flex flex-col cursor-pointer group reltive z-[60]"
             >
-              <span className="font-display text-2xl md:text-3xl font-bold tracking-tighter text-white group-hover:text-primary transition-colors duration-500">MIRASCO</span>
-              <span className="block font-body text-[8px] uppercase tracking-[0.5em] text-primary/80 group-hover:text-primary transition-colors duration-500">Events & Experiences</span>
-              <div className="absolute -bottom-1 left-0 w-0 h-px bg-primary group-hover:w-full transition-all duration-700" />
-            </motion.div>
-          </Link>
+              <motion.div
+                initial={{ opacity: 0, x: -20 }}
+                animate={{ opacity: 1, x: 0 }}
+                className="relative"
+              >
+                <span className="font-display text-2xl md:text-3xl font-bold tracking-tighter text-white group-hover:text-primary transition-colors duration-500">MIRASCO</span>
+                <span className="block font-body text-[8px] uppercase tracking-[0.5em] text-primary/80 group-hover:text-primary transition-colors duration-500">Events & Experiences</span>
+                <div className="absolute -bottom-1 left-0 w-0 h-px bg-primary group-hover:w-full transition-all duration-700" />
+              </motion.div>
+            </Link>
+          </div>
 
           {/* Desktop Nav */}
           <div className="hidden md:flex items-center gap-16">
@@ -104,22 +117,15 @@ const Navbar = () => {
 
           {/* Mobile Toggle */}
           <button
-            className="md:hidden relative z-[110] flex items-center justify-center rounded-full border border-white/20 bg-black/40 backdrop-blur-xl p-4 transition-all hover:bg-white/10 group active:scale-95"
+            className="md:hidden relative z-[110] flex items-center justify-center rounded-full border border-white/20 bg-black/40 backdrop-blur-xl p-4 px-6 transition-all hover:bg-white/10 group active:scale-95"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           >
-            <div className="w-6 h-5 flex flex-col justify-between items-center transition-all">
-               <motion.span 
-                 animate={mobileMenuOpen ? { rotate: 45, y: 8 } : { rotate: 0, y: 0 }}
-                 className="w-full h-[1.5px] bg-white rounded-full transition-all"
-               />
-               <motion.span 
-                 animate={mobileMenuOpen ? { opacity: 0, x: 20 } : { opacity: 1, x: 0 }}
-                 className="w-4 h-[1.5px] bg-primary rounded-full transition-all"
-               />
-               <motion.span 
-                 animate={mobileMenuOpen ? { rotate: -45, y: -8 } : { rotate: 0, y: 0 }}
-                 className="w-full h-[1.5px] bg-white rounded-full transition-all"
-               />
+            <div className="text-white">
+               {mobileMenuOpen ? (
+                 <X size={24} />
+               ) : (
+                 <span className="font-body text-[10px] uppercase tracking-[0.4em] font-black text-primary">Menu</span>
+               )}
             </div>
           </button>
         </div>

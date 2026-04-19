@@ -27,7 +27,7 @@ export default function AdminLayout() {
   if (loading) {
     return (
       <div className="h-screen w-full flex items-center justify-center bg-[#0A0203] text-[#D4af37]">
-        <motion.div 
+        <motion.div
           animate={{ rotate: 360 }}
           transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
           className="w-12 h-12 border-2 border-[#D4af37]/20 border-t-[#D4af37] rounded-full"
@@ -91,7 +91,7 @@ export default function AdminLayout() {
                 <Icon size={18} className={isActive ? 'text-[#D4af37]' : 'text-inherit'} />
                 <span className="font-body text-[11px] uppercase tracking-[0.2em] font-bold">{item.name}</span>
                 {isActive && (
-                  <motion.div 
+                  <motion.div
                     layoutId="desktop-active-pill"
                     className="ml-auto w-1 h-4 bg-[#D4af37] rounded-full"
                   />
@@ -130,7 +130,7 @@ export default function AdminLayout() {
             exit={{ opacity: 0 }}
             className="fixed inset-0 z-[100] bg-[#0A0203]/95 backdrop-blur-2xl flex flex-col items-center justify-center p-10 lg:hidden"
           >
-            <button 
+            <button
               onClick={() => setIsMobileMenuOpen(false)}
               className="absolute top-10 right-10 p-4 rounded-full bg-white/5 text-[#D4af37] border border-white/10"
             >
@@ -165,7 +165,7 @@ export default function AdminLayout() {
                   </motion.div>
                 );
               })}
-              
+
               <div className="pt-10">
                 <button
                   onClick={logout}
@@ -190,24 +190,24 @@ export default function AdminLayout() {
               </h1>
             </div>
           </div>
-          
+
           <div className="flex items-center space-x-6">
-             <div className="hidden sm:flex flex-col items-end">
-               <span className="text-[10px] uppercase tracking-widest text-[#D4af37] font-bold">Administrator</span>
-               <span className="text-[8px] text-white/40 uppercase tracking-widest">Active Session</span>
-             </div>
-             <div className="h-10 w-10 rounded-full bg-gradient-to-tr from-[#D4af37]/20 to-[#D4af37]/40 p-[1px] transition-transform hover:scale-105 active:scale-95">
-               <div className="h-full w-full rounded-full bg-[#0A0203] flex items-center justify-center border border-[#D4af37]/20">
-                 <span className="font-display text-sm italic text-[#D4af37]">M</span>
-               </div>
-             </div>
+            <div className="hidden sm:flex flex-col items-end">
+              <span className="text-[10px] uppercase tracking-widest text-[#D4af37] font-bold">Administrator</span>
+              <span className="text-[8px] text-white/40 uppercase tracking-widest">Active Session</span>
+            </div>
+            <div className="h-10 w-10 rounded-full bg-gradient-to-tr from-[#D4af37]/20 to-[#D4af37]/40 p-[1px] transition-transform hover:scale-105 active:scale-95">
+              <div className="h-full w-full rounded-full bg-[#0A0203] flex items-center justify-center border border-[#D4af37]/20">
+                <span className="font-display text-sm italic text-[#D4af37]">M</span>
+              </div>
+            </div>
           </div>
         </header>
 
         <main className="flex-1 overflow-y-auto overflow-x-hidden p-6 lg:p-10 bg-[#0A0203] relative pb-32 lg:pb-10">
           {/* Subtle background glow */}
           <div className="absolute top-0 right-0 w-96 h-96 bg-[#D4af37]/5 blur-[120px] pointer-events-none rounded-full -translate-y-1/2 translate-x-1/2" />
-          
+
           <div className="relative z-10 max-w-7xl mx-auto">
             <Outlet />
           </div>
@@ -221,7 +221,7 @@ export default function AdminLayout() {
             const isActive = location.pathname === item.path;
             const Icon = item.icon;
             return (
-              <Link 
+              <Link
                 key={item.name}
                 to={item.path}
                 className={`relative p-4 rounded-2xl transition-all duration-500
@@ -230,7 +230,7 @@ export default function AdminLayout() {
               >
                 <Icon size={20} />
                 {isActive && (
-                  <motion.div 
+                  <motion.div
                     layoutId="mobile-active-glow"
                     className="absolute inset-0 bg-[#D4af37]/10 rounded-2xl shadow-[0_0_20px_rgba(212,175,55,0.2)]"
                   />
@@ -239,7 +239,7 @@ export default function AdminLayout() {
             );
           })}
 
-          <button 
+          <button
             onClick={() => setIsMobileMenuOpen(true)}
             className="relative w-14 h-14 bg-primary text-black rounded-2xl flex items-center justify-center shadow-xl shadow-primary/20 transition-transform active:scale-90"
           >
