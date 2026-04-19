@@ -1,5 +1,5 @@
 import { motion, AnimatePresence } from "framer-motion";
-import logo from "@/assets/mirasco-client-logo.png";
+import logo from "@/assets/mirasco-logo-transparent.png";
 
 interface LoadingScreenProps {
   visible: boolean;
@@ -28,10 +28,9 @@ const LoadingScreen = ({ visible }: LoadingScreenProps) => {
           <motion.img
             src={logo}
             alt="Mirasco Events"
-            width={120}
-            height={120}
+            width={140}
+            height={140}
             className="relative z-10 object-contain"
-            style={{ mixBlendMode: "screen" }}
             initial={{ opacity: 0, scale: 0.7 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1, ease: [0.25, 0.46, 0.45, 0.94] }}
