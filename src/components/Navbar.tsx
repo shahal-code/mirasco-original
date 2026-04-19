@@ -44,13 +44,12 @@ const Navbar = () => {
   return (
     <>
       <nav
-        className={`fixed top-0 left-0 right-0 z-[100] outline-none pointer-events-auto transition-all duration-300 ${
-          mobileMenuOpen
+        className={`fixed top-0 left-0 right-0 z-[100] outline-none pointer-events-auto transition-all duration-300 ${mobileMenuOpen
             ? "bg-background py-4 px-0 z-[120]"
             : isScrolled
               ? "bg-background/80 backdrop-blur-xl py-4 border-b border-white/5 shadow-[0_8px_30px_rgba(0,0,0,0.3)]"
               : "bg-transparent py-8 border-b border-white/0"
-        }`}
+          }`}
       >
         <div className="mx-auto max-w-7xl px-6 flex items-center justify-between">
           {/* Logo only - removed the permanent back button */}
@@ -64,9 +63,9 @@ const Navbar = () => {
               animate={{ opacity: 1, x: 0 }}
               className="relative"
             >
-              <img 
-                src={clientLogo} 
-                alt="Mirasco Logo" 
+              <img
+                src={clientLogo}
+                alt="Mirasco Logo"
                 className="h-12 md:h-16 w-auto object-contain scale-[1.8] md:scale-[2.2] origin-left transition-transform duration-500"
               />
               <div className="absolute -bottom-2 left-0 w-0 h-[2px] bg-primary group-hover:w-full transition-all duration-700" />
@@ -83,9 +82,8 @@ const Navbar = () => {
               >
                 <Link
                   to={link.href}
-                  className={`font-body text-[10px] uppercase tracking-[0.3em] font-medium transition-all duration-500 ${
-                    isActive(link.href) ? "text-primary tracking-[0.4em] font-bold" : "text-white/60 hover:text-primary hover:tracking-[0.4em]"
-                  }`}
+                  className={`font-body text-[10px] uppercase tracking-[0.3em] font-medium transition-all duration-500 ${isActive(link.href) ? "text-primary tracking-[0.4em] font-bold" : "text-white/60 hover:text-primary hover:tracking-[0.4em]"
+                    }`}
                 >
                   {link.name}
                 </Link>
@@ -115,14 +113,14 @@ const Navbar = () => {
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             >
               <div className="text-white">
-                 {mobileMenuOpen ? (
-                   <div className="flex items-center gap-2 text-primary">
-                     <ChevronLeft size={20} />
-                     <span className="font-body text-[10px] uppercase tracking-[0.2em] font-black">Back</span>
-                   </div>
-                 ) : (
-                   <span className="font-body text-[10px] uppercase tracking-[0.4em] font-black text-primary">Menu</span>
-                 )}
+                {mobileMenuOpen ? (
+                  <div className="flex items-center gap-2 text-primary">
+                    <ChevronLeft size={20} />
+                    <span className="font-body text-[10px] uppercase tracking-[0.2em] font-black">Back</span>
+                  </div>
+                ) : (
+                  <span className="font-body text-[10px] uppercase tracking-[0.4em] font-black text-primary">Menu</span>
+                )}
               </div>
             </button>
           </div>
@@ -148,7 +146,7 @@ const Navbar = () => {
             <div className="relative z-10 px-10 h-full flex flex-col justify-center pt-24">
               <div className="space-y-4">
                 <p className="font-body text-[10px] uppercase tracking-[0.5em] text-primary mb-8 opacity-60">Experience Mirasco</p>
-                
+
                 <div className="flex flex-col gap-4">
                   {navLinks.map((link, i) => (
                     <motion.div
@@ -207,11 +205,11 @@ const Navbar = () => {
                 <span className="font-body text-[10px] text-white/40 italic">Inquiry@mirasco.in</span>
               </div>
               <div className="flex flex-col items-end gap-1">
-                 <span className="font-body text-[8px] uppercase tracking-[0.2em] text-primary">Follow us</span>
-                 <div className="flex gap-4 text-white/40 text-[10px]">
-                    <span>IG</span>
-                    <span>FB</span>
-                 </div>
+                <span className="font-body text-[8px] uppercase tracking-[0.2em] text-primary">Follow us</span>
+                <div className="flex gap-4 text-white/40 text-[10px]">
+                  <span>IG</span>
+                  <span>FB</span>
+                </div>
               </div>
             </motion.div>
           </motion.div>

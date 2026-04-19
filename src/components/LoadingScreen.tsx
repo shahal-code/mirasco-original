@@ -36,8 +36,14 @@ const LoadingScreen = ({ visible }: LoadingScreenProps) => {
             transition={{ duration: 1, ease: [0.25, 0.46, 0.45, 0.94] }}
           />
 
-
-
+          <motion.span
+            className="relative z-10 mt-6 font-body text-xs uppercase tracking-[0.4em] font-medium text-white/70 ml-2"
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1, delay: 0.3, ease: [0.25, 0.46, 0.45, 0.94] }}
+          >
+            Mirasco Events
+          </motion.span>
           {/* Loading bar */}
           <motion.div
             className="relative z-10 mt-8 h-px w-32 overflow-hidden rounded-full bg-border"
