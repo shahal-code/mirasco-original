@@ -95,7 +95,7 @@ export default function Login() {
              <img src={logo} alt="Logo" className="w-full h-full object-cover rounded-full" />
           </div>
           <h2 className="font-display text-4xl font-bold text-black dark:text-white mb-2 tracking-tight">Mirasco <span className="text-[#D4af37] italic">Admin</span></h2>
-          <p className="font-body text-[10px] uppercase tracking-[0.4em] text-black/70 dark:text-white/40">Secure Executive Access</p>
+          <p className="font-body text-[10px] uppercase tracking-[0.4em] text-black/90 dark:text-white/40">Secure Executive Access</p>
         </div>
 
         <form onSubmit={handleLogin} className="space-y-8">
@@ -153,7 +153,7 @@ export default function Login() {
         </form>
 
         <div className="mt-12 text-center">
-           <p className="font-body text-[8px] uppercase tracking-[0.6em] text-black/40 dark:text-white/10">Protected by Mirasco Security Protocols</p>
+           <p className="font-body text-[8px] uppercase tracking-[0.6em] text-black dark:text-white/10">Protected by Mirasco Security Protocols</p>
         </div>
       </motion.div>
     </div>

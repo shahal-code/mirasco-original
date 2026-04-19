@@ -92,7 +92,7 @@ export default function Settings() {
     <div className="max-w-3xl mx-auto space-y-10 animate-in fade-in slide-in-from-bottom-4">
       <div>
         <h2 className="font-display text-4xl font-bold text-black dark:text-white italic">Global <span className="text-primary">Directives</span></h2>
-        <p className="font-body text-[10px] uppercase tracking-[0.4em] text-black/70 dark:text-white/40 mt-2">Adjust the master parameters of your digital presence</p>
+        <p className="font-body text-[10px] uppercase tracking-[0.4em] text-black/90 dark:text-white/40 mt-2">Adjust the master parameters of your digital presence</p>
       </div>
       
       <form onSubmit={handleSave} className="bg-white shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:bg-white/5 dark:shadow-none backdrop-blur-xl border border-black/10 dark:border-white/10 p-12 rounded-[2rem] space-y-10 shadow-3xl">
@@ -103,7 +103,7 @@ export default function Settings() {
             </div>
             <div>
               <h3 className="font-display text-xl font-bold text-black dark:text-white uppercase tracking-tight">WhatsApp Linkage</h3>
-              <p className="font-body text-[10px] uppercase tracking-widest text-black/50 dark:text-white/20">Real-time client synchronization</p>
+              <p className="font-body text-[10px] uppercase tracking-widest text-black/90 dark:text-white/20">Real-time client synchronization</p>
             </div>
           </div>
           
@@ -118,7 +118,7 @@ export default function Settings() {
                 >
                   <span className="flex items-center font-body text-sm">
                     <span className="mr-3 scale-125">{countries.find(c => c.code === settings.whatsappCountryCode)?.flag || '🌐'}</span>
-                    <span className="text-black/70 dark:text-white/40 font-black">+{settings.whatsappCountryCode}</span>
+                    <span className="text-black/90 dark:text-white/40 font-black">+{settings.whatsappCountryCode}</span>
                   </span>
                   <Edit2 size={14} className="text-primary/40 group-hover:text-primary transition-colors" />
                 </button>
@@ -145,7 +145,7 @@ export default function Settings() {
                 className="w-full bg-transparent dark:bg-black/40 border border-black/10 dark:border-white/10 rounded-2xl p-6 text-black dark:text-white resize-none focus:border-primary/50 outline-none transition-all font-body text-sm leading-relaxed italic" 
                 placeholder="Enter bridge message..."
               />
-              <p className="font-body text-[9px] text-black/50 dark:text-white/20 mt-3 italic uppercase tracking-[0.2em] px-1">Tip: This dialogue is presented to the client upon initiation.</p>
+              <p className="font-body text-[9px] text-black/90 dark:text-white/20 mt-3 italic uppercase tracking-[0.2em] px-1">Tip: This dialogue is presented to the client upon initiation.</p>
             </div>
           </div>
         </div>
@@ -182,16 +182,16 @@ export default function Settings() {
               <div className="p-8 border-b border-black/5 dark:border-white/5 flex items-center justify-between">
                 <div>
                   <h3 className="font-display text-2xl font-bold text-black dark:text-white italic">Select <span className="text-primary italic">Origin</span></h3>
-                  <p className="font-body text-[9px] uppercase tracking-widest text-black/50 dark:text-white/20">Choose country code</p>
+                  <p className="font-body text-[9px] uppercase tracking-widest text-black/90 dark:text-white/20">Choose country code</p>
                 </div>
-                <button onClick={() => setShowCountryModal(false)} className="p-3 bg-white shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:bg-white/5 dark:shadow-none text-black/70 dark:text-white/40 hover:text-black dark:text-white rounded-xl transition-all">
+                <button onClick={() => setShowCountryModal(false)} className="p-3 bg-white shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:bg-white/5 dark:shadow-none text-black/90 dark:text-white/40 hover:text-black dark:text-white rounded-xl transition-all">
                   <X size={18} />
                 </button>
               </div>
               
               <div className="px-8 py-6 bg-white/[0.01]">
                 <div className="relative">
-                  <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-black/50 dark:text-white/20" size={16} />
+                  <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-black/90 dark:text-white/20" size={16} />
                   <input 
                     type="text" 
                     placeholder="Search regional identifiers..."
@@ -227,7 +227,7 @@ export default function Settings() {
                   </button>
                 ))}
                 {filteredCountries.length === 0 && (
-                  <div className="text-center py-20 text-black/50 dark:text-white/20 font-body text-[9px] uppercase tracking-[0.4em] italic">
+                  <div className="text-center py-20 text-black/90 dark:text-white/20 font-body text-[9px] uppercase tracking-[0.4em] italic">
                     Origin not identified
                   </div>
                 )}

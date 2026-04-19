@@ -57,14 +57,14 @@ export default function Bookings() {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div>
           <h2 className="font-display text-4xl font-bold text-black dark:text-white italic">Booking <span className="text-primary text-3xl">Pulses</span></h2>
-          <p className="font-body text-[10px] uppercase tracking-[0.4em] text-black/70 dark:text-white/40 mt-2">Manage your elite clientele requests</p>
+          <p className="font-body text-[10px] uppercase tracking-[0.4em] text-black/90 dark:text-white/40 mt-2">Manage your elite clientele requests</p>
         </div>
       </div>
 
       {/* Mobile Card Layout */}
       <div className="grid grid-cols-1 gap-6 md:hidden">
         {bookings.length === 0 ? (
-          <div className="bg-white shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:bg-white/5 dark:shadow-none border border-black/10 dark:border-white/10 rounded-[2rem] p-12 text-center text-black/50 dark:text-white/20 font-body text-xs uppercase tracking-widest italic leading-relaxed">
+          <div className="bg-white shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:bg-white/5 dark:shadow-none border border-black/10 dark:border-white/10 rounded-[2rem] p-12 text-center text-black/90 dark:text-white/20 font-body text-xs uppercase tracking-widest italic leading-relaxed">
             No booking requests identified.<br/>Awaiting the next pulse.
           </div>
         ) : (
@@ -77,7 +77,7 @@ export default function Bookings() {
                 </div>
                 <button 
                   onClick={() => handleDelete(booking._id)} 
-                  className="p-3 text-black/50 dark:text-white/20 hover:text-red-400 hover:bg-red-400/10 rounded-xl transition-all"
+                  className="p-3 text-black/90 dark:text-white/20 hover:text-red-400 hover:bg-red-400/10 rounded-xl transition-all"
                 >
                   <Trash2 size={16} />
                 </button>
@@ -86,13 +86,13 @@ export default function Bookings() {
               <div className="bg-foreground/[0.02] p-4 rounded-xl border border-black/5 dark:border-white/5 space-y-3">
                 <div className="flex justify-between items-center">
                   <span className="font-body text-[9px] font-black text-primary uppercase tracking-[0.2em]">{booking.eventType}</span>
-                  <span className="font-body text-[9px] text-black/50 dark:text-white/20 uppercase tracking-widest">{new Date(booking.date).toLocaleDateString()}</span>
+                  <span className="font-body text-[9px] text-black/90 dark:text-white/20 uppercase tracking-widest">{new Date(booking.date).toLocaleDateString()}</span>
                 </div>
-                <p className="font-body text-[11px] text-black/70 dark:text-white/40 italic leading-relaxed line-clamp-3">"{booking.message}"</p>
+                <p className="font-body text-[11px] text-black/90 dark:text-white/40 italic leading-relaxed line-clamp-3">"{booking.message}"</p>
               </div>
 
               <div className="flex items-center justify-between pt-2">
-                <span className="font-body text-[9px] text-black/50 dark:text-white/20 font-black uppercase tracking-widest">Current Status</span>
+                <span className="font-body text-[9px] text-black/90 dark:text-white/20 font-black uppercase tracking-widest">Current Status</span>
                 <select 
                   value={booking.status}
                   onChange={(e) => handleUpdateStatus(booking._id, e.target.value)}
@@ -114,8 +114,8 @@ export default function Bookings() {
 
       {/* Desktop Table View */}
       <div className="hidden md:block bg-white shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:bg-white/5 dark:shadow-none backdrop-blur-xl border border-black/10 dark:border-white/10 rounded-[2rem] overflow-hidden shadow-2xl">
-        <table className="w-full text-left font-body text-sm text-black/60 dark:text-white/60 min-w-full">
-          <thead className="bg-foreground/[0.02] text-black/50 dark:text-white/20 border-b border-black/5 dark:border-white/5 font-body text-[10px] uppercase tracking-[0.3em]">
+        <table className="w-full text-left font-body text-sm text-black dark:text-white/60 min-w-full">
+          <thead className="bg-foreground/[0.02] text-black/90 dark:text-white/20 border-b border-black/5 dark:border-white/5 font-body text-[10px] uppercase tracking-[0.3em]">
             <tr>
               <th className="px-8 py-6 font-black">Elite Client</th>
               <th className="px-8 py-6 font-black">Pulse Details</th>
@@ -126,7 +126,7 @@ export default function Bookings() {
           <tbody className="divide-y divide-black/10 dark:divide-white/5">
             {bookings.length === 0 ? (
               <tr>
-                <td colSpan={4} className="px-8 py-20 text-center text-black/50 dark:text-white/20 italic font-body text-[10px] tracking-widest uppercase">Awaiting the next pulse...</td>
+                <td colSpan={4} className="px-8 py-20 text-center text-black/90 dark:text-white/20 italic font-body text-[10px] tracking-widest uppercase">Awaiting the next pulse...</td>
               </tr>
             ) : (
               bookings.map((booking) => (
@@ -138,9 +138,9 @@ export default function Bookings() {
                   <td className="px-8 py-6">
                     <div className="flex items-center space-x-3 mb-1">
                       <span className="font-body text-[9px] font-black text-primary uppercase tracking-widest border border-primary/20 px-2 py-0.5 rounded-full bg-primary/5">{booking.eventType}</span>
-                      <span className="font-body text-[9px] text-black/50 dark:text-white/20 font-black uppercase tracking-widest">{new Date(booking.date).toLocaleDateString()}</span>
+                      <span className="font-body text-[9px] text-black/90 dark:text-white/20 font-black uppercase tracking-widest">{new Date(booking.date).toLocaleDateString()}</span>
                     </div>
-                    <p className="font-body text-[11px] text-black/60 dark:text-white/30 italic mt-2 line-clamp-1 max-w-sm">"{booking.message}"</p>
+                    <p className="font-body text-[11px] text-black dark:text-white/30 italic mt-2 line-clamp-1 max-w-sm">"{booking.message}"</p>
                   </td>
                   <td className="px-8 py-6">
                      <select 
@@ -160,7 +160,7 @@ export default function Bookings() {
                   <td className="px-8 py-6 text-right">
                     <button 
                       onClick={() => handleDelete(booking._id)} 
-                      className="p-3 text-black/50 dark:text-white/20 hover:text-red-400 hover:bg-red-400/10 rounded-xl transition-all"
+                      className="p-3 text-black/90 dark:text-white/20 hover:text-red-400 hover:bg-red-400/10 rounded-xl transition-all"
                     >
                       <Trash2 size={16} />
                     </button>

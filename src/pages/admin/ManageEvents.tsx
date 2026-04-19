@@ -152,7 +152,7 @@ export default function ManageEvents() {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div>
           <h2 className="font-display text-4xl font-bold text-black dark:text-white">Event <span className="text-primary italic">Gallery</span></h2>
-          <p className="font-body text-[10px] uppercase tracking-[0.3em] text-black/70 dark:text-white/40 mt-2">Manage your cinematic portfolio</p>
+          <p className="font-body text-[10px] uppercase tracking-[0.3em] text-black/90 dark:text-white/40 mt-2">Manage your cinematic portfolio</p>
         </div>
         <button 
           onClick={openNewModal}
@@ -167,7 +167,7 @@ export default function ManageEvents() {
       {/* Mobile Card Layout */}
       <div className="grid grid-cols-1 gap-6 md:hidden">
         {events.length === 0 ? (
-          <div className="bg-white shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:bg-white/5 dark:shadow-none border border-black/10 dark:border-white/10 rounded-[2rem] p-12 text-center text-black/50 dark:text-white/20 font-body text-xs uppercase tracking-widest italic">
+          <div className="bg-white shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:bg-white/5 dark:shadow-none border border-black/10 dark:border-white/10 rounded-[2rem] p-12 text-center text-black/90 dark:text-white/20 font-body text-xs uppercase tracking-widest italic">
             No events found
           </div>
         ) : (
@@ -176,13 +176,13 @@ export default function ManageEvents() {
               <div className="flex justify-between items-start">
                 <div className="flex-1 min-w-0">
                   <h3 className="font-display text-lg font-bold text-black dark:text-white group-hover:text-primary transition-colors truncate">{event.title}</h3>
-                  <p className="font-body text-xs text-black/60 dark:text-white/30 mt-1 line-clamp-2">{event.description}</p>
+                  <p className="font-body text-xs text-black dark:text-white/30 mt-1 line-clamp-2">{event.description}</p>
                 </div>
                 <div className="flex items-center space-x-2 shrink-0 ml-4">
-                  <button onClick={() => openEditModal(event)} className="p-3 bg-white shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:bg-white/5 dark:shadow-none text-black/70 dark:text-white/40 hover:text-primary rounded-xl transition-all">
+                  <button onClick={() => openEditModal(event)} className="p-3 bg-white shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:bg-white/5 dark:shadow-none text-black/90 dark:text-white/40 hover:text-primary rounded-xl transition-all">
                     <Edit2 size={16} />
                   </button>
-                  <button onClick={() => handleDelete(event._id)} className="p-3 bg-white shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:bg-white/5 dark:shadow-none text-black/70 dark:text-white/40 hover:text-red-400 rounded-xl transition-all">
+                  <button onClick={() => handleDelete(event._id)} className="p-3 bg-white shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:bg-white/5 dark:shadow-none text-black/90 dark:text-white/40 hover:text-red-400 rounded-xl transition-all">
                     <Trash2 size={16} />
                   </button>
                 </div>
@@ -191,7 +191,7 @@ export default function ManageEvents() {
                 <span className="px-3 py-1 bg-primary/10 rounded-full text-[9px] uppercase font-black tracking-widest text-primary border border-primary/20">
                   {event.category}
                 </span>
-                <span className="text-[9px] uppercase tracking-widest font-bold text-black/50 dark:text-white/20">
+                <span className="text-[9px] uppercase tracking-widest font-bold text-black/90 dark:text-white/20">
                   {event.displaySection || 'portfolio'}
                 </span>
                 {event.media && event.media.length > 0 && (
@@ -208,8 +208,8 @@ export default function ManageEvents() {
       {/* Desktop Table View */}
       <div className="hidden md:block bg-white shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:bg-white/5 dark:shadow-none backdrop-blur-xl border border-black/10 dark:border-white/10 rounded-[2rem] overflow-hidden">
         <div className="overflow-x-auto">
-          <table className="w-full text-left font-body text-sm text-black/60 dark:text-white/60 min-w-[700px]">
-            <thead className="bg-foreground/[0.02] text-black/50 dark:text-white/20 border-b border-black/5 dark:border-white/5 font-body text-[10px] uppercase tracking-[0.3em]">
+          <table className="w-full text-left font-body text-sm text-black dark:text-white/60 min-w-[700px]">
+            <thead className="bg-foreground/[0.02] text-black/90 dark:text-white/20 border-b border-black/5 dark:border-white/5 font-body text-[10px] uppercase tracking-[0.3em]">
             <tr>
               <th className="px-8 py-6 font-black">Event Identifier</th>
               <th className="px-8 py-6 font-black">Section</th>
@@ -221,16 +221,16 @@ export default function ManageEvents() {
           <tbody className="divide-y divide-black/10 dark:divide-white/5">
             {events.length === 0 ? (
               <tr>
-                <td colSpan={5} className="px-8 py-16 text-center text-black/50 dark:text-white/20 italic">Awaiting events...</td>
+                <td colSpan={5} className="px-8 py-16 text-center text-black/90 dark:text-white/20 italic">Awaiting events...</td>
               </tr>
             ) : (
               events.map((event) => (
                 <tr key={event._id} className="group hover:bg-foreground/[0.01] transition-colors">
                   <td className="px-8 py-6">
                     <p className="font-display text-base font-bold text-black dark:text-white group-hover:text-primary transition-colors">{event.title}</p>
-                    <p className="font-body text-[10px] text-black/50 dark:text-white/20 mt-1 truncate max-w-[250px] italic">{event.description}</p>
+                    <p className="font-body text-[10px] text-black/90 dark:text-white/20 mt-1 truncate max-w-[250px] italic">{event.description}</p>
                   </td>
-                  <td className="px-8 py-6 uppercase text-[9px] tracking-[0.2em] font-black text-black/60 dark:text-white/30">
+                  <td className="px-8 py-6 uppercase text-[9px] tracking-[0.2em] font-black text-black dark:text-white/30">
                     {event.displaySection || 'portfolio'}
                   </td>
                   <td className="px-8 py-6">
@@ -246,14 +246,14 @@ export default function ManageEvents() {
                          </div>
                        </div>
                     ) : (
-                       <span className="text-black/40 dark:text-white/10 text-xs">-</span>
+                       <span className="text-black dark:text-white/10 text-xs">-</span>
                     )}
                   </td>
                   <td className="px-8 py-6 text-right space-x-2">
-                    <button onClick={() => openEditModal(event)} className="p-3 text-black/50 dark:text-white/20 hover:text-primary hover:bg-primary/10 rounded-xl transition-all">
+                    <button onClick={() => openEditModal(event)} className="p-3 text-black/90 dark:text-white/20 hover:text-primary hover:bg-primary/10 rounded-xl transition-all">
                       <Edit2 size={16} />
                     </button>
-                    <button onClick={() => handleDelete(event._id)} className="p-3 text-black/50 dark:text-white/20 hover:text-red-400 hover:bg-red-400/10 rounded-xl transition-all">
+                    <button onClick={() => handleDelete(event._id)} className="p-3 text-black/90 dark:text-white/20 hover:text-red-400 hover:bg-red-400/10 rounded-xl transition-all">
                       <Trash2 size={16} />
                     </button>
                   </td>
@@ -270,7 +270,7 @@ export default function ManageEvents() {
            <div className="bg-background border border-black/10 dark:border-white/10 rounded-[2rem] w-full max-w-2xl p-10 shadow-3xl relative animate-in zoom-in-95 duration-300">
             <div className="mb-8">
               <h3 className="font-display text-3xl font-bold italic text-black dark:text-white">{editingEvent ? 'Refine Creation' : 'New Creation'}</h3>
-              <p className="text-black/70 dark:text-white/40 font-body text-[10px] uppercase tracking-widest mt-1">Event Workspace</p>
+              <p className="text-black/90 dark:text-white/40 font-body text-[10px] uppercase tracking-widest mt-1">Event Workspace</p>
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-8">
@@ -322,7 +322,7 @@ export default function ManageEvents() {
                           onChange={(e) => {handleFileUpload(e); setFormErrors({...formErrors, media: ''})}} 
                           accept="image/*,video/*" 
                           disabled={uploadingMedia} 
-                          className="block w-full text-[10px] text-black/50 dark:text-white/20 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-[10px] file:font-black file:uppercase file:bg-white shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:bg-white/5 dark:shadow-none file:text-primary hover:file:bg-foreground/10" 
+                          className="block w-full text-[10px] text-black/90 dark:text-white/20 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-[10px] file:font-black file:uppercase file:bg-white shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:bg-white/5 dark:shadow-none file:text-primary hover:file:bg-foreground/10" 
                         />
                         {uploadingMedia && <Loader2 className="animate-spin text-primary" size={18} />}
                     </div>
@@ -348,7 +348,7 @@ export default function ManageEvents() {
                 {formErrors.description && <p className="text-red-500 text-[9px] uppercase tracking-wider mt-1">{formErrors.description}</p>}
               </div>
               <div className="flex justify-end space-x-6 pt-8 border-t border-black/5 dark:border-white/5">
-                <button type="button" onClick={() => setIsModalOpen(false)} className="font-body text-[10px] uppercase tracking-widest text-black/70 dark:text-white/40 hover:text-black dark:text-white transition-colors">Discard</button>
+                <button type="button" onClick={() => setIsModalOpen(false)} className="font-body text-[10px] uppercase tracking-widest text-black/90 dark:text-white/40 hover:text-black dark:text-white transition-colors">Discard</button>
                 <button 
                   type="submit" 
                   disabled={uploadingMedia} 

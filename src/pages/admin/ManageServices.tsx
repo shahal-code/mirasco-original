@@ -134,7 +134,7 @@ export default function ManageServices() {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div>
           <h2 className="font-display text-4xl font-bold text-black dark:text-white">Manage <span className="text-primary italic">Services</span></h2>
-          <p className="font-body text-[10px] uppercase tracking-[0.4em] text-black/70 dark:text-white/40 mt-2">Curate your elite offerings</p>
+          <p className="font-body text-[10px] uppercase tracking-[0.4em] text-black/90 dark:text-white/40 mt-2">Curate your elite offerings</p>
         </div>
         <button
           onClick={() => openModal()}
@@ -149,7 +149,7 @@ export default function ManageServices() {
       <div className="bg-white shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:bg-white/5 dark:shadow-none backdrop-blur-xl border border-black/10 dark:border-white/10 rounded-[2rem] overflow-hidden">
         <div className="p-8 border-b border-black/5 dark:border-white/5 flex items-center bg-white/[0.02]">
           <div className="relative flex-1 max-w-md">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-black/50 dark:text-white/20" size={18} />
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-black/90 dark:text-white/20" size={18} />
             <input
               type="text"
               placeholder="Filter services..."
@@ -179,18 +179,18 @@ export default function ManageServices() {
               <div className="p-8 space-y-4">
                 <div>
                   <h3 className="font-display text-xl font-bold text-black dark:text-white group-hover:text-primary transition-colors">{service.title}</h3>
-                  <p className="font-body text-xs text-black/70 dark:text-white/40 line-clamp-2 mt-2 leading-relaxed">{service.description}</p>
+                  <p className="font-body text-xs text-black/90 dark:text-white/40 line-clamp-2 mt-2 leading-relaxed">{service.description}</p>
                 </div>
                 <div className="flex items-center justify-end space-x-2 pt-6 border-t border-black/5 dark:border-white/5">
                   <button
                     onClick={() => openModal(service)}
-                    className="p-3 text-black/70 dark:text-white/40 hover:text-primary hover:bg-primary/10 rounded-xl transition-all"
+                    className="p-3 text-black/90 dark:text-white/40 hover:text-primary hover:bg-primary/10 rounded-xl transition-all"
                   >
                     <Edit2 size={16} />
                   </button>
                   <button
                     onClick={() => handleDelete(service._id)}
-                    className="p-3 text-black/70 dark:text-white/40 hover:text-red-400 hover:bg-red-400/10 rounded-xl transition-all"
+                    className="p-3 text-black/90 dark:text-white/40 hover:text-red-400 hover:bg-red-400/10 rounded-xl transition-all"
                   >
                     <Trash2 size={16} />
                   </button>
@@ -200,7 +200,7 @@ export default function ManageServices() {
           ))}
           
           {filteredServices.length === 0 && (
-            <div className="col-span-full py-20 text-center text-black/50 dark:text-white/20 font-body text-xs uppercase tracking-[0.4em] italic">
+            <div className="col-span-full py-20 text-center text-black/90 dark:text-white/20 font-body text-xs uppercase tracking-[0.4em] italic">
               No services found. Click "Add New" to get started.
             </div>
           )}
@@ -215,7 +215,7 @@ export default function ManageServices() {
               <DialogTitle className="font-display text-3xl font-bold italic">
                 {editingService ? 'Refine Service' : 'New Creation'}
               </DialogTitle>
-              <p className="text-black/70 dark:text-white/40 font-body text-[10px] uppercase tracking-widest">Studio Workspace</p>
+              <p className="text-black/90 dark:text-white/40 font-body text-[10px] uppercase tracking-widest">Studio Workspace</p>
             </DialogHeader>
             
             <div className="space-y-8">
@@ -223,7 +223,7 @@ export default function ManageServices() {
                 <div className="space-y-3">
                   <label className="font-body text-[10px] uppercase tracking-widest text-primary font-bold ml-1">Title</label>
                   <div className="relative">
-                    <Type className="absolute left-4 top-1/2 -translate-y-1/2 text-black/50 dark:text-white/20" size={16} />
+                    <Type className="absolute left-4 top-1/2 -translate-y-1/2 text-black/90 dark:text-white/20" size={16} />
                     <input
                       type="text"
                       value={formData.title}
@@ -236,7 +236,7 @@ export default function ManageServices() {
                 <div className="space-y-3">
                   <label className="font-body text-[10px] uppercase tracking-widest text-primary font-bold ml-1">Category Tag</label>
                   <div className="relative">
-                    <Hash className="absolute left-4 top-1/2 -translate-y-1/2 text-black/50 dark:text-white/20" size={16} />
+                    <Hash className="absolute left-4 top-1/2 -translate-y-1/2 text-black/90 dark:text-white/20" size={16} />
                     <input
                       type="text"
                       value={formData.tag}
@@ -276,7 +276,7 @@ export default function ManageServices() {
                       </div>
                     </>
                   ) : (
-                    <label className="cursor-pointer flex flex-col items-center space-y-3 text-black/50 dark:text-white/20 hover:text-primary transition-all duration-500">
+                    <label className="cursor-pointer flex flex-col items-center space-y-3 text-black/90 dark:text-white/20 hover:text-primary transition-all duration-500">
                       <div className="p-6 rounded-full bg-white shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:bg-white/5 dark:shadow-none group-hover:bg-primary/10 transition-colors">
                         <ImageIcon size={40} strokeWidth={1} />
                       </div>
@@ -290,7 +290,7 @@ export default function ManageServices() {
               <div className="flex justify-end space-x-4 pt-6">
                 <button
                   onClick={() => setIsModalOpen(false)}
-                  className="px-8 py-4 text-black/70 dark:text-white/40 hover:text-black dark:text-white font-body text-[10px] uppercase tracking-widest transition-colors"
+                  className="px-8 py-4 text-black/90 dark:text-white/40 hover:text-black dark:text-white font-body text-[10px] uppercase tracking-widest transition-colors"
                 >
                   Discard
                 </button>

@@ -63,7 +63,7 @@ export default function Security() {
         </div>
         <div>
           <h2 className="font-display text-5xl font-bold text-black dark:text-white italic">Security <span className="text-primary italic">Matrix</span></h2>
-          <p className="font-body text-[10px] uppercase tracking-[0.5em] text-black/70 dark:text-white/40 mt-3">Advanced administrative credential oversight</p>
+          <p className="font-body text-[10px] uppercase tracking-[0.5em] text-black/90 dark:text-white/40 mt-3">Advanced administrative credential oversight</p>
         </div>
       </div>
 
@@ -166,7 +166,7 @@ export default function Security() {
       </div>
 
       <div className="text-center">
-         <p className="font-body text-[8px] uppercase tracking-[0.5em] text-black/50 dark:text-white/20 italic">Manual system override required for further lifecycle adjustments</p>
+         <p className="font-body text-[8px] uppercase tracking-[0.5em] text-black/90 dark:text-white/20 italic">Manual system override required for further lifecycle adjustments</p>
       </div>
     </div>
   );
