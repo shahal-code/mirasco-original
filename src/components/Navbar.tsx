@@ -45,7 +45,7 @@ const Navbar = () => {
       <nav
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
           mobileMenuOpen
-            ? "bg-background py-4 px-0"
+            ? "bg-background py-4 px-0 z-[120]"
             : isScrolled
               ? "bg-background/80 backdrop-blur-2xl py-4 border-b border-white/5 shadow-[0_8px_30px_rgba(0,0,0,0.3)]"
               : "bg-transparent py-8 border-b border-white/0"
