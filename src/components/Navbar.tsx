@@ -67,8 +67,7 @@ const Navbar = () => {
               <img 
                 src={clientLogo} 
                 alt="Mirasco Logo" 
-                className="w-auto object-contain transition-transform duration-500 group-hover:scale-[1.02]"
-                style={{ height: "120px" }}
+                className="h-12 md:h-16 w-auto object-contain scale-[1.8] md:scale-[2.2] origin-left transition-transform duration-500"
               />
               <div className="absolute -bottom-2 left-0 w-0 h-[2px] bg-primary group-hover:w-full transition-all duration-700" />
             </motion.div>
