@@ -52,34 +52,22 @@ const Navbar = () => {
         }`}
       >
         <div className="mx-auto max-w-7xl px-6 flex items-center justify-between">
-          <div className="flex items-center gap-4">
-            {/* Back Button (Mobile Only, if not on home) */}
-            {location.pathname !== "/" && (
-              <button
-                onClick={() => navigate(-1)}
-                className="md:hidden p-2 rounded-full border border-white/10 bg-white/5 text-white/60 active:scale-95 transition-all"
-              >
-                <ChevronLeft size={20} />
-              </button>
-            )}
-
-            {/* Logo */}
-            <Link
-              to="/"
-              onClick={() => setMobileMenuOpen(false)}
-              className="flex flex-col cursor-pointer group reltive z-[60]"
+          {/* Logo only - removed the permanent back button */}
+          <Link
+            to="/"
+            onClick={() => setMobileMenuOpen(false)}
+            className="flex flex-col cursor-pointer group reltive z-[60]"
+          >
+            <motion.div
+              initial={{ opacity: 0, x: -20 }}
+              animate={{ opacity: 1, x: 0 }}
+              className="relative"
             >
-              <motion.div
-                initial={{ opacity: 0, x: -20 }}
-                animate={{ opacity: 1, x: 0 }}
-                className="relative"
-              >
-                <span className="font-display text-2xl md:text-3xl font-bold tracking-tighter text-white group-hover:text-primary transition-colors duration-500">MIRASCO</span>
-                <span className="block font-body text-[8px] uppercase tracking-[0.5em] text-primary/80 group-hover:text-primary transition-colors duration-500">Events & Experiences</span>
-                <div className="absolute -bottom-1 left-0 w-0 h-px bg-primary group-hover:w-full transition-all duration-700" />
-              </motion.div>
-            </Link>
-          </div>
+              <span className="font-display text-2xl md:text-3xl font-bold tracking-tighter text-white group-hover:text-primary transition-colors duration-500">MIRASCO</span>
+              <span className="block font-body text-[8px] uppercase tracking-[0.5em] text-primary/80 group-hover:text-primary transition-colors duration-500">Events & Experiences</span>
+              <div className="absolute -bottom-1 left-0 w-0 h-px bg-primary group-hover:w-full transition-all duration-700" />
+            </motion.div>
+          </Link>
 
           {/* Desktop Nav */}
           <div className="hidden md:flex items-center gap-16">
@@ -117,12 +105,15 @@ const Navbar = () => {
 
           {/* Mobile Toggle */}
           <button
-            className="md:hidden relative z-[110] flex items-center justify-center rounded-full border border-white/20 bg-black/40 backdrop-blur-xl p-4 px-6 transition-all hover:bg-white/10 group active:scale-95"
+            className="md:hidden relative z-[130] flex items-center justify-center rounded-full border border-white/20 bg-black/40 backdrop-blur-xl p-4 px-6 transition-all hover:bg-white/10 group active:scale-95"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           >
             <div className="text-white">
                {mobileMenuOpen ? (
-                 <X size={24} />
+                 <div className="flex items-center gap-2 text-primary">
+                   <ChevronLeft size={20} />
+                   <span className="font-body text-[10px] uppercase tracking-[0.2em] font-black">Back</span>
+                 </div>
                ) : (
                  <span className="font-body text-[10px] uppercase tracking-[0.4em] font-black text-primary">Menu</span>
                )}
