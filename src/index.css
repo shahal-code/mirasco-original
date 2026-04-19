@@ -146,8 +146,20 @@
     scrollbar-width: none;
   }
 
+  .gpu-accelerate {
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    perspective: 1000px;
+    will-change: transform, opacity;
+  }
+
+  .buttery-smooth {
+    transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+    transform: translateZ(0);
+  }
+
   .cinematic-reveal {
-    animation: reveal 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+    animation: reveal 0.8s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   @keyframes reveal {

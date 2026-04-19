@@ -64,7 +64,12 @@ export default function Dashboard() {
     fetchStats();
   }, []);
 
-  if (loading) return <div className="text-white p-8">Loading dashboard...</div>;
+  if (loading) return (
+    <div className="h-[60vh] flex flex-col items-center justify-center text-white/20">
+      <Loader2 className="animate-spin mb-4" size={32} />
+      <p className="font-body text-[10px] uppercase tracking-[0.5em]">Synchronizing Ecosystem...</p>
+    </div>
+  );
 
   const statCards = [
     { title: 'Total Events', value: stats.events, icon: Calendar, color: 'text-primary', bg: 'bg-primary/10' },
@@ -73,11 +78,12 @@ export default function Dashboard() {
   ];
 
   return (
-    <div className="space-y-12 animate-in fade-in slide-in-from-bottom-6 duration-700">
+    <div className="space-y-12 transition-opacity duration-500">
       {/* Welcome Header */}
       <motion.div 
-        initial={{ opacity: 0, y: 20 }}
+        initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.4 }}
         className="flex flex-col md:flex-row md:items-center justify-between gap-8"
       >
         <div>
@@ -86,7 +92,7 @@ export default function Dashboard() {
         </div>
         <div className="flex gap-4">
            <button className="group relative px-8 py-4 bg-primary text-black rounded-2xl font-body text-[10px] uppercase tracking-[0.3em] font-black transition-all active:scale-95 overflow-hidden shadow-2xl shadow-primary/20">
-             <div className="absolute inset-0 bg-white/20 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700" />
+             <div className="absolute inset-0 bg-white/20 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-500" />
              <span className="relative z-10">Export Intelligence</span>
            </button>
         </div>
@@ -99,13 +105,14 @@ export default function Dashboard() {
           return (
             <motion.div 
               key={i}
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: i * 0.1, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-              className="bg-white/5 backdrop-blur-xl border border-white/10 p-10 rounded-[2.5rem] flex items-center space-x-8 hover:border-primary/30 transition-all group relative overflow-hidden active:scale-[0.98]"
+              transition={{ delay: i * 0.05, duration: 0.4 }}
+              className="bg-white/5 backdrop-blur-md border border-white/10 p-10 rounded-[2.5rem] flex items-center space-x-8 hover:border-primary/30 transition-all group relative overflow-hidden active:scale-[0.98]"
+              style={{ transform: 'translateZ(0)' }}
             >
-              <div className="absolute top-0 right-0 w-24 h-24 bg-primary/5 blur-3xl rounded-full" />
-              <div className={`relative z-10 p-6 rounded-2xl ${stat.bg} ${stat.color} group-hover:scale-110 transition-transform duration-700`}>
+              <div className="absolute top-0 right-0 w-24 h-24 bg-primary/5 blur-3xl rounded-full pointer-events-none" />
+              <div className={`relative z-10 p-6 rounded-2xl ${stat.bg} ${stat.color} group-hover:scale-105 transition-transform duration-300`}>
                 <Icon size={32} />
               </div>
               <div className="relative z-10">
@@ -120,10 +127,11 @@ export default function Dashboard() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 mt-16">
          {/* Chart Section */}
          <motion.div 
-           initial={{ opacity: 0, x: -30 }}
-           animate={{ opacity: 1, x: 0 }}
-           transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
-           className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-[3rem] p-10 flex flex-col shadow-3xl"
+           initial={{ opacity: 0, scale: 0.98 }}
+           animate={{ opacity: 1, scale: 1 }}
+           transition={{ duration: 0.5 }}
+           className="bg-white/5 backdrop-blur-md border border-white/10 rounded-[3rem] p-10 flex flex-col shadow-3xl"
+           style={{ transform: 'translateZ(0)' }}
          >
            <div className="flex items-center justify-between mb-10">
              <div>
@@ -180,10 +188,11 @@ export default function Dashboard() {
 
          {/* Activity Feed Section */}
          <motion.div 
-           initial={{ opacity: 0, x: 30 }}
-           animate={{ opacity: 1, x: 0 }}
-           transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
-           className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-[3rem] p-10 shadow-3xl overflow-hidden relative"
+           initial={{ opacity: 0, scale: 0.98 }}
+           animate={{ opacity: 1, scale: 1 }}
+           transition={{ duration: 0.5 }}
+           className="bg-white/5 backdrop-blur-md border border-white/10 rounded-[3rem] p-10 shadow-3xl overflow-hidden relative"
+           style={{ transform: 'translateZ(0)' }}
          >
            <div className="absolute bottom-0 right-0 w-64 h-64 bg-primary/5 blur-[100px] pointer-events-none" />
            
@@ -194,27 +203,27 @@ export default function Dashboard() {
              </div>
              <div className="h-px w-24 bg-gradient-to-l from-primary/40 to-transparent" />
            </div>
- 
-           <div className="space-y-6 relative z-10">
-             {activityFeed.length > 0 ? (
-               activityFeed.map((activity, idx) => (
-                 <div key={`${activity.id}-${idx}`} className="flex items-center space-x-6 p-5 bg-black/20 rounded-2xl border border-white/5 hover:border-primary/20 transition-all group cursor-default">
-                   <div className={`p-4 rounded-xl ${activity.type === 'event' ? 'bg-primary/10 text-primary shadow-xl shadow-primary/5' : 'bg-white/5 text-white/40'}`}>
-                     {activity.type === 'event' ? <Calendar size={18} /> : <Inbox size={18} />}
-                   </div>
-                   <div className="flex-1 min-w-0">
-                     <p className="text-[13px] font-bold text-white truncate group-hover:text-primary transition-colors italic">{activity.title}</p>
-                     <p className="text-[8px] text-white/20 uppercase tracking-[0.3em] font-black mt-2">{activity.date.toLocaleString()}</p>
-                   </div>
-                 </div>
-               ))
-             ) : (
-               <div className="py-24 text-center">
-                 <p className="text-white/10 text-[10px] uppercase tracking-[0.5em] italic">Zero vibrations detected</p>
-               </div>
-             )}
-           </div>
-          </motion.div>
+  
+            <div className="space-y-6 relative z-10">
+              {activityFeed.length > 0 ? (
+                activityFeed.map((activity, idx) => (
+                  <div key={`${activity.id}-${idx}`} className="flex items-center space-x-6 p-5 bg-black/20 rounded-2xl border border-white/5 hover:border-primary/20 transition-all group cursor-default">
+                    <div className={`p-4 rounded-xl ${activity.type === 'event' ? 'bg-primary/10 text-primary shadow-xl shadow-primary/5' : 'bg-white/5 text-white/40'}`}>
+                      {activity.type === 'event' ? <Calendar size={18} /> : <Inbox size={18} />}
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <p className="text-[13px] font-bold text-white truncate group-hover:text-primary transition-colors italic">{activity.title}</p>
+                      <p className="text-[8px] text-white/20 uppercase tracking-[0.3em] font-black mt-2">{activity.date.toLocaleString()}</p>
+                    </div>
+                  </div>
+                ))
+              ) : (
+                <div className="py-24 text-center">
+                  <p className="text-white/10 text-[10px] uppercase tracking-[0.5em] italic">Zero vibrations detected</p>
+                </div>
+              )}
+            </div>
+           </motion.div>
       </div>
     </div>
   );
