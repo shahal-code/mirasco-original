@@ -104,104 +104,111 @@ const Navbar = () => {
 
           {/* Mobile Toggle */}
           <button
-            className="md:hidden relative z-[60] flex items-center justify-center rounded-full border border-white/20 bg-black/50 backdrop-blur-md px-5 py-2 transition-all hover:bg-white/10"
+            className="md:hidden relative z-[110] flex items-center justify-center rounded-full border border-white/20 bg-black/40 backdrop-blur-xl p-4 transition-all hover:bg-white/10 group active:scale-95"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           >
-            <motion.span
-              key={mobileMenuOpen ? "close" : "menu"}
-              initial={{ opacity: 0, y: 5 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -5 }}
-              className="font-body text-[10px] uppercase tracking-[0.2em] font-bold text-white block"
-            >
-              {mobileMenuOpen ? "Close" : "Menu"}
-            </motion.span>
+            <div className="w-6 h-5 flex flex-col justify-between items-center transition-all">
+               <motion.span 
+                 animate={mobileMenuOpen ? { rotate: 45, y: 8 } : { rotate: 0, y: 0 }}
+                 className="w-full h-[1.5px] bg-white rounded-full transition-all"
+               />
+               <motion.span 
+                 animate={mobileMenuOpen ? { opacity: 0, x: 20 } : { opacity: 1, x: 0 }}
+                 className="w-4 h-[1.5px] bg-primary rounded-full transition-all"
+               />
+               <motion.span 
+                 animate={mobileMenuOpen ? { rotate: -45, y: -8 } : { rotate: 0, y: 0 }}
+                 className="w-full h-[1.5px] bg-white rounded-full transition-all"
+               />
+            </div>
           </button>
         </div>
       </nav>
 
-      {/* Cinematic Fullscreen Mobile Menu - Isolated outside nav for perfect layering */}
+      {/* Cinematic Fullscreen Mobile Menu */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
-            initial={{ opacity: 0, clipPath: "circle(0% at right top)" }}
-            animate={{ opacity: 1, clipPath: "circle(150% at right top)" }}
-            exit={{ opacity: 0, clipPath: "circle(0% at right top)" }}
-            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed inset-0 z-[100] md:hidden bg-black flex flex-col"
+            initial={{ opacity: 0, clipPath: "circle(0% at 85% 5%)" }}
+            animate={{ opacity: 1, clipPath: "circle(150% at 85% 5%)" }}
+            exit={{ opacity: 0, clipPath: "circle(0% at 85% 5%)" }}
+            transition={{ duration: 1, ease: [0.76, 0, 0.24, 1] }}
+            className="fixed inset-0 z-[100] md:hidden bg-[#0A0203] flex flex-col"
           >
-            {/* Mobile Menu Header - Logo & Close Button */}
-            <div className="flex items-center justify-between px-6 py-4">
-              <Link
-                to="/"
-                onClick={() => setMobileMenuOpen(false)}
-                className="flex flex-col cursor-pointer"
-              >
-                <span className="font-display text-2xl font-bold tracking-tighter text-white">MIRASCO</span>
-                <span className="block font-body text-[8px] uppercase tracking-[0.5em] text-primary/80">Events & Experiences</span>
-              </Link>
-
-              <button
-                className="flex items-center justify-center rounded-full border border-white/20 bg-white/5 px-5 py-2 transition-all hover:bg-white/10"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                <span className="font-body text-[10px] uppercase tracking-[0.2em] font-bold text-white block">Close</span>
-              </button>
+            {/* Background Texture & Art */}
+            <div className="absolute inset-0 opacity-20 pointer-events-none">
+              <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?q=80&w=2070')] bg-cover bg-center mix-blend-overlay grayscale" />
+              <div className="absolute inset-0 bg-gradient-to-br from-black via-black/90 to-primary/10" />
             </div>
 
-            {/* Background Art */}
-            <div className="absolute inset-0 bg-radial-gold opacity-10 pointer-events-none" />
-            <div className="absolute right-0 top-1/2 -translate-y-1/2 w-px h-1/2 bg-gradient-to-b from-transparent via-primary/30 to-transparent pointer-events-none" />
-
-            <div className="px-8 h-full flex flex-col justify-center">
-              <div className="flex flex-col gap-6 items-start">
-                {navLinks.map((link, i) => (
-                  <motion.div
-                    key={link.name}
-                    initial={{ opacity: 0, y: 40 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: 40 }}
-                    transition={{ delay: 0.1 + i * 0.1, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-                    className="overflow-hidden"
-                  >
-                    <Link
-                      to={link.href}
-                      onClick={() => setMobileMenuOpen(false)}
-                      className={`font-display text-5xl md:text-6xl uppercase italic transition-all block ${isActive(link.href) ? "text-primary font-bold" : "text-white hover:text-primary font-light"
-                        }`}
+            <div className="relative z-10 px-10 h-full flex flex-col justify-center pt-24">
+              <div className="space-y-4">
+                <p className="font-body text-[10px] uppercase tracking-[0.5em] text-primary mb-8 opacity-60">Experience Mirasco</p>
+                
+                <div className="flex flex-col gap-4">
+                  {navLinks.map((link, i) => (
+                    <motion.div
+                      key={link.name}
+                      initial={{ opacity: 0, rotateX: -90, y: 50 }}
+                      animate={{ opacity: 1, rotateX: 0, y: 0 }}
+                      exit={{ opacity: 0, rotateX: -90, y: 50 }}
+                      transition={{ delay: 0.2 + i * 0.1, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+                      className="perspective-1000"
                     >
-                      {link.name}
-                    </Link>
-                  </motion.div>
-                ))}
+                      <Link
+                        to={link.href}
+                        onClick={() => setMobileMenuOpen(false)}
+                        className={`font-display text-5xl italic transition-all block
+                          ${isActive(link.href) ? "text-primary font-bold" : "text-white/80 hover:text-white font-light"}
+                        `}
+                      >
+                        {link.name}
+                      </Link>
+                    </motion.div>
+                  ))}
+                </div>
 
                 <motion.div
-                  initial={{ opacity: 0, y: 40 }}
+                  initial={{ opacity: 0, y: 30 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: 40 }}
-                  transition={{ delay: 0.1 + navLinks.length * 0.1, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-                  className="w-full mt-8"
+                  transition={{ delay: 0.8 }}
+                  className="pt-12"
                 >
                   <Link
                     to="/book"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="bg-primary text-black w-full flex items-center justify-center py-5 rounded-full font-body text-xs uppercase tracking-[0.3em] font-bold shadow-2xl hover:bg-white transition-all duration-300"
+                    className="group relative inline-flex items-center gap-4 text-primary"
                   >
-                    Book Your Experience
+                    <span className="font-body text-xs uppercase tracking-[0.4em] font-black">Reserve Event</span>
+                    <div className="w-12 h-px bg-primary transition-all group-hover:w-20" />
                   </Link>
                 </motion.div>
               </div>
             </div>
 
-            {/* Decorative Footer Info */}
+            {/* Decorative Sidebar Text */}
+            <div className="absolute left-8 bottom-24 origin-left -rotate-90 pointer-events-none">
+              <span className="font-body text-[8px] uppercase tracking-[1em] text-white/10 whitespace-nowrap">AUTHENTIC · LUXURY · KERALA</span>
+            </div>
+
+            {/* Mobile Menu Footer */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ delay: 0.8, duration: 0.5 }}
-              className="absolute bottom-8 left-8 right-8 flex justify-between items-center text-[10px] uppercase font-body tracking-widest text-white/40"
+              transition={{ delay: 1 }}
+              className="absolute bottom-10 left-10 right-10 flex justify-between items-end"
             >
-              <span>© {new Date().getFullYear()} Mirasco</span>
-              <span className="text-primary tracking-widest">Kozichena</span>
+              <div className="flex flex-col gap-1">
+                <span className="font-body text-[8px] uppercase tracking-[0.2em] text-primary">Reach us</span>
+                <span className="font-body text-[10px] text-white/40 italic">Inquiry@mirasco.in</span>
+              </div>
+              <div className="flex flex-col items-end gap-1">
+                 <span className="font-body text-[8px] uppercase tracking-[0.2em] text-primary">Follow us</span>
+                 <div className="flex gap-4 text-white/40 text-[10px]">
+                    <span>IG</span>
+                    <span>FB</span>
+                 </div>
+              </div>
             </motion.div>
           </motion.div>
         )}

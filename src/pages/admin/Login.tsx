@@ -3,6 +3,7 @@ import { useNavigate, Navigate } from 'react-router-dom';
 import api from '../../lib/api';
 import { toast } from 'sonner';
 import { KeyRound, Mail, Loader2 } from 'lucide-react';
+import { motion } from 'framer-motion';
 
 // Only allow access from admin.mirasco.in or localhost (for dev)
 const ALLOWED_HOSTS = ['adminpanel.mirasco.in', 'localhost', '127.0.0.1'];
@@ -76,64 +77,84 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-950 font-sans relative overflow-hidden">
-      {/* Decorative gradient orb */}
-      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-teal-500/20 rounded-full blur-[100px]" />
-      <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-blue-500/20 rounded-full blur-[100px]" />
+    <div className="min-h-screen flex items-center justify-center bg-[#0A0203] font-body relative overflow-hidden selection:bg-[#D4af37]/20 selection:text-[#D4af37]">
+      {/* Decorative background elements */}
+      <div className="absolute top-0 left-0 w-full h-full opacity-20 pointer-events-none">
+        <div className="absolute top-[-10%] right-[-10%] w-[50%] h-[50%] bg-[#D4af37]/10 blur-[120px] rounded-full" />
+        <div className="absolute bottom-[-10%] left-[-10%] w-[50%] h-[50%] bg-[#D4af37]/5 blur-[120px] rounded-full" />
+      </div>
 
-      <div className="relative z-10 w-full max-w-md p-8 bg-gray-900/80 backdrop-blur-xl border border-gray-800 rounded-2xl shadow-2xl">
-        <div className="text-center mb-8">
-          <div className="w-16 h-16 bg-gray-800 rounded-2xl flex items-center justify-center mx-auto mb-4 border border-gray-700 shadow-inner">
-             <KeyRound className="text-teal-400" size={32} />
+      <motion.div 
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="relative z-10 w-full max-w-md p-10 bg-white/5 backdrop-blur-2xl border border-white/10 rounded-[2.5rem] shadow-3xl"
+      >
+        <div className="text-center mb-10">
+          <div className="w-20 h-20 bg-gradient-to-tr from-[#D4af37]/20 to-[#D4af37]/40 rounded-3xl flex items-center justify-center mx-auto mb-6 border border-[#D4af37]/30 shadow-[0_0_30px_rgba(212,175,55,0.1)]">
+             <KeyRound className="text-[#D4af37]" size={36} />
           </div>
-          <h2 className="text-3xl font-bold text-white mb-2">Mirasco Admin</h2>
-          <p className="text-gray-400">Enter your credentials to access the dashboard</p>
+          <h2 className="font-display text-4xl font-bold text-white mb-2 tracking-tight">Mirasco <span className="text-[#D4af37] italic">Admin</span></h2>
+          <p className="font-body text-[10px] uppercase tracking-[0.4em] text-white/40">Secure Executive Access</p>
         </div>
 
-        <form onSubmit={handleLogin} className="space-y-6">
-          <div className="space-y-2">
-            <label className="text-sm font-medium text-gray-300">Email Address</label>
+        <form onSubmit={handleLogin} className="space-y-8">
+          <div className="space-y-3">
+            <label className="font-body text-[10px] uppercase tracking-widest text-[#D4af37] font-bold ml-1">Email Terminal</label>
             <div className="relative">
-              <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                <Mail className="text-gray-500 h-5 w-5" />
+              <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                <Mail className="text-[#D4af37]/40 h-5 w-5" />
               </div>
               <input
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className={`w-full pl-10 pr-4 py-3 bg-gray-950/50 border ${errors.email ? 'border-red-500' : 'border-gray-800'} rounded-xl text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent transition-all`}
+                className={`w-full pl-12 pr-6 py-4 bg-black/40 border ${errors.email ? 'border-red-500' : 'border-white/10'} rounded-2xl text-white placeholder-white/10 focus:outline-none focus:ring-1 focus:ring-[#D4af37]/50 transition-all font-body text-sm`}
                 placeholder="admin@mirasco.com"
               />
             </div>
-            {errors.email && <p className="text-red-500 text-xs mt-1 ml-1">{errors.email}</p>}
+            {errors.email && <p className="text-red-500 font-body text-[9px] uppercase tracking-wider mt-1 ml-1">{errors.email}</p>}
           </div>
 
-          <div className="space-y-2">
-            <label className="text-sm font-medium text-gray-300">Password</label>
+          <div className="space-y-3">
+            <label className="font-body text-[10px] uppercase tracking-widest text-[#D4af37] font-bold ml-1">Access Key</label>
             <div className="relative">
-              <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                <KeyRound className="text-gray-500 h-5 w-5" />
+              <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                <KeyRound className="text-[#D4af37]/40 h-5 w-5" />
               </div>
               <input
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className={`w-full pl-10 pr-4 py-3 bg-gray-950/50 border ${errors.password ? 'border-red-500' : 'border-gray-800'} rounded-xl text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent transition-all`}
+                className={`w-full pl-12 pr-6 py-4 bg-black/40 border ${errors.password ? 'border-red-500' : 'border-white/10'} rounded-2xl text-white placeholder-white/10 focus:outline-none focus:ring-1 focus:ring-[#D4af37]/50 transition-all font-body text-sm`}
                 placeholder="••••••••"
               />
             </div>
-            {errors.password && <p className="text-red-500 text-xs mt-1 ml-1">{errors.password}</p>}
+            {errors.password && <p className="text-red-500 font-body text-[9px] uppercase tracking-wider mt-1 ml-1">{errors.password}</p>}
           </div>
 
           <button
             type="submit"
             disabled={isLoading}
-            className="w-full py-3 px-4 bg-gradient-to-r from-teal-500 to-blue-500 hover:from-teal-400 hover:to-blue-400 text-white font-semibold rounded-xl shadow-lg shadow-teal-500/20 transform transition-all active:scale-[0.98] flex items-center justify-center"
+            className="w-full py-5 px-6 bg-[#D4af37] hover:bg-white text-black font-body text-[10px] uppercase tracking-[0.3em] font-black rounded-2xl shadow-[0_10px_30px_rgba(212,175,55,0.2)] transform transition-all active:scale-[0.98] flex items-center justify-center disabled:opacity-50 disabled:cursor-not-allowed overflow-hidden group"
           >
-            {isLoading ? <Loader2 className="animate-spin h-5 w-5" /> : 'Sign In'}
+            {isLoading ? <Loader2 className="animate-spin h-5 w-5" /> : (
+              <>
+                <span className="relative z-10">Authorize Session</span>
+                <motion.div 
+                  initial={{ x: '-100%' }}
+                  whileHover={{ x: '100%' }}
+                  className="absolute inset-0 bg-white/20 skew-x-12"
+                  transition={{ duration: 0.5 }}
+                />
+              </>
+            )}
           </button>
         </form>
-      </div>
+
+        <div className="mt-12 text-center">
+           <p className="font-body text-[8px] uppercase tracking-[0.6em] text-white/10">Protected by Mirasco Security Protocols</p>
+        </div>
+      </motion.div>
     </div>
   );
 }

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import api from '../../lib/api';
 import { toast } from 'sonner';
+import { Loader2, Trash2 } from 'lucide-react';
 
 export default function Bookings() {
   const [bookings, setBookings] = useState<any[]>([]);
@@ -43,51 +44,62 @@ export default function Bookings() {
     }
   };
 
-  if (loading) return <div>Loading...</div>;
+  if (loading) {
+    return (
+      <div className="flex items-center justify-center min-h-[400px]">
+        <Loader2 className="animate-spin text-primary" size={40} />
+      </div>
+    );
+  }
 
   return (
-    <div>
-      <h2 className="text-2xl font-bold mb-6">Booking Requests</h2>
+    <div className="space-y-10 animate-in fade-in slide-in-from-bottom-4">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div>
+          <h2 className="font-display text-4xl font-bold text-white italic">Booking <span className="text-primary text-3xl">Pulses</span></h2>
+          <p className="font-body text-[10px] uppercase tracking-[0.4em] text-white/40 mt-2">Manage your elite clientele requests</p>
+        </div>
+      </div>
 
       {/* Mobile Card Layout */}
-      <div className="grid grid-cols-1 gap-4 md:hidden">
+      <div className="grid grid-cols-1 gap-6 md:hidden">
         {bookings.length === 0 ? (
-          <div className="bg-gray-900 border border-gray-800 rounded-2xl p-8 text-center text-gray-500">
-            No booking requests yet.
+          <div className="bg-white/5 border border-white/10 rounded-[2rem] p-12 text-center text-white/20 font-body text-xs uppercase tracking-widest italic leading-relaxed">
+            No booking requests identified.<br/>Awaiting the next pulse.
           </div>
         ) : (
           bookings.map((booking) => (
-            <div key={booking._id} className="bg-gray-900 border border-gray-800 rounded-2xl p-5 space-y-4">
+            <div key={booking._id} className="bg-black/20 backdrop-blur-xl border border-white/5 rounded-[1.5rem] p-6 space-y-5 animate-in slide-in-from-right-4 transition-all group">
               <div className="flex justify-between items-start">
-                <div>
-                  <h3 className="text-lg font-bold text-gray-100">{booking.name}</h3>
-                  <p className="text-xs text-teal-500 font-medium">{booking.phone}</p>
+                <div className="space-y-1">
+                  <h3 className="font-display text-lg font-bold text-white group-hover:text-primary transition-colors">{booking.name}</h3>
+                  <p className="font-body text-[10px] text-primary/80 font-black tracking-widest uppercase">{booking.phone}</p>
                 </div>
                 <button 
                   onClick={() => handleDelete(booking._id)} 
-                  className="text-red-400 p-2 bg-red-500/10 rounded-lg hover:bg-red-500/20 transition-colors"
+                  className="p-3 text-white/20 hover:text-red-400 hover:bg-red-400/10 rounded-xl transition-all"
                 >
-                  Delete
+                  <Trash2 size={16} />
                 </button>
               </div>
               
-              <div className="bg-gray-950/50 p-3 rounded-lg border border-gray-800/50">
-                <div className="flex justify-between items-center mb-2">
-                  <span className="text-xs font-bold text-teal-400 uppercase tracking-wider">{booking.eventType}</span>
-                  <span className="text-[10px] text-gray-500">{new Date(booking.date).toLocaleDateString()}</span>
+              <div className="bg-white/[0.02] p-4 rounded-xl border border-white/5 space-y-3">
+                <div className="flex justify-between items-center">
+                  <span className="font-body text-[9px] font-black text-primary uppercase tracking-[0.2em]">{booking.eventType}</span>
+                  <span className="font-body text-[9px] text-white/20 uppercase tracking-widest">{new Date(booking.date).toLocaleDateString()}</span>
                 </div>
-                <p className="text-xs text-gray-400 italic line-clamp-3">"{booking.message}"</p>
+                <p className="font-body text-[11px] text-white/40 italic leading-relaxed line-clamp-3">"{booking.message}"</p>
               </div>
 
               <div className="flex items-center justify-between pt-2">
-                <span className="text-[10px] text-gray-500 font-bold uppercase tracking-widest">Status:</span>
+                <span className="font-body text-[9px] text-white/20 font-black uppercase tracking-widest">Current Status</span>
                 <select 
                   value={booking.status}
                   onChange={(e) => handleUpdateStatus(booking._id, e.target.value)}
-                  className={`bg-gray-950 border border-gray-700 rounded px-3 py-1.5 text-xs font-semibold outline-none
-                    ${booking.status === 'pending' ? 'text-amber-400 border-amber-500/30' : ''}
-                    ${booking.status === 'contacted' ? 'text-blue-400 border-blue-500/30' : ''}
-                    ${booking.status === 'completed' ? 'text-emerald-400 border-emerald-500/30' : ''}
+                  className={`bg-black/40 border border-white/10 rounded-xl px-4 py-2 text-[10px] font-black uppercase tracking-widest outline-none transition-all
+                    ${booking.status === 'pending' ? 'text-amber-400 border-amber-500/20 shadow-lg shadow-amber-500/5' : ''}
+                    ${booking.status === 'contacted' ? 'text-blue-400 border-blue-500/20 shadow-lg shadow-blue-500/5' : ''}
+                    ${booking.status === 'completed' ? 'text-primary border-primary/20 shadow-lg shadow-primary/5' : ''}
                   `}
                 >
                   <option value="pending">Pending</option>
@@ -101,54 +113,56 @@ export default function Bookings() {
       </div>
 
       {/* Desktop Table View */}
-      <div className="hidden md:block bg-gray-900 border border-gray-800 rounded-2xl overflow-hidden">
-        <table className="w-full text-left text-sm text-gray-300">
-          <thead className="bg-gray-950 text-gray-400 border-b border-gray-800">
+      <div className="hidden md:block bg-white/5 backdrop-blur-xl border border-white/10 rounded-[2rem] overflow-hidden shadow-2xl">
+        <table className="w-full text-left font-body text-sm text-white/60 min-w-full">
+          <thead className="bg-white/[0.02] text-white/20 border-b border-white/5 font-body text-[10px] uppercase tracking-[0.3em]">
             <tr>
-              <th className="px-6 py-4 font-medium">Client Info</th>
-              <th className="px-6 py-4 font-medium">Event Details</th>
-              <th className="px-6 py-4 font-medium">Status</th>
-              <th className="px-6 py-4 font-medium text-right">Actions</th>
+              <th className="px-8 py-6 font-black">Elite Client</th>
+              <th className="px-8 py-6 font-black">Pulse Details</th>
+              <th className="px-8 py-6 font-black">Stage</th>
+              <th className="px-8 py-6 font-black text-right">Control</th>
             </tr>
           </thead>
-          <tbody>
+          <tbody className="divide-y divide-white/5">
             {bookings.length === 0 ? (
               <tr>
-                <td colSpan={4} className="px-6 py-8 text-center text-gray-500">No booking requests yet.</td>
+                <td colSpan={4} className="px-8 py-20 text-center text-white/20 italic font-body text-[10px] tracking-widest uppercase">Awaiting the next pulse...</td>
               </tr>
             ) : (
               bookings.map((booking) => (
-                <tr key={booking._id} className="border-b border-gray-800/50 hover:bg-gray-800/20 transition-colors">
-                  <td className="px-6 py-4">
-                    <p className="font-semibold text-gray-200">{booking.name}</p>
-                    <p className="text-xs text-gray-500">{booking.phone}</p>
+                <tr key={booking._id} className="group hover:bg-white/[0.01] transition-colors">
+                  <td className="px-8 py-6">
+                    <p className="font-display text-base font-bold text-white group-hover:text-primary transition-colors">{booking.name}</p>
+                    <p className="font-body text-[10px] text-primary font-black tracking-widest mt-1 opacity-60 uppercase">{booking.phone}</p>
                   </td>
-                  <td className="px-6 py-4">
-                    <p className="font-semibold text-teal-400">{booking.eventType}</p>
-                    <p className="text-xs text-gray-500">{new Date(booking.date).toLocaleDateString()}</p>
-                    <p className="text-xs text-gray-400 mt-1 line-clamp-2 max-w-xs">{booking.message}</p>
+                  <td className="px-8 py-6">
+                    <div className="flex items-center space-x-3 mb-1">
+                      <span className="font-body text-[9px] font-black text-primary uppercase tracking-widest border border-primary/20 px-2 py-0.5 rounded-full bg-primary/5">{booking.eventType}</span>
+                      <span className="font-body text-[9px] text-white/20 font-black uppercase tracking-widest">{new Date(booking.date).toLocaleDateString()}</span>
+                    </div>
+                    <p className="font-body text-[11px] text-white/30 italic mt-2 line-clamp-1 max-w-sm">"{booking.message}"</p>
                   </td>
-                  <td className="px-6 py-4">
+                  <td className="px-8 py-6">
                      <select 
                        value={booking.status}
                        onChange={(e) => handleUpdateStatus(booking._id, e.target.value)}
-                       className={`bg-gray-950 border border-gray-700 rounded px-2 py-1 text-xs font-semibold
-                         ${booking.status === 'pending' ? 'text-amber-400' : ''}
-                         ${booking.status === 'contacted' ? 'text-blue-400' : ''}
-                         ${booking.status === 'completed' ? 'text-emerald-400' : ''}
+                       className={`bg-black/40 border border-white/10 rounded-xl px-4 py-2 text-[10px] font-black uppercase tracking-widest outline-none transition-all cursor-pointer
+                         ${booking.status === 'pending' ? 'text-amber-400 border-amber-500/20' : ''}
+                         ${booking.status === 'contacted' ? 'text-blue-400 border-blue-500/20' : ''}
+                         ${booking.status === 'completed' ? 'text-primary border-primary/20' : ''}
                        `}
                      >
-                       <option value="pending" className="text-amber-400">Pending</option>
-                       <option value="contacted" className="text-blue-400">Contacted</option>
-                       <option value="completed" className="text-emerald-400">Completed</option>
+                       <option value="pending">Pending</option>
+                       <option value="contacted">Contacted</option>
+                       <option value="completed">Completed</option>
                      </select>
                   </td>
-                  <td className="px-6 py-4 text-right">
+                  <td className="px-8 py-6 text-right">
                     <button 
                       onClick={() => handleDelete(booking._id)} 
-                      className="text-red-400 hover:text-red-300 text-xs font-medium px-3 py-1 bg-red-500/10 rounded transition-colors"
+                      className="p-3 text-white/20 hover:text-red-400 hover:bg-red-400/10 rounded-xl transition-all"
                     >
-                      Delete
+                      <Trash2 size={16} />
                     </button>
                   </td>
                 </tr>

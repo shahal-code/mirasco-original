@@ -6,24 +6,24 @@ const Stages = () => {
   return (
     <MainLayout>
       <div className="bg-[#1A0406] text-white min-h-screen pt-20 overflow-hidden">
-        
+
         {/* --- HERO SECTION --- */}
         <section className="relative h-[60vh] flex items-center justify-center overflow-hidden">
-          <motion.div 
+          <motion.div
             initial={{ scale: 1.1 }}
             animate={{ scale: 1 }}
             transition={{ duration: 4, ease: "linear" }}
             className="absolute inset-0 z-0 will-change-transform"
           >
-            <img 
-              src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?q=80&w=2070&auto=format&fit=crop" 
-              alt="Grand Wedding Stage Architecture" 
+            <img
+              src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?q=80&w=2070&auto=format&fit=crop"
+              alt="Grand Wedding Stage Architecture"
               className="w-full h-full object-cover opacity-50 grayscale"
               decoding="async"
             />
           </motion.div>
           <div className="absolute inset-0 bg-gradient-to-t from-[#1A0406] via-transparent to-transparent z-10" />
-          
+
           <div className="relative z-20 text-center px-6">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -52,7 +52,7 @@ const Stages = () => {
                 <p className="font-body text-white/60 text-lg leading-relaxed mb-12">
                   We don't just build stages; we craft environments. Each design is a unique response to the couple's story, the venue's spirit, and the cinematic vision of the event.
                 </p>
-                
+
                 <div className="space-y-8">
                   {[
                     { icon: PenTool, title: "Custom Set Design", desc: "Hand-sketched concepts translated into complex 3D renders before a single board is cut." },
@@ -75,9 +75,9 @@ const Stages = () => {
               <motion.div
                 className="relative rounded-3xl overflow-hidden border border-white/10 shadow-2xl"
               >
-                <img 
-                  src="https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=2070&auto=format&fit=crop" 
-                  alt="Stage Design Detail" 
+                <img
+                  src="https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=2070&auto=format&fit=crop"
+                  alt="Stage Design Detail"
                   className="w-full aspect-[4/5] object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
@@ -93,24 +93,24 @@ const Stages = () => {
               <p className="font-body text-xs uppercase tracking-[0.4em] text-[#D4af37] mb-4">The Collection</p>
               <h2 className="font-display text-4xl md:text-7xl font-light italic">Stage <span className="font-bold not-italic">Portfolios</span></h2>
             </div>
-            
+
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               {[
                 { title: "Grand Royale", desc: "Massive scale architecture for venues with 2000+ guest capacity.", img: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?q=80&w=2069&auto=format&fit=crop" },
                 { title: "Minimalist Chic", desc: "Sleek lines and modern textures for contemporary urban celebrations.", img: "https://images.unsplash.com/photo-1469334031218-e382a71b716b?q=80&w=2070&auto=format&fit=crop" },
                 { title: "Traditional Heritage", desc: "Intricate artisanal details and cultural motifs reimagined for the modern era.", img: "https://images.unsplash.com/photo-1505236858219-8359eb29e329?q=80&w=2062&auto=format&fit=crop" }
-               ].map((item, i) => (
+              ].map((item, i) => (
                 <motion.div
                   key={i}
                   className="bg-white/5 rounded-2xl overflow-hidden border border-white/5 group hover:border-[#D4af37]/30 transition-all"
                 >
                   <div className="h-64 overflow-hidden">
-                    <img 
-                      src={item.img} 
-                      alt={item.title} 
+                    <img
+                      src={item.img}
+                      alt={item.title}
                       loading="lazy"
                       decoding="async"
-                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" 
+                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                     />
                   </div>
                   <div className="p-8">

@@ -17,7 +17,7 @@ import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import api from '../../lib/api';
 import { toast } from 'sonner';
-import { GripVertical } from 'lucide-react';
+import { GripVertical, Loader2 } from 'lucide-react';
 
 function SortableItem({ id, event }: { id: string, event: any }) {
   const {
@@ -34,18 +34,26 @@ function SortableItem({ id, event }: { id: string, event: any }) {
   };
 
   return (
-    <div ref={setNodeRef} style={style} className="bg-gray-900 border border-gray-800 rounded-xl p-4 flex items-center space-x-4 mb-3">
-      <div {...attributes} {...listeners} className="cursor-grab active:cursor-grabbing text-gray-500 hover:text-gray-300 flex-shrink-0">
-        <GripVertical />
+    <div 
+      ref={setNodeRef} 
+      style={style} 
+      className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl p-6 flex items-center space-x-6 mb-4 group hover:border-primary/30 transition-all duration-300"
+    >
+      <div 
+        {...attributes} 
+        {...listeners} 
+        className="cursor-grab active:cursor-grabbing text-white/20 hover:text-primary flex-shrink-0 p-2 bg-white/5 rounded-xl transition-colors"
+      >
+        <GripVertical size={20} />
       </div>
-      <div className="h-12 w-12 rounded bg-gray-800 overflow-hidden flex-shrink-0 border border-gray-700">
+      <div className="h-16 w-16 rounded-xl bg-black/40 overflow-hidden flex-shrink-0 border border-white/5 shadow-2xl transition-transform duration-500 group-hover:scale-110">
          {event.media && event.media.length > 0 && (
            <img src={event.media[0].url} alt="" className="w-full h-full object-cover" />
          )}
       </div>
-      <div>
-        <h4 className="font-semibold text-gray-200">{event.title}</h4>
-        <p className="text-xs text-teal-400">{event.category}</p>
+      <div className="flex-1 min-w-0">
+        <h4 className="font-display text-lg font-bold text-white group-hover:text-primary transition-colors truncate">{event.title}</h4>
+        <p className="font-body text-[9px] uppercase tracking-widest text-primary font-black mt-1">{event.category}</p>
       </div>
     </div>
   );
@@ -67,7 +75,6 @@ export default function ShowcaseControl() {
     const fetchEvents = async () => {
       try {
         const res = await api.get('/events');
-        // Filter out those we want on showcase if applicable, but for now we sort all
         setEvents(res.data);
       } catch (error) {
         toast.error('Failed to load events');
@@ -95,51 +102,67 @@ export default function ShowcaseControl() {
     try {
       const payload = events.map((event, index) => ({ _id: event._id, order: index }));
       await api.put('/events/reorder', { events: payload });
-      toast.success('Showcase order saved successfully');
+      toast.success('Cinematic sequence synchronized');
     } catch (error) {
-      toast.error('Failed to save order');
+      toast.error('Synchronization failed');
     } finally {
       setSaving(false);
     }
   };
 
-  if (loading) return <div>Loading...</div>;
+  if (loading) {
+    return (
+      <div className="flex items-center justify-center min-h-[400px]">
+        <Loader2 className="animate-spin text-primary" size={40} />
+      </div>
+    );
+  }
 
   return (
-    <div className="max-w-3xl">
-      <div className="flex justify-between items-center mb-6">
-        <h2 className="text-2xl font-bold">Showcase Control</h2>
+    <div className="max-w-3xl space-y-10 animate-in fade-in slide-in-from-bottom-4">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div>
+          <h2 className="font-display text-4xl font-bold text-white italic">Curated <span className="text-primary">Sequence</span></h2>
+          <p className="font-body text-[10px] uppercase tracking-[0.4em] text-white/40 mt-2">Harmonize the landing showcase layout</p>
+        </div>
         <button 
           onClick={saveOrder}
           disabled={saving}
-          className="bg-gradient-to-r from-teal-500 to-blue-500 hover:from-teal-400 hover:to-blue-400 text-white font-semibold flex items-center space-x-2 px-6 py-2 rounded-lg transition-transform active:scale-95 disabled:opacity-50"
+          className="group relative flex items-center justify-center space-x-3 px-8 py-4 bg-primary text-black font-body text-[10px] uppercase tracking-[0.3em] font-black rounded-2xl shadow-2xl shadow-primary/20 transition-all hover:bg-white active:scale-95 overflow-hidden"
         >
-          {saving ? 'Saving...' : 'Save Layout Order'}
+          <div className="absolute inset-0 bg-white/20 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700" />
+          <span className="relative z-10">{saving ? 'Syncing...' : 'Commit Sequence'}</span>
         </button>
       </div>
 
-      <p className="text-gray-400 mb-6 text-sm">Drag and drop items to reorder how they appear on the main website portfolio showcase.</p>
-
-      {events.length === 0 ? (
-        <div className="p-8 text-center bg-gray-900 border border-gray-800 rounded-xl text-gray-500">
-          No events available to display.
+      <div className="bg-white/5 backdrop-blur-xl border border-white/10 p-2 rounded-[2rem] shadow-3xl">
+        <div className="p-8 border-b border-white/5">
+          <p className="font-body text-[10px] uppercase tracking-[0.2em] text-white/20 italic">Manipulate the vertical stack to alter the landing experience.</p>
         </div>
-      ) : (
-        <DndContext 
-          sensors={sensors}
-          collisionDetection={closestCenter}
-          onDragEnd={handleDragEnd}
-        >
-          <SortableContext 
-            items={events.map(e => e._id)}
-            strategy={verticalListSortingStrategy}
-          >
-            {events.map(event => (
-              <SortableItem key={event._id} id={event._id} event={event} />
-            ))}
-          </SortableContext>
-        </DndContext>
-      )}
+
+        <div className="p-8">
+          {events.length === 0 ? (
+            <div className="p-16 text-center text-white/20 font-body text-xs uppercase tracking-widest italic">
+              No manifestations available for sequence.
+            </div>
+          ) : (
+            <DndContext 
+              sensors={sensors}
+              collisionDetection={closestCenter}
+              onDragEnd={handleDragEnd}
+            >
+              <SortableContext 
+                items={events.map(e => e._id)}
+                strategy={verticalListSortingStrategy}
+              >
+                {events.map(event => (
+                  <SortableItem key={event._id} id={event._id} event={event} />
+                ))}
+              </SortableContext>
+            </DndContext>
+          )}
+        </div>
+      </div>
     </div>
   );
 }

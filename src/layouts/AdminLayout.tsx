@@ -11,7 +11,7 @@ const isAllowedHost = ALLOWED_HOSTS.some(h => window.location.hostname === h || 
 export default function AdminLayout() {
   const { isAdmin, loading, logout } = useAdminAuth();
   const location = useLocation();
-  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   // Block access if not on the admin subdomain
   if (!isAllowedHost) {
@@ -19,13 +19,21 @@ export default function AdminLayout() {
     return null;
   }
 
-  // Close sidebar on navigation and screen resize
+  // Close menus on navigation
   useEffect(() => {
-    setIsSidebarOpen(false);
+    setIsMobileMenuOpen(false);
   }, [location.pathname]);
 
   if (loading) {
-    return <div className="h-screen w-full flex items-center justify-center bg-gray-900 text-white">Loading...</div>;
+    return (
+      <div className="h-screen w-full flex items-center justify-center bg-[#0A0203] text-[#D4af37]">
+        <motion.div 
+          animate={{ rotate: 360 }}
+          transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
+          className="w-12 h-12 border-2 border-[#D4af37]/20 border-t-[#D4af37] rounded-full"
+        />
+      </div>
+    );
   }
 
   if (!isAdmin) {
@@ -45,98 +53,199 @@ export default function AdminLayout() {
     { name: 'Settings', path: '/admin/settings', icon: Settings },
   ];
 
+  const primaryMobileItems = [
+    { name: 'Dashboard', path: '/admin/dashboard', icon: LayoutDashboard },
+    { name: 'Bookings', path: '/admin/bookings', icon: Grid },
+    { name: 'Events', path: '/admin/events', icon: Calendar },
+    { name: 'Services', path: '/admin/services', icon: ImageIcon },
+  ];
+
   const SidebarContent = () => (
-    <div className="h-full flex flex-col">
-      <div className="p-6 flex items-center justify-between">
-        <h2 className="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-teal-400 to-blue-500">Mirasco Admin</h2>
-        <button onClick={() => setIsSidebarOpen(false)} className="lg:hidden text-gray-400 hover:text-white">
-          <X size={24} />
-        </button>
+    <div className="h-full flex flex-col bg-[#0A0203]/80 backdrop-blur-xl border-r border-[#D4af37]/10">
+      <div className="p-8">
+        <Link to="/" className="flex flex-col group">
+          <span className="font-display text-2xl font-bold tracking-tighter text-white group-hover:text-[#D4af37] transition-colors">MIRASCO</span>
+          <span className="block font-body text-[8px] uppercase tracking-[0.5em] text-[#D4af37]/80">Admin Suite</span>
+        </Link>
       </div>
-      <nav className="flex-1 px-4 space-y-2 mt-4">
-        {navItems.map((item) => {
+
+      <nav className="flex-1 px-6 space-y-1 mt-4 overflow-y-auto no-scrollbar">
+        {navItems.map((item, i) => {
           const isActive = location.pathname === item.path;
           const Icon = item.icon;
           return (
-            <Link
+            <motion.div
               key={item.name}
-              to={item.path}
-              className={`flex items-center space-x-3 px-4 py-3 rounded-lg transition-colors ${
-                isActive
-                  ? 'bg-gradient-to-r from-teal-500/20 to-blue-500/20 text-teal-400 border border-teal-500/30'
-                  : 'text-gray-400 hover:bg-gray-800 hover:text-gray-100'
-              }`}
+              initial={{ opacity: 0, x: -10 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: i * 0.05 }}
             >
-              <Icon size={20} />
-              <span className="font-medium">{item.name}</span>
-            </Link>
+              <Link
+                to={item.path}
+                className={`flex items-center space-x-4 px-4 py-3.5 rounded-xl transition-all duration-300 group
+                  ${isActive
+                    ? 'bg-[#D4af37]/10 text-[#D4af37] border border-[#D4af37]/20 shadow-[0_0_20px_rgba(212,175,55,0.05)]'
+                    : 'text-white/40 hover:bg-white/5 hover:text-white'
+                  }`}
+              >
+                <Icon size={18} className={isActive ? 'text-[#D4af37]' : 'text-inherit'} />
+                <span className="font-body text-[11px] uppercase tracking-[0.2em] font-bold">{item.name}</span>
+                {isActive && (
+                  <motion.div 
+                    layoutId="desktop-active-pill"
+                    className="ml-auto w-1 h-4 bg-[#D4af37] rounded-full"
+                  />
+                )}
+              </Link>
+            </motion.div>
           );
         })}
       </nav>
-      <div className="p-4 border-t border-gray-800">
+
+      <div className="p-6 border-t border-[#D4af37]/10">
         <button
           onClick={logout}
-          className="w-full flex items-center space-x-3 px-4 py-3 text-red-400 hover:bg-red-500/10 hover:text-red-300 rounded-lg transition-colors"
+          className="w-full flex items-center justify-center space-x-3 px-4 py-4 text-red-400/80 hover:bg-red-500/10 hover:text-red-400 rounded-xl transition-all font-body text-[10px] uppercase tracking-widest font-black"
         >
-          <LogOut size={20} />
-          <span className="font-medium">Logout</span>
+          <LogOut size={16} />
+          <span>Secure Logout</span>
         </button>
       </div>
     </div>
   );
 
   return (
-    <div className="min-h-screen bg-gray-950 text-gray-100 flex font-sans overflow-hidden">
+    <div className="min-h-screen bg-[#0A0203] text-white flex font-body overflow-hidden selection:bg-[#D4af37]/20 selection:text-[#D4af37]">
       {/* Desktop Sidebar */}
-      <div className="hidden lg:flex w-64 bg-gray-900 border-r border-gray-800 h-screen sticky top-0 flex-col transition-all duration-300 shrink-0">
+      <div className="hidden lg:flex w-72 h-screen sticky top-0 flex-col transition-all duration-300 shrink-0">
         <SidebarContent />
       </div>
 
-      {/* Mobile Sidebar Overlay */}
+      {/* Cinematic Mobile Full-Screen Menu */}
       <AnimatePresence>
-        {isSidebarOpen && (
-          <>
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setIsSidebarOpen(false)}
-              className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 lg:hidden"
-            />
-            <motion.div
-              initial={{ x: '-100%' }}
-              animate={{ x: 0 }}
-              exit={{ x: '-100%' }}
-              transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-              className="fixed inset-y-0 left-0 w-72 bg-gray-900 shadow-2xl z-50 lg:hidden"
+        {isMobileMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[100] bg-[#0A0203]/95 backdrop-blur-2xl flex flex-col items-center justify-center p-10 lg:hidden"
+          >
+            <button 
+              onClick={() => setIsMobileMenuOpen(false)}
+              className="absolute top-10 right-10 p-4 rounded-full bg-white/5 text-[#D4af37] border border-white/10"
             >
-              <SidebarContent />
-            </motion.div>
-          </>
+              <X size={24} />
+            </button>
+
+            <div className="w-full max-w-sm space-y-2 overflow-y-auto no-scrollbar py-20">
+              <div className="text-center mb-12">
+                <span className="font-display text-4xl font-bold tracking-tighter text-white">MIRASCO</span>
+                <p className="font-body text-[10px] uppercase tracking-[0.5em] text-[#D4af37] mt-2 italic">Management Matrix</p>
+              </div>
+
+              {navItems.map((item, i) => {
+                const isActive = location.pathname === item.path;
+                const Icon = item.icon;
+                return (
+                  <motion.div
+                    key={item.name}
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: i * 0.05 }}
+                  >
+                    <Link
+                      to={item.path}
+                      className={`flex items-center space-x-6 px-4 py-4 rounded-2xl transition-all
+                        ${isActive ? 'text-[#D4af37] bg-[#D4af37]/5' : 'text-white/40'}
+                      `}
+                    >
+                      <Icon size={20} />
+                      <span className="font-display text-2xl font-bold italic">{item.name}</span>
+                    </Link>
+                  </motion.div>
+                );
+              })}
+              
+              <div className="pt-10">
+                <button
+                  onClick={logout}
+                  className="w-full py-5 rounded-2xl bg-red-500/10 text-red-500 font-body text-[10px] uppercase tracking-widest font-black border border-red-500/20"
+                >
+                  Terminate Session
+                </button>
+              </div>
+            </div>
+          </motion.div>
         )}
       </AnimatePresence>
 
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col h-screen overflow-hidden min-w-0">
-        <header className="h-16 bg-gray-900 border-b border-gray-800 flex items-center justify-between px-4 lg:px-8 shrink-0">
-          <div className="flex items-center space-x-3 lg:space-x-0">
-            <button onClick={() => setIsSidebarOpen(true)} className="lg:hidden text-gray-400 hover:text-white">
-              <Menu size={24} />
-            </button>
-            <h1 className="text-xl font-semibold opacity-90 truncate">
-              {navItems.find((i) => i.path === location.pathname)?.name || 'Admin'}
-            </h1>
+        <header className="h-20 bg-[#0A0203]/50 backdrop-blur-lg border-b border-[#D4af37]/10 flex items-center justify-between px-6 lg:px-10 shrink-0">
+          <div className="flex items-center gap-6">
+            {/* The 3-bar is gone on mobile. Replaced by the "M" in the dock */}
+            <div>
+              <h1 className="font-display text-2xl font-light italic text-white/90">
+                {navItems.find((i) => i.path === location.pathname)?.name || 'Management'}
+              </h1>
+            </div>
           </div>
-          <div className="flex items-center space-x-4">
-             <div className="h-8 w-8 rounded-full bg-gradient-to-tr from-teal-500 to-blue-500 p-[2px] transition-transform hover:rotate-12">
-               <div className="h-full w-full rounded-full bg-gray-900 flex items-center justify-center text-xs font-bold">A</div>
+          
+          <div className="flex items-center space-x-6">
+             <div className="hidden sm:flex flex-col items-end">
+               <span className="text-[10px] uppercase tracking-widest text-[#D4af37] font-bold">Administrator</span>
+               <span className="text-[8px] text-white/40 uppercase tracking-widest">Active Session</span>
+             </div>
+             <div className="h-10 w-10 rounded-full bg-gradient-to-tr from-[#D4af37]/20 to-[#D4af37]/40 p-[1px] transition-transform hover:scale-105 active:scale-95">
+               <div className="h-full w-full rounded-full bg-[#0A0203] flex items-center justify-center border border-[#D4af37]/20">
+                 <span className="font-display text-sm italic text-[#D4af37]">M</span>
+               </div>
              </div>
           </div>
         </header>
 
-        <main className="flex-1 overflow-y-auto p-4 lg:p-8 bg-gray-950">
-          <Outlet />
+        <main className="flex-1 overflow-y-auto p-6 lg:p-10 bg-[#0A0203] relative pb-32 lg:pb-10">
+          {/* Subtle background glow */}
+          <div className="absolute top-0 right-0 w-96 h-96 bg-[#D4af37]/5 blur-[120px] pointer-events-none rounded-full -translate-y-1/2 translate-x-1/2" />
+          
+          <div className="relative z-10 max-w-7xl mx-auto">
+            <Outlet />
+          </div>
         </main>
+      </div>
+
+      {/* Modern Glassmorphic Floating Dock (Mobile Only) */}
+      <div className="fixed bottom-8 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-sm lg:hidden">
+        <div className="bg-[#0A0203]/80 backdrop-blur-2xl border border-white/10 rounded-[2rem] p-2 flex items-center justify-between shadow-2xl shadow-primary/20">
+          {primaryMobileItems.map((item) => {
+            const isActive = location.pathname === item.path;
+            const Icon = item.icon;
+            return (
+              <Link 
+                key={item.name}
+                to={item.path}
+                className={`relative p-4 rounded-2xl transition-all duration-500
+                  ${isActive ? 'text-[#D4af37]' : 'text-white/20 hover:text-white/40'}
+                `}
+              >
+                <Icon size={20} />
+                {isActive && (
+                  <motion.div 
+                    layoutId="mobile-active-glow"
+                    className="absolute inset-0 bg-[#D4af37]/10 rounded-2xl shadow-[0_0_20px_rgba(212,175,55,0.2)]"
+                  />
+                )}
+              </Link>
+            );
+          })}
+
+          <button 
+            onClick={() => setIsMobileMenuOpen(true)}
+            className="relative w-14 h-14 bg-primary text-black rounded-2xl flex items-center justify-center shadow-xl shadow-primary/20 transition-transform active:scale-90"
+          >
+            <span className="font-display text-xl font-black italic">M</span>
+          </button>
+        </div>
       </div>
     </div>
   );

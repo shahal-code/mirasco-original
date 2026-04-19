@@ -80,68 +80,84 @@ export default function Settings() {
     c.code.includes(searchTerm)
   );
 
-  if (loading) return <div>Loading...</div>;
+  if (loading) {
+    return (
+      <div className="flex items-center justify-center min-h-[400px]">
+        <Loader2 className="animate-spin text-primary" size={40} />
+      </div>
+    );
+  }
 
   return (
-    <div className="max-w-2xl mx-auto">
-      <h2 className="text-2xl font-bold mb-6">Global Configuration</h2>
+    <div className="max-w-3xl mx-auto space-y-10 animate-in fade-in slide-in-from-bottom-4">
+      <div>
+        <h2 className="font-display text-4xl font-bold text-white italic">Global <span className="text-primary">Directives</span></h2>
+        <p className="font-body text-[10px] uppercase tracking-[0.4em] text-white/40 mt-2">Adjust the master parameters of your digital presence</p>
+      </div>
       
-      <form onSubmit={handleSave} className="bg-gray-900 border border-gray-800 p-8 rounded-2xl space-y-6 shadow-xl">
-        <div>
-          <h3 className="text-lg font-medium text-white mb-6 flex items-center">
-            <Globe className="mr-2 text-teal-400" size={20} />
-            WhatsApp Configuration
-          </h3>
+      <form onSubmit={handleSave} className="bg-white/5 backdrop-blur-xl border border-white/10 p-12 rounded-[2rem] space-y-10 shadow-3xl">
+        <div className="space-y-10">
+          <div className="flex items-center space-x-4 border-b border-white/5 pb-8">
+            <div className="p-3 bg-primary/10 rounded-2xl">
+              <Globe className="text-primary" size={24} />
+            </div>
+            <div>
+              <h3 className="font-display text-xl font-bold text-white uppercase tracking-tight">WhatsApp Linkage</h3>
+              <p className="font-body text-[10px] uppercase tracking-widest text-white/20">Real-time client synchronization</p>
+            </div>
+          </div>
           
-          <div className="space-y-6">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div className="md:col-span-1">
-                <label className="block text-sm font-medium text-gray-400 mb-1 font-sans">Country Code</label>
+          <div className="space-y-8">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              <div className="md:col-span-1 space-y-3">
+                <label className="font-body text-[10px] uppercase tracking-widest text-primary font-black ml-1">Country Dial</label>
                 <button 
                   type="button"
                   onClick={() => setShowCountryModal(true)}
-                  className="w-full flex items-center justify-between bg-gray-950 border border-gray-800 rounded-lg p-3 text-white hover:border-teal-500/50 transition-colors"
+                  className="w-full flex items-center justify-between bg-black/40 border border-white/10 rounded-xl p-4 text-white hover:border-primary/50 transition-all group"
                 >
-                  <span className="flex items-center">
-                    <span className="mr-2">{countries.find(c => c.code === settings.whatsappCountryCode)?.flag || '🌐'}</span>
-                    +{settings.whatsappCountryCode}
+                  <span className="flex items-center font-body text-sm">
+                    <span className="mr-3 scale-125">{countries.find(c => c.code === settings.whatsappCountryCode)?.flag || '🌐'}</span>
+                    <span className="text-white/40 font-black">+{settings.whatsappCountryCode}</span>
                   </span>
-                  <Edit2 size={14} className="text-gray-500" />
+                  <Edit2 size={14} className="text-primary/40 group-hover:text-primary transition-colors" />
                 </button>
               </div>
-              <div className="md:col-span-2">
-                <label className="block text-sm font-medium text-gray-400 mb-1 font-sans">Phone Number</label>
+              <div className="md:col-span-2 space-y-3">
+                <label className="font-body text-[10px] uppercase tracking-widest text-primary font-black ml-1">Terminal Number</label>
                 <input 
                   type="text" 
                   value={settings.whatsappNumber} 
                   onChange={e => {setSettings({...settings, whatsappNumber: e.target.value}); setError('')}}
                   placeholder="e.g. 501234567" 
-                  className={`w-full bg-gray-950 border ${error ? 'border-red-500' : 'border-gray-800'} rounded-lg p-3 text-white focus:border-teal-500 focus:ring-1 focus:ring-teal-500 transition-all outline-none`} 
+                  className={`w-full bg-black/40 border ${error ? 'border-red-500' : 'border-white/10'} rounded-xl p-4 text-white focus:border-primary/50 transition-all outline-none font-body text-sm font-medium tracking-widest`} 
                 />
-                {error && <p className="text-red-500 text-xs mt-1 ml-1">{error}</p>}
+                {error && <p className="text-red-500 text-[9px] uppercase tracking-widest mt-2 ml-1">{error}</p>}
               </div>
             </div>
 
-            <div>
-              <label className="block text-sm font-medium text-gray-400 mb-1 font-sans">Default Welcome Message</label>
+            <div className="space-y-3">
+              <label className="font-body text-[10px] uppercase tracking-widest text-primary font-black ml-1">Automatic Salutation</label>
               <textarea 
-                rows={4}
+                rows={5}
                 value={settings.whatsappMessageTemplate} 
                 onChange={e => setSettings({...settings, whatsappMessageTemplate: e.target.value})}
-                className="w-full bg-gray-950 border border-gray-800 rounded-lg p-3 text-white resize-none focus:border-teal-500 outline-none transition-all" 
+                className="w-full bg-black/40 border border-white/10 rounded-2xl p-6 text-white resize-none focus:border-primary/50 outline-none transition-all font-body text-sm leading-relaxed italic" 
+                placeholder="Enter bridge message..."
               />
-              <p className="text-[10px] text-gray-500 mt-2 italic px-1">Tip: This message appears automatically when the client clicks the button.</p>
+              <p className="font-body text-[9px] text-white/20 mt-3 italic uppercase tracking-[0.2em] px-1">Tip: This dialogue is presented to the client upon initiation.</p>
             </div>
           </div>
         </div>
 
-        <div className="pt-4 flex justify-end">
+        <div className="pt-8 border-t border-white/5 flex justify-end">
           <button 
             type="submit" 
             disabled={saving}
-            className="px-8 py-3 bg-gradient-to-r from-teal-600 to-blue-600 hover:from-teal-500 hover:to-blue-500 text-white font-bold rounded-xl transition-all active:scale-95 disabled:opacity-50 shadow-lg shadow-teal-500/10"
+            className="group relative flex items-center justify-center space-x-3 px-12 py-4 bg-primary text-black font-body text-[10px] uppercase tracking-[0.3em] font-black rounded-2xl shadow-2xl shadow-primary/20 transition-all hover:bg-white active:scale-95 overflow-hidden"
           >
-            {saving ? 'Saving...' : 'Save Global Changes'}
+            <div className="absolute inset-0 bg-white/20 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700" />
+            <span className="relative z-10">{saving ? 'Syncing...' : 'Commit Configuration'}</span>
           </button>
         </div>
       </form>
@@ -155,36 +171,39 @@ export default function Settings() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setShowCountryModal(false)}
-              className="absolute inset-0 bg-black/80 backdrop-blur-sm"
+              className="absolute inset-0 bg-black/90 backdrop-blur-md"
             />
             <motion.div 
               initial={{ scale: 0.9, opacity: 0, y: 20 }}
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={{ scale: 0.9, opacity: 0, y: 20 }}
-              className="relative w-full max-w-md bg-gray-900 border border-gray-800 rounded-2xl shadow-2xl flex flex-col max-h-[80vh] overflow-hidden"
+              className="relative w-full max-w-md bg-[#0A0203] border border-white/10 rounded-[2rem] shadow-3xl flex flex-col max-h-[80vh] overflow-hidden"
             >
-              <div className="p-4 border-b border-gray-800 flex items-center justify-between">
-                <h3 className="font-bold text-lg">Select Country</h3>
-                <button onClick={() => setShowCountryModal(false)} className="text-gray-500 hover:text-white p-1">
-                  <X size={20} />
+              <div className="p-8 border-b border-white/5 flex items-center justify-between">
+                <div>
+                  <h3 className="font-display text-2xl font-bold text-white italic">Select <span className="text-primary italic">Origin</span></h3>
+                  <p className="font-body text-[9px] uppercase tracking-widest text-white/20">Choose country code</p>
+                </div>
+                <button onClick={() => setShowCountryModal(false)} className="p-3 bg-white/5 text-white/40 hover:text-white rounded-xl transition-all">
+                  <X size={18} />
                 </button>
               </div>
               
-              <div className="p-4 bg-gray-950/50">
+              <div className="px-8 py-6 bg-white/[0.01]">
                 <div className="relative">
-                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500" size={16} />
+                  <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-white/20" size={16} />
                   <input 
                     type="text" 
-                    placeholder="Search country or code..."
+                    placeholder="Search regional identifiers..."
                     value={searchTerm}
                     onChange={e => setSearchTerm(e.target.value)}
-                    className="w-full bg-gray-950 border border-gray-800 rounded-xl py-2 pl-10 pr-4 text-sm focus:border-teal-500 outline-none"
+                    className="w-full bg-black/40 border border-white/10 rounded-xl py-4 pl-12 pr-6 text-[11px] uppercase tracking-widest font-black text-white focus:border-primary/50 outline-none"
                     autoFocus
                   />
                 </div>
               </div>
 
-              <div className="flex-1 overflow-y-auto p-2 scrollbar-none">
+              <div className="flex-1 overflow-y-auto p-4 scrollbar-none divide-y divide-white/[0.02]">
                 {filteredCountries.map((c) => (
                   <button
                     key={c.name}
@@ -193,23 +212,23 @@ export default function Settings() {
                       setShowCountryModal(false);
                       setSearchTerm('');
                     }}
-                    className={`w-full flex items-center justify-between p-3 rounded-xl transition-colors mb-1
-                      ${settings.whatsappCountryCode === c.code ? 'bg-teal-500/10 text-teal-400' : 'hover:bg-gray-800'}
+                    className={`w-full flex items-center justify-between p-5 rounded-2xl transition-all group
+                      ${settings.whatsappCountryCode === c.code ? 'bg-primary text-black' : 'hover:bg-white/[0.03] text-white'}
                     `}
                   >
                     <span className="flex items-center">
-                      <span className="text-xl mr-3">{c.flag}</span>
-                      <span className="text-sm font-medium">{c.name}</span>
+                      <span className="text-2xl mr-4 group-hover:scale-125 transition-transform duration-500">{c.flag}</span>
+                      <span className="font-body text-[11px] uppercase tracking-widest font-black">{c.name}</span>
                     </span>
-                    <span className="flex items-center font-mono text-xs opacity-60">
+                    <span className={`font-body text-[10px] font-black tracking-widest ${settings.whatsappCountryCode === c.code ? 'opacity-100' : 'opacity-40'}`}>
                       +{c.code}
-                      {settings.whatsappCountryCode === c.code && <Check size={14} className="ml-2" />}
+                      {settings.whatsappCountryCode === c.code && <Check size={14} className="inline ml-3" />}
                     </span>
                   </button>
                 ))}
                 {filteredCountries.length === 0 && (
-                  <div className="text-center py-8 text-gray-500 text-sm italic">
-                    No matching countries found
+                  <div className="text-center py-20 text-white/20 font-body text-[9px] uppercase tracking-[0.4em] italic">
+                    Origin not identified
                   </div>
                 )}
               </div>

@@ -78,83 +78,94 @@ export default function ManageHome() {
   if (loading) {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
-        <Loader2 className="animate-spin text-teal-500" size={40} />
+        <Loader2 className="animate-spin text-primary" size={40} />
       </div>
     );
   }
 
   return (
-    <div className="space-y-8 max-w-5xl animate-in fade-in slide-in-from-bottom-4">
-      <div className="flex items-center justify-between">
+    <div className="space-y-10 max-w-5xl animate-in fade-in slide-in-from-bottom-4">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div>
-          <h2 className="text-3xl font-bold text-white">Home Page Content</h2>
-          <p className="text-gray-400 mt-1">Manage all headlines and descriptions on your landing page.</p>
+          <h2 className="font-display text-4xl font-bold text-white">Home Page <span className="text-primary italic">Content</span></h2>
+          <p className="text-white/40 font-body text-[10px] uppercase tracking-[0.4em] mt-2">Manage your cinematic landing page</p>
         </div>
         <button
           onClick={handleSaveAll}
           disabled={saving}
-          className="flex items-center space-x-2 px-6 py-3 bg-teal-500 hover:bg-teal-400 text-black font-bold rounded-xl shadow-lg shadow-teal-500/20 transition-all disabled:opacity-50"
+          className="group relative flex items-center space-x-3 px-8 py-4 bg-primary text-black font-body text-[10px] uppercase tracking-[0.3em] font-black rounded-2xl shadow-2xl shadow-primary/20 transition-all hover:bg-white active:scale-95 disabled:opacity-50 overflow-hidden"
         >
-          {saving ? <Loader2 className="animate-spin h-5 w-5" /> : <Save size={20} />}
-          <span>{saving ? 'Saving...' : 'Save All Changes'}</span>
+          <div className="absolute inset-0 bg-white/20 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700" />
+          {saving ? <Loader2 className="animate-spin h-4 w-4" /> : <Save size={18} />}
+          <span className="relative z-10">{saving ? 'Syncing...' : 'Save All Changes'}</span>
         </button>
       </div>
 
-      <div className="grid grid-cols-1 gap-8">
+      <div className="grid grid-cols-1 gap-10">
         {/* Hero Section */}
-        <div className="bg-gray-900/50 border border-gray-800 rounded-2xl p-8 backdrop-blur-xl">
-          <div className="flex items-center space-x-3 mb-6">
-            <Layout className="text-teal-400" size={24} />
-            <h3 className="text-xl font-bold text-white">Hero Section</h3>
+        <div className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-[2rem] p-10 relative overflow-hidden group">
+          <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 blur-3xl rounded-full -translate-y-1/2 translate-x-1/2 group-hover:bg-primary/10 transition-colors" />
+          
+          <div className="flex items-center space-x-4 mb-8">
+            <div className="p-3 bg-primary/10 rounded-xl text-primary">
+              <Layout size={24} />
+            </div>
+            <h3 className="font-display text-2xl font-bold text-white">Hero Section</h3>
           </div>
-          <div className="space-y-6">
-            <div className="space-y-2">
-              <label className="text-sm font-medium text-gray-400">Main Headline</label>
+
+          <div className="space-y-8">
+            <div className="space-y-3">
+              <label className="font-body text-[10px] uppercase tracking-widest text-primary font-bold ml-1">Main Headline</label>
               <textarea
                 value={heroHeadline}
                 onChange={(e) => setHeroHeadline(e.target.value)}
-                className="w-full bg-gray-950 border border-gray-800 rounded-xl p-4 text-white focus:border-teal-500 outline-none transition-all font-display text-xl leading-tight"
+                className="w-full bg-black/40 border border-white/10 rounded-2xl p-6 text-white focus:border-primary/50 focus:ring-1 focus:ring-primary/20 outline-none transition-all font-display text-2xl leading-tight italic"
                 rows={2}
-                placeholder="e.g. The Art of Cinematic Event Production"
+                placeholder="The Art of Cinematic Event Production"
               />
             </div>
-            <div className="space-y-2">
-              <label className="text-sm font-medium text-gray-400">Animated Subline (Subtitle)</label>
+            <div className="space-y-3">
+              <label className="font-body text-[10px] uppercase tracking-widest text-primary font-bold ml-1">Animated Subline (Subtitle)</label>
               <input
                 type="text"
                 value={heroSubheadline}
                 onChange={(e) => setHeroSubheadline(e.target.value)}
-                className="w-full bg-gray-950 border border-gray-800 rounded-xl p-4 text-white focus:border-teal-500 outline-none transition-all"
-                placeholder="e.g. Elite Stages, Sound & Lights in Kozichena"
+                className="w-full bg-black/40 border border-white/10 rounded-2xl p-6 text-white focus:border-primary/50 focus:ring-1 focus:ring-primary/20 outline-none transition-all font-body text-sm"
+                placeholder="Elite Stages, Sound & Lights in Kozichena"
               />
             </div>
           </div>
         </div>
 
         {/* About Section */}
-        <div className="bg-gray-900/50 border border-gray-800 rounded-2xl p-8 backdrop-blur-xl">
-          <div className="flex items-center space-x-3 mb-6">
-            <Info className="text-teal-400" size={24} />
-            <h3 className="text-xl font-bold text-white">About Section</h3>
+        <div className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-[2rem] p-10 relative overflow-hidden group">
+          <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 blur-3xl rounded-full -translate-y-1/2 translate-x-1/2 group-hover:bg-primary/10 transition-colors" />
+
+          <div className="flex items-center space-x-4 mb-8">
+            <div className="p-3 bg-primary/10 rounded-xl text-primary">
+              <Info size={24} />
+            </div>
+            <h3 className="font-display text-2xl font-bold text-white">About Section</h3>
           </div>
-          <div className="space-y-6">
-            <div className="space-y-2">
-              <label className="text-sm font-medium text-gray-400">About Headline</label>
+
+          <div className="space-y-8">
+            <div className="space-y-3">
+              <label className="font-body text-[10px] uppercase tracking-widest text-primary font-bold ml-1">About Headline</label>
               <input
                 type="text"
                 value={aboutHeadline}
                 onChange={(e) => setAboutHeadline(e.target.value)}
-                className="w-full bg-gray-950 border border-gray-800 rounded-xl p-4 text-white focus:border-teal-500 outline-none transition-all"
-                placeholder="e.g. Mastering the Cinematic Stage"
+                className="w-full bg-black/40 border border-white/10 rounded-2xl p-6 text-white focus:border-primary/50 focus:ring-1 focus:ring-primary/20 outline-none transition-all font-display text-xl italic"
+                placeholder="Mastering the Cinematic Stage"
               />
             </div>
-            <div className="space-y-2">
-              <label className="text-sm font-medium text-gray-400">About Description (Paragraph)</label>
+            <div className="space-y-3">
+              <label className="font-body text-[10px] uppercase tracking-widest text-primary font-bold ml-1">About Description (Paragraph)</label>
               <textarea
                 value={aboutDescription}
                 onChange={(e) => setAboutDescription(e.target.value)}
-                className="w-full bg-gray-950 border border-gray-800 rounded-xl p-4 text-white focus:border-teal-500 outline-none transition-all leading-relaxed"
-                rows={4}
+                className="w-full bg-black/40 border border-white/10 rounded-2xl p-6 text-white focus:border-primary/50 focus:ring-1 focus:ring-primary/20 outline-none transition-all font-body text-sm leading-relaxed"
+                rows={5}
                 placeholder="Share your cinematic vision..."
               />
             </div>
@@ -162,16 +173,27 @@ export default function ManageHome() {
         </div>
 
         {/* Stats Section */}
-        <div className="bg-gray-900/50 border border-gray-800 rounded-2xl p-8 backdrop-blur-xl">
-          <div className="flex items-center space-x-3 mb-6">
-            <BarChart3 className="text-teal-400" size={24} />
-            <h3 className="text-xl font-bold text-white">Highlights & Stats</h3>
+        <div className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-[2rem] p-10 relative overflow-hidden group">
+          <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 blur-3xl rounded-full -translate-y-1/2 translate-x-1/2 group-hover:bg-primary/10 transition-colors" />
+
+          <div className="flex items-center space-x-4 mb-8">
+            <div className="p-3 bg-primary/10 rounded-xl text-primary">
+              <BarChart3 size={24} />
+            </div>
+            <h3 className="font-display text-2xl font-bold text-white">Highlights & Stats</h3>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {stats.map((stat, i) => (
-              <div key={i} className="p-6 bg-gray-950/50 border border-gray-800/50 rounded-xl flex gap-4">
-                <div className="flex-1 space-y-2">
-                  <label className="text-[10px] uppercase tracking-widest text-gray-500 font-bold">Number/Value</label>
+              <motion.div 
+                key={i} 
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: i * 0.1 }}
+                className="p-8 bg-black/20 border border-white/5 rounded-[1.5rem] flex flex-col gap-6 hover:border-primary/20 transition-all group/stat"
+              >
+                <div className="space-y-3">
+                  <label className="font-body text-[9px] uppercase tracking-widest text-white/30 font-bold ml-1 group-hover/stat:text-primary transition-colors">Value</label>
                   <input
                     type="text"
                     value={stat.value}
@@ -180,12 +202,12 @@ export default function ManageHome() {
                       newStats[i].value = e.target.value;
                       setStats(newStats);
                     }}
-                    className="w-full bg-gray-900 border border-gray-800 rounded-lg p-2 text-white focus:border-teal-500 outline-none"
-                    placeholder="e.g. 12+"
+                    className="w-full bg-black/40 border border-white/10 rounded-xl p-4 text-white font-display text-2xl focus:border-primary/50 outline-none"
+                    placeholder="12+"
                   />
                 </div>
-                <div className="flex-[2] space-y-2">
-                  <label className="text-[10px] uppercase tracking-widest text-gray-500 font-bold">Label</label>
+                <div className="space-y-3">
+                  <label className="font-body text-[9px] uppercase tracking-widest text-white/30 font-bold ml-1 group-hover/stat:text-primary transition-colors">Label</label>
                   <input
                     type="text"
                     value={stat.label}
@@ -194,11 +216,11 @@ export default function ManageHome() {
                       newStats[i].label = e.target.value;
                       setStats(newStats);
                     }}
-                    className="w-full bg-gray-900 border border-gray-800 rounded-lg p-2 text-white focus:border-teal-500 outline-none"
-                    placeholder="e.g. Years of Excellence"
+                    className="w-full bg-black/40 border border-white/10 rounded-xl p-4 text-white font-body text-xs uppercase tracking-[0.2em] focus:border-primary/50 outline-none"
+                    placeholder="Years of Excellence"
                   />
                 </div>
-              </div>
+              </motion.div>
             ))}
           </div>
         </div>
