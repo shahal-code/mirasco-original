@@ -204,7 +204,7 @@ export default function AdminLayout() {
           </div>
         </header>
 
-        <main className="flex-1 overflow-y-auto p-6 lg:p-10 bg-[#0A0203] relative pb-32 lg:pb-10">
+        <main className="flex-1 overflow-y-auto overflow-x-hidden p-6 lg:p-10 bg-[#0A0203] relative pb-32 lg:pb-10">
           {/* Subtle background glow */}
           <div className="absolute top-0 right-0 w-96 h-96 bg-[#D4af37]/5 blur-[120px] pointer-events-none rounded-full -translate-y-1/2 translate-x-1/2" />
           

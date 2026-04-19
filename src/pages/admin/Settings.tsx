@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import api from '../../lib/api';
 import { toast } from 'sonner';
-import { Globe, Search, X, Check } from 'lucide-react';
+import { Globe, Search, X, Check, Loader2, Edit2 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const countries = [

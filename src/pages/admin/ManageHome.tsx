@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import api from '../../lib/api';
 import { toast } from 'sonner';
 import { Save, Loader2, Layout, Type, Info, BarChart3 } from 'lucide-react';
+import { motion } from 'framer-motion';
 
 export default function ManageHome() {
   const [loading, setLoading] = useState(true);
