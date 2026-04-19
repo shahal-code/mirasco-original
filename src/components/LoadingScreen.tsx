@@ -1,5 +1,5 @@
 import { motion, AnimatePresence } from "framer-motion";
-import logo from "@/assets/mirasco-logo.png";
+import logo from "@/assets/mirasco-client-logo.png";
 
 interface LoadingScreenProps {
   visible: boolean;
