@@ -68,6 +68,7 @@ const Navbar = () => {
                 src={clientLogo} 
                 alt="Mirasco Logo" 
                 className="h-10 md:h-14 w-auto object-contain transition-transform duration-500 group-hover:scale-[1.02]"
+                style={{ mixBlendMode: "screen" }}
               />
               <div className="absolute -bottom-2 left-0 w-0 h-[2px] bg-primary group-hover:w-full transition-all duration-700" />
             </motion.div>

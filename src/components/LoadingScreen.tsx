@@ -30,7 +30,8 @@ const LoadingScreen = ({ visible }: LoadingScreenProps) => {
             alt="Mirasco Events"
             width={120}
             height={120}
-            className="relative z-10 rounded-full object-cover border border-white/10"
+            className="relative z-10 object-contain"
+            style={{ mixBlendMode: "screen" }}
             initial={{ opacity: 0, scale: 0.7 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1, ease: [0.25, 0.46, 0.45, 0.94] }}
