@@ -15,7 +15,7 @@
     --popover: 240 15% 7%;
     --popover-foreground: 45 40% 95%;
 
-    --primary: 42 55% 58%;
+    --primary: 0 0% 100%;
     --primary-foreground: 240 12% 4%;
 
     --secondary: 240 10% 10%;
@@ -24,7 +24,7 @@
     --muted: 240 10% 12%;
     --muted-foreground: 240 5% 60%;
 
-    --accent: 42 55% 58%;
+    --accent: 0 0% 100%;
     --accent-foreground: 240 12% 4%;
 
     --destructive: 0 84.2% 60.2%;
@@ -32,26 +32,26 @@
 
     --border: 42 20% 15%;
     --input: 240 10% 12%;
-    --ring: 42 55% 58%;
+    --ring: 0 0% 100%;
 
     --radius: 1rem;
 
-    --gold: 42 55% 58%;
-    --gold-light: 42 65% 75%;
-    --gold-dark: 42 45% 40%;
+    --gold: 0 0% 100%;
+    --gold-light: 0 0% 80%;
+    --gold-dark: 0 0% 50%;
     --cream: 45 40% 98%;
     --charcoal: 240 12% 6%;
     --glass: 240 15% 5%;
-    --glow-gold: 42 55% 58% / 0.15;
+    --glow-gold: 0 0% 100% / 0.15;
 
     --sidebar-background: 240 15% 4%;
     --sidebar-foreground: 45 40% 95%;
-    --sidebar-primary: 42 55% 58%;
+    --sidebar-primary: 0 0% 100%;
     --sidebar-primary-foreground: 240 12% 4%;
     --sidebar-accent: 240 10% 10%;
     --sidebar-accent-foreground: 45 40% 95%;
     --sidebar-border: 42 20% 15%;
-    --sidebar-ring: 42 55% 58%;
+    --sidebar-ring: 0 0% 100%;
   }
 
   .light {
@@ -64,7 +64,7 @@
     --popover: 0 0% 100%;
     --popover-foreground: 240 12% 6%;
 
-    --primary: 42 55% 45%;
+    --primary: 240 12% 6%;
     --primary-foreground: 45 40% 98%;
 
     --secondary: 45 30% 90%;
@@ -73,28 +73,28 @@
     --muted: 45 30% 90%;
     --muted-foreground: 240 10% 40%;
 
-    --accent: 42 55% 45%;
+    --accent: 240 12% 6%;
     --accent-foreground: 45 40% 98%;
 
     --border: 42 20% 85%;
     --input: 45 30% 95%;
-    --ring: 42 55% 45%;
+    --ring: 240 12% 6%;
 
-    --gold: 42 55% 45%;
-    --gold-light: 42 65% 65%;
-    --gold-dark: 42 45% 30%;
+    --gold: 240 12% 6%;
+    --gold-light: 240 12% 30%;
+    --gold-dark: 240 12% 2%;
     --charcoal: 240 12% 6%;
     --glass: 0 0% 100%;
-    --glow-gold: 42 55% 45% / 0.1;
+    --glow-gold: 240 12% 6% / 0.1;
 
     --sidebar-background: 45 40% 96%;
     --sidebar-foreground: 240 12% 6%;
-    --sidebar-primary: 42 55% 45%;
+    --sidebar-primary: 240 12% 6%;
     --sidebar-primary-foreground: 45 40% 98%;
     --sidebar-accent: 45 30% 90%;
     --sidebar-accent-foreground: 240 12% 6%;
     --sidebar-border: 42 20% 85%;
-    --sidebar-ring: 42 55% 45%;
+    --sidebar-ring: 240 12% 6%;
   }
 }
 
