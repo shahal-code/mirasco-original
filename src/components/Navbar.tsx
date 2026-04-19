@@ -1,15 +1,13 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, ChevronLeft, Sun, Moon } from "lucide-react";
-import { useTheme } from "../context/ThemeContext";
+import { Menu, X, ChevronLeft } from "lucide-react";
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
-  const { theme, toggleTheme } = useTheme();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -95,14 +93,6 @@ const Navbar = () => {
               animate={{ opacity: 1, scale: 1 }}
               className="flex items-center gap-4"
             >
-              {/* Theme Toggle */}
-              <button
-                onClick={toggleTheme}
-                className="p-3 rounded-full bg-white/5 text-primary border border-white/10 hover:bg-primary/10 transition-all active:scale-95 group/theme"
-                title="Toggle Theme"
-              >
-                {theme === "dark" ? <Sun size={14} className="group-hover/theme:rotate-90 transition-transform duration-500" /> : <Moon size={14} className="group-hover/theme:-rotate-12 transition-transform duration-500" />}
-              </button>
 
               <Link
                 to="/book"
@@ -116,12 +106,7 @@ const Navbar = () => {
           </div>
 
           <div className="flex items-center gap-4 md:hidden">
-            <button
-               onClick={toggleTheme}
-               className="p-3.5 rounded-full bg-black/40 backdrop-blur-xl border border-white/20 text-primary active:scale-90"
-            >
-               {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
-            </button>
+
             <button
               className="relative z-[130] flex items-center justify-center rounded-full border border-white/20 bg-black/40 backdrop-blur-xl p-4 px-6 transition-all hover:bg-white/10 group active:scale-95"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
