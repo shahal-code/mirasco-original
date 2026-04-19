@@ -3,6 +3,7 @@ import { Link, Outlet, useLocation, Navigate } from 'react-router-dom';
 import { LayoutDashboard, Calendar, Image as ImageIcon, Settings, LogOut, Grid, Menu, X } from 'lucide-react';
 import { useAdminAuth } from '../hooks/useAdminAuth';
 import { motion, AnimatePresence } from 'framer-motion';
+import logo from '@/assets/mirasco-client-logo.png';
 
 // Only allow access from admin.mirasco.in or localhost (for dev)
 const ALLOWED_HOSTS = ['adminpanel.mirasco.in', 'localhost', '127.0.0.1'];
@@ -62,10 +63,15 @@ export default function AdminLayout() {
 
   const SidebarContent = () => (
     <div className="h-full flex flex-col bg-[#0A0203]/80 backdrop-blur-xl border-r border-[#D4af37]/10">
-      <div className="p-8">
-        <Link to="/" className="flex flex-col group">
-          <span className="font-display text-2xl font-bold tracking-tighter text-white group-hover:text-[#D4af37] transition-colors">MIRASCO</span>
-          <span className="block font-body text-[8px] uppercase tracking-[0.5em] text-[#D4af37]/80">Admin Suite</span>
+      <div className="p-8 pb-4">
+        <Link to="/" className="flex items-center space-x-4 group">
+          <div className="w-12 h-12 rounded-full border border-[#D4af37]/20 p-0.5 overflow-hidden transition-transform group-hover:scale-105">
+            <img src={logo} alt="Logo" className="w-full h-full object-cover rounded-full" />
+          </div>
+          <div className="flex flex-col">
+            <span className="font-display text-lg font-bold tracking-tighter text-white group-hover:text-[#D4af37] transition-colors">MIRASCO</span>
+            <span className="block font-body text-[7px] uppercase tracking-[0.4em] text-[#D4af37]/80">Admin Suite</span>
+          </div>
         </Link>
       </div>
 
@@ -197,8 +203,8 @@ export default function AdminLayout() {
               <span className="text-[8px] text-white/40 uppercase tracking-widest">Active Session</span>
             </div>
             <div className="h-10 w-10 rounded-full bg-gradient-to-tr from-[#D4af37]/20 to-[#D4af37]/40 p-[1px] transition-transform hover:scale-105 active:scale-95">
-              <div className="h-full w-full rounded-full bg-[#0A0203] flex items-center justify-center border border-[#D4af37]/20">
-                <span className="font-display text-sm italic text-[#D4af37]">M</span>
+              <div className="h-full w-full rounded-full bg-[#0A0203] flex items-center justify-center border border-[#D4af37]/20 overflow-hidden">
+                <img src={logo} alt="M" className="w-full h-full object-cover rounded-full" />
               </div>
             </div>
           </div>
@@ -241,9 +247,9 @@ export default function AdminLayout() {
 
           <button
             onClick={() => setIsMobileMenuOpen(true)}
-            className="relative w-14 h-14 bg-primary text-black rounded-2xl flex items-center justify-center shadow-xl shadow-primary/20 transition-transform active:scale-90"
+            className="relative w-14 h-14 bg-primary text-black rounded-2xl flex items-center justify-center shadow-xl shadow-primary/20 transition-transform active:scale-90 overflow-hidden p-0.5"
           >
-            <span className="font-display text-xl font-black italic">M</span>
+            <img src={logo} alt="M" className="w-full h-full object-cover rounded-2xl" />
           </button>
         </div>
       </div>

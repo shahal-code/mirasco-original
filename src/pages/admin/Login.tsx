@@ -4,6 +4,7 @@ import api from '../../lib/api';
 import { toast } from 'sonner';
 import { KeyRound, Mail, Loader2 } from 'lucide-react';
 import { motion } from 'framer-motion';
+import logo from '@/assets/mirasco-client-logo.png';
 
 // Only allow access from admin.mirasco.in or localhost (for dev)
 const ALLOWED_HOSTS = ['adminpanel.mirasco.in', 'localhost', '127.0.0.1'];
@@ -90,8 +91,8 @@ export default function Login() {
         className="relative z-10 w-full max-w-md p-10 bg-white/5 backdrop-blur-2xl border border-white/10 rounded-[2.5rem] shadow-3xl"
       >
         <div className="text-center mb-10">
-          <div className="w-20 h-20 bg-gradient-to-tr from-[#D4af37]/20 to-[#D4af37]/40 rounded-3xl flex items-center justify-center mx-auto mb-6 border border-[#D4af37]/30 shadow-[0_0_30px_rgba(212,175,55,0.1)]">
-             <KeyRound className="text-[#D4af37]" size={36} />
+          <div className="w-20 h-20 mx-auto mb-6 flex items-center justify-center p-1 bg-gradient-to-tr from-[#D4af37]/20 to-[#D4af37]/40 rounded-full border border-[#D4af37]/30 shadow-[0_0_30px_rgba(212,175,55,0.1)] overflow-hidden">
+             <img src={logo} alt="Logo" className="w-full h-full object-cover rounded-full" />
           </div>
           <h2 className="font-display text-4xl font-bold text-white mb-2 tracking-tight">Mirasco <span className="text-[#D4af37] italic">Admin</span></h2>
           <p className="font-body text-[10px] uppercase tracking-[0.4em] text-white/40">Secure Executive Access</p>
