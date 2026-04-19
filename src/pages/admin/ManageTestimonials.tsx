@@ -110,7 +110,7 @@ export default function ManageTestimonials() {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div>
           <h2 className="font-display text-4xl font-bold text-black dark:text-white italic">Client <span className="text-primary">Echos</span></h2>
-          <p className="font-body text-[10px] uppercase tracking-[0.4em] text-black/40 dark:text-white/40 mt-2">Manage cinematic success stories</p>
+          <p className="font-body text-[10px] uppercase tracking-[0.4em] text-black/70 dark:text-white/40 mt-2">Manage cinematic success stories</p>
         </div>
         <button
           onClick={() => openModal()}
@@ -125,7 +125,7 @@ export default function ManageTestimonials() {
       <div className="bg-white shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:bg-white/5 dark:shadow-none backdrop-blur-xl border border-black/10 dark:border-white/10 rounded-[2rem] overflow-hidden">
         <div className="p-8 border-b border-black/5 dark:border-white/5 flex items-center bg-white/[0.02]">
           <div className="relative flex-1 max-w-md">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-black/20 dark:text-white/20" size={18} />
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-black/50 dark:text-white/20" size={18} />
             <input
               type="text"
               placeholder="Filter by author or insight..."
@@ -157,13 +157,13 @@ export default function ManageTestimonials() {
                   <div className="flex items-center space-x-1">
                     <button
                       onClick={() => openModal(testimonial)}
-                      className="p-3 text-black/20 dark:text-white/20 hover:text-primary hover:bg-primary/10 rounded-xl transition-all"
+                      className="p-3 text-black/50 dark:text-white/20 hover:text-primary hover:bg-primary/10 rounded-xl transition-all"
                     >
                       <Edit2 size={16} />
                     </button>
                     <button
                       onClick={() => handleDelete(testimonial._id)}
-                      className="p-3 text-black/20 dark:text-white/20 hover:text-red-400 hover:bg-red-400/10 rounded-xl transition-all"
+                      className="p-3 text-black/50 dark:text-white/20 hover:text-red-400 hover:bg-red-400/10 rounded-xl transition-all"
                     >
                       <Trash2 size={16} />
                     </button>
@@ -174,7 +174,7 @@ export default function ManageTestimonials() {
           ))}
           
           {filteredTestimonials.length === 0 && (
-            <div className="col-span-full py-20 text-center text-black/20 dark:text-white/20 font-body text-xs uppercase tracking-[0.4em] italic">
+            <div className="col-span-full py-20 text-center text-black/50 dark:text-white/20 font-body text-xs uppercase tracking-[0.4em] italic">
               No testimonials found. Click "Add New" to get started.
             </div>
           )}
@@ -189,7 +189,7 @@ export default function ManageTestimonials() {
               <DialogTitle className="font-display text-3xl font-bold italic text-black dark:text-white">
                 {editingTestimonial ? 'Refine Insight' : 'New Creation'}
               </DialogTitle>
-              <p className="text-black/40 dark:text-white/40 font-body text-[10px] uppercase tracking-widest mt-1">Review Workspace</p>
+              <p className="text-black/70 dark:text-white/40 font-body text-[10px] uppercase tracking-widest mt-1">Review Workspace</p>
             </DialogHeader>
             
             <div className="space-y-8">
@@ -197,7 +197,7 @@ export default function ManageTestimonials() {
                 <div className="space-y-3">
                   <label className="font-body text-[10px] uppercase tracking-widest text-primary font-bold ml-1">Author Name</label>
                   <div className="relative">
-                    <User className="absolute left-4 top-1/2 -translate-y-1/2 text-black/20 dark:text-white/20" size={16} />
+                    <User className="absolute left-4 top-1/2 -translate-y-1/2 text-black/50 dark:text-white/20" size={16} />
                     <input
                       type="text"
                       value={formData.author}
@@ -210,7 +210,7 @@ export default function ManageTestimonials() {
                 <div className="space-y-3">
                   <label className="font-body text-[10px] uppercase tracking-widest text-primary font-bold ml-1">Client Role</label>
                   <div className="relative">
-                    <Award className="absolute left-4 top-1/2 -translate-y-1/2 text-black/20 dark:text-white/20" size={16} />
+                    <Award className="absolute left-4 top-1/2 -translate-y-1/2 text-black/50 dark:text-white/20" size={16} />
                     <input
                       type="text"
                       value={formData.role}
@@ -236,7 +236,7 @@ export default function ManageTestimonials() {
               <div className="flex justify-end space-x-6 pt-8 border-t border-black/5 dark:border-white/5">
                 <button
                   onClick={() => setIsModalOpen(false)}
-                  className="px-8 py-4 text-black/40 dark:text-white/40 hover:text-black dark:text-white font-body text-[10px] uppercase tracking-widest transition-colors"
+                  className="px-8 py-4 text-black/70 dark:text-white/40 hover:text-black dark:text-white font-body text-[10px] uppercase tracking-widest transition-colors"
                 >
                   Discard
                 </button>

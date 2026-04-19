@@ -39,7 +39,7 @@ const SidebarContent = memo(({ navItems, pathname, logout }: { navItems: any[], 
               className={`flex items-center space-x-4 px-4 py-3.5 rounded-xl transition-all duration-300 group
                 ${isActive
                   ? 'bg-primary/10 text-primary border border-primary/20 shadow-[0_0_20px_rgba(212,175,55,0.05)]'
-                  : 'text-black/50 dark:text-white/50 hover:bg-white shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:bg-white/5 dark:shadow-none hover:text-black dark:text-white'
+                  : 'text-black/80 dark:text-white/50 hover:bg-white shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:bg-white/5 dark:shadow-none hover:text-black dark:text-white'
                 }`}
             >
               <Icon size={18} className={isActive ? 'text-primary' : 'text-inherit'} />
@@ -168,7 +168,7 @@ export default function AdminLayout() {
                     <Link
                       to={item.path}
                       className={`flex items-center space-x-6 px-4 py-4 rounded-2xl transition-all
-                        ${isActive ? 'text-primary bg-primary/5' : 'text-black/40 dark:text-white/40'}
+                        ${isActive ? 'text-primary bg-primary/5' : 'text-black/70 dark:text-white/40'}
                       `}
                     >
                       <Icon size={20} />
@@ -217,7 +217,7 @@ export default function AdminLayout() {
 
             <div className="hidden sm:flex flex-col items-end">
               <span className="text-[10px] uppercase tracking-widest text-primary font-bold">Administrator</span>
-              <span className="text-[8px] text-black/40 dark:text-white/40 uppercase tracking-widest">Active Session</span>
+              <span className="text-[8px] text-black/70 dark:text-white/40 uppercase tracking-widest">Active Session</span>
             </div>
 
             {/* Profile Dropdown Trigger */}
@@ -248,7 +248,7 @@ export default function AdminLayout() {
                     >
                       <div className="p-6 border-b border-black/5 dark:border-white/5 bg-gradient-to-b from-primary/5 to-transparent">
                         <p className="text-[10px] uppercase tracking-[0.3em] text-[#D4af37] font-black">Secure Profile</p>
-                        <p className="text-[11px] text-black/40 dark:text-white/40 mt-1 truncate">Main Administrative Hub</p>
+                        <p className="text-[11px] text-black/70 dark:text-white/40 mt-1 truncate">Main Administrative Hub</p>
                       </div>
                       
                       <div className="p-3 space-y-1">
@@ -299,7 +299,7 @@ export default function AdminLayout() {
                 key={item.name}
                 to={item.path}
                 className={`relative p-4 rounded-2xl transition-all duration-500
-                  ${isActive ? 'text-primary' : 'text-black/20 dark:text-white/20 hover:text-black/40 dark:text-white/40'}
+                  ${isActive ? 'text-primary' : 'text-black/50 dark:text-white/20 hover:text-black/70 dark:text-white/40'}
                 `}
               >
                 <Icon size={20} />

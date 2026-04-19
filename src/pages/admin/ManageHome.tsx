@@ -89,7 +89,7 @@ export default function ManageHome() {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div>
           <h2 className="font-display text-4xl font-bold text-black dark:text-white">Home Page <span className="text-primary italic">Content</span></h2>
-          <p className="text-black/40 dark:text-white/40 font-body text-[10px] uppercase tracking-[0.4em] mt-2">Manage your cinematic landing page</p>
+          <p className="text-black/70 dark:text-white/40 font-body text-[10px] uppercase tracking-[0.4em] mt-2">Manage your cinematic landing page</p>
         </div>
         <button
           onClick={handleSaveAll}
@@ -194,7 +194,7 @@ export default function ManageHome() {
                 className="p-8 bg-transparent dark:bg-black/20 border border-black/5 dark:border-white/5 rounded-[1.5rem] flex flex-col gap-6 hover:border-primary/20 transition-all group/stat"
               >
                 <div className="space-y-3">
-                  <label className="font-body text-[9px] uppercase tracking-widest text-black/30 dark:text-white/30 font-bold ml-1 group-hover/stat:text-primary transition-colors">Value</label>
+                  <label className="font-body text-[9px] uppercase tracking-widest text-black/60 dark:text-white/30 font-bold ml-1 group-hover/stat:text-primary transition-colors">Value</label>
                   <input
                     type="text"
                     value={stat.value}
@@ -208,7 +208,7 @@ export default function ManageHome() {
                   />
                 </div>
                 <div className="space-y-3">
-                  <label className="font-body text-[9px] uppercase tracking-widest text-black/30 dark:text-white/30 font-bold ml-1 group-hover/stat:text-primary transition-colors">Label</label>
+                  <label className="font-body text-[9px] uppercase tracking-widest text-black/60 dark:text-white/30 font-bold ml-1 group-hover/stat:text-primary transition-colors">Label</label>
                   <input
                     type="text"
                     value={stat.label}

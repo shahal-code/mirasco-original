@@ -42,7 +42,7 @@ function SortableItem({ id, event }: { id: string, event: any }) {
       <div 
         {...attributes} 
         {...listeners} 
-        className="cursor-grab active:cursor-grabbing text-black/20 dark:text-white/20 hover:text-primary flex-shrink-0 p-2 bg-white shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:bg-white/5 dark:shadow-none rounded-xl transition-colors"
+        className="cursor-grab active:cursor-grabbing text-black/50 dark:text-white/20 hover:text-primary flex-shrink-0 p-2 bg-white shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:bg-white/5 dark:shadow-none rounded-xl transition-colors"
       >
         <GripVertical size={20} />
       </div>
@@ -123,7 +123,7 @@ export default function ShowcaseControl() {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div>
           <h2 className="font-display text-4xl font-bold text-black dark:text-white italic">Curated <span className="text-primary">Sequence</span></h2>
-          <p className="font-body text-[10px] uppercase tracking-[0.4em] text-black/40 dark:text-white/40 mt-2">Harmonize the landing showcase layout</p>
+          <p className="font-body text-[10px] uppercase tracking-[0.4em] text-black/70 dark:text-white/40 mt-2">Harmonize the landing showcase layout</p>
         </div>
         <button 
           onClick={saveOrder}
@@ -137,12 +137,12 @@ export default function ShowcaseControl() {
 
       <div className="bg-white shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:bg-white/5 dark:shadow-none backdrop-blur-xl border border-black/10 dark:border-white/10 p-2 rounded-[2rem] shadow-3xl">
         <div className="p-8 border-b border-black/5 dark:border-white/5">
-          <p className="font-body text-[10px] uppercase tracking-[0.2em] text-black/20 dark:text-white/20 italic">Manipulate the vertical stack to alter the landing experience.</p>
+          <p className="font-body text-[10px] uppercase tracking-[0.2em] text-black/50 dark:text-white/20 italic">Manipulate the vertical stack to alter the landing experience.</p>
         </div>
 
         <div className="p-8">
           {events.length === 0 ? (
-            <div className="p-16 text-center text-black/20 dark:text-white/20 font-body text-xs uppercase tracking-widest italic">
+            <div className="p-16 text-center text-black/50 dark:text-white/20 font-body text-xs uppercase tracking-widest italic">
               No manifestations available for sequence.
             </div>
           ) : (

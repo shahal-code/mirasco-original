@@ -43,7 +43,7 @@ export default function MediaUpload() {
     <div className="max-w-3xl mx-auto space-y-10 animate-in fade-in slide-in-from-bottom-4">
       <div>
         <h2 className="font-display text-4xl font-bold text-black dark:text-white italic">Asset <span className="text-primary">Terminal</span></h2>
-        <p className="font-body text-[10px] uppercase tracking-[0.4em] text-black/40 dark:text-white/40 mt-2">Ingest high-fidelity media into the ecosystem</p>
+        <p className="font-body text-[10px] uppercase tracking-[0.4em] text-black/70 dark:text-white/40 mt-2">Ingest high-fidelity media into the ecosystem</p>
       </div>
       
       <div 
@@ -57,14 +57,14 @@ export default function MediaUpload() {
           {uploading ? (
              <Loader2 className="animate-spin text-primary" size={32} />
           ) : (
-             <UploadCloud className={`${isDragActive ? 'text-primary' : 'text-black/20 dark:text-white/20'} transition-colors`} size={32} />
+             <UploadCloud className={`${isDragActive ? 'text-primary' : 'text-black/50 dark:text-white/20'} transition-colors`} size={32} />
           )}
         </div>
         <div className="space-y-4">
           <p className="font-display text-2xl font-bold text-black dark:text-white uppercase tracking-tight">
             {isDragActive ? 'Release to Ingest' : 'Transfer Media Asset'}
           </p>
-          <p className="font-body text-[10px] uppercase tracking-[0.4em] text-black/20 dark:text-white/20">
+          <p className="font-body text-[10px] uppercase tracking-[0.4em] text-black/50 dark:text-white/20">
             Supports HEVC, ProRes, RAW, & H.264
           </p>
         </div>
@@ -86,7 +86,7 @@ export default function MediaUpload() {
             </div>
             <div>
               <span className="font-display text-xl font-bold text-black dark:text-white uppercase tracking-tight">Upload Serialized</span>
-              <p className="font-body text-[10px] uppercase tracking-widest text-black/20 dark:text-white/20">Data successfully integrated</p>
+              <p className="font-body text-[10px] uppercase tracking-widest text-black/50 dark:text-white/20">Data successfully integrated</p>
             </div>
           </div>
           
@@ -113,7 +113,7 @@ export default function MediaUpload() {
             </div>
             
             <div className="pt-4 border-t border-black/5 dark:border-white/5">
-              <label className="font-body text-[10px] uppercase tracking-widest text-black/20 dark:text-white/20 font-black ml-1 mb-4 block">Manifest Visualization</label>
+              <label className="font-body text-[10px] uppercase tracking-widest text-black/50 dark:text-white/20 font-black ml-1 mb-4 block">Manifest Visualization</label>
               <div className="rounded-[1.5rem] overflow-hidden border border-black/5 dark:border-white/5 bg-black">
                 {uploadedUrl.includes('.mp4') || uploadedUrl.includes('.mov') ? (
                   <video src={uploadedUrl} controls className="w-full max-h-[400px] object-contain" />
