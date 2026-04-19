@@ -43,11 +43,11 @@ const Navbar = () => {
   return (
     <>
       <nav
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        className={`fixed top-0 left-0 right-0 z-[100] outline-none pointer-events-auto transition-all duration-300 ${
           mobileMenuOpen
             ? "bg-background py-4 px-0 z-[120]"
             : isScrolled
-              ? "bg-background/80 backdrop-blur-2xl py-4 border-b border-white/5 shadow-[0_8px_30px_rgba(0,0,0,0.3)]"
+              ? "bg-background/80 backdrop-blur-xl py-4 border-b border-white/5 shadow-[0_8px_30px_rgba(0,0,0,0.3)]"
               : "bg-transparent py-8 border-b border-white/0"
         }`}
       >
@@ -56,7 +56,7 @@ const Navbar = () => {
           <Link
             to="/"
             onClick={() => setMobileMenuOpen(false)}
-            className="flex flex-col cursor-pointer group reltive z-[60]"
+            className="flex flex-col cursor-pointer group relative z-[60] pointer-events-auto"
           >
             <motion.div
               initial={{ opacity: 0, x: -20 }}
@@ -69,8 +69,7 @@ const Navbar = () => {
             </motion.div>
           </Link>
 
-          {/* Desktop Nav */}
-          <div className="hidden md:flex items-center gap-16">
+          <div className="hidden md:flex items-center gap-16 relative z-[60] pointer-events-auto">
             {navLinks.map((link, i) => (
               <motion.div
                 key={link.name}
