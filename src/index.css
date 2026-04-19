@@ -15,16 +15,16 @@
     --popover: 240 15% 7%;
     --popover-foreground: 45 40% 95%;
 
-    --primary: 42 55% 58%;
+    --primary: 220 15% 75%;
     --primary-foreground: 240 12% 4%;
 
     --secondary: 240 10% 10%;
-    --secondary-foreground: 45 40% 95%;
+    --secondary-foreground: 220 20% 98%;
 
     --muted: 240 10% 12%;
     --muted-foreground: 240 5% 60%;
 
-    --accent: 42 55% 58%;
+    --accent: 220 15% 75%;
     --accent-foreground: 240 12% 4%;
 
     --destructive: 0 84.2% 60.2%;
@@ -32,69 +32,71 @@
 
     --border: 42 20% 15%;
     --input: 240 10% 12%;
-    --ring: 42 55% 58%;
+    --ring: 220 15% 75%;
 
     --radius: 1rem;
 
-    --gold: 42 55% 58%;
-    --gold-light: 42 65% 75%;
-    --gold-dark: 42 45% 40%;
-    --cream: 45 40% 98%;
+    /* Silver/Platinum gradient variables */
+    --gold: 220 10% 70%;
+    --gold-light: 220 15% 95%;
+    --gold-dark: 220 20% 45%;
+    
+    --cream: 220 20% 98%;
     --charcoal: 240 12% 6%;
     --glass: 240 15% 5%;
-    --glow-gold: 42 55% 58% / 0.15;
+    --glow-gold: 220 15% 75% / 0.15;
 
     --sidebar-background: 240 15% 4%;
     --sidebar-foreground: 45 40% 95%;
-    --sidebar-primary: 42 55% 58%;
+    --sidebar-primary: 220 15% 75%;
     --sidebar-primary-foreground: 240 12% 4%;
     --sidebar-accent: 240 10% 10%;
-    --sidebar-accent-foreground: 45 40% 95%;
+    --sidebar-accent-foreground: 220 20% 98%;
     --sidebar-border: 42 20% 15%;
-    --sidebar-ring: 42 55% 58%;
+    --sidebar-ring: 220 15% 75%;
   }
 
   .light {
-    --background: 45 40% 98%;
+    --background: 220 20% 98%;
     --foreground: 240 12% 6%;
 
-    --card: 45 40% 95%;
+    --card: 220 20% 96%;
     --card-foreground: 240 12% 6%;
 
     --popover: 0 0% 100%;
     --popover-foreground: 240 12% 6%;
 
-    --primary: 42 55% 45%;
-    --primary-foreground: 45 40% 98%;
+    --primary: 220 20% 25%;
+    --primary-foreground: 220 20% 98%;
 
-    --secondary: 45 30% 90%;
+    --secondary: 220 20% 90%;
     --secondary-foreground: 240 12% 6%;
 
-    --muted: 45 30% 90%;
+    --muted: 220 20% 90%;
     --muted-foreground: 240 10% 40%;
 
-    --accent: 42 55% 45%;
-    --accent-foreground: 45 40% 98%;
+    --accent: 220 20% 25%;
+    --accent-foreground: 220 20% 98%;
 
     --border: 42 20% 85%;
     --input: 45 30% 95%;
-    --ring: 42 55% 45%;
+    --ring: 220 20% 25%;
 
-    --gold: 42 55% 45%;
-    --gold-light: 42 65% 65%;
-    --gold-dark: 42 45% 30%;
+    --gold: 220 20% 30%;
+    --gold-light: 220 15% 45%;
+    --gold-dark: 220 25% 15%;
     --charcoal: 240 12% 6%;
     --glass: 0 0% 100%;
-    --glow-gold: 42 55% 45% / 0.1;
+    --glow-gold: 220 20% 25% / 0.1;
 
-    --sidebar-background: 45 40% 96%;
+    --sidebar-background: 220 20% 96%;
     --sidebar-foreground: 240 12% 6%;
-    --sidebar-primary: 42 55% 45%;
-    --sidebar-primary-foreground: 45 40% 98%;
-    --sidebar-accent: 45 30% 90%;
+    --sidebar-primary: 220 20% 25%;
+    --sidebar-primary-foreground: 220 20% 98%;
+    --sidebar-accent: 220 20% 90%;
     --sidebar-accent-foreground: 240 12% 6%;
     --sidebar-border: 42 20% 85%;
-    --sidebar-ring: 42 55% 45%;
+    --sidebar-ring: 220 20% 25%;
   }
 }
 
