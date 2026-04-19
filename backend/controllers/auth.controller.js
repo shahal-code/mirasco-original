@@ -70,3 +70,35 @@ export const createInitialAdmin = async (req, res) => {
     res.status(500).json({ message: 'Server error' });
   }
 };
+// Update Admin Profile (Email & Password)
+export const updateAdminProfile = async (req, res) => {
+  try {
+    const { currentPassword, newEmail, newPassword } = req.body;
+    const admin = await Admin.findById(req.admin._id);
+
+    if (!admin) {
+      return res.status(404).json({ message: 'Admin not found' });
+    }
+
+    // Verify current password
+    const isMatch = await admin.matchPassword(currentPassword);
+    if (!isMatch) {
+      return res.status(401).json({ message: 'Current password incorrect' });
+    }
+
+    // Update fields
+    if (newEmail) admin.email = newEmail;
+    if (newPassword) admin.password = newPassword;
+
+    await admin.save();
+
+    res.json({
+      message: 'Profile updated successfully',
+      email: admin.email
+    });
+
+  } catch (error) {
+    console.error('Update profile error:', error);
+    res.status(500).json({ message: 'Server error during profile update' });
+  }
+};

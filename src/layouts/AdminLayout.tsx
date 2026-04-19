@@ -1,10 +1,11 @@
 import { useState, useEffect } from 'react';
 import { Link, Outlet, useLocation, Navigate } from 'react-router-dom';
-import { LayoutDashboard, Calendar, Image as ImageIcon, Settings, LogOut, Grid, Menu, X } from 'lucide-react';
+import { LayoutDashboard, Calendar, Image as ImageIcon, Settings, LogOut, Grid, Menu, X, Sun, Moon, ShieldCheck, User } from 'lucide-react';
 import { useAdminAuth } from '../hooks/useAdminAuth';
 import { motion, AnimatePresence } from 'framer-motion';
 import logo from '@/assets/mirasco-client-logo.png';
 import React, { memo } from 'react';
+import { useTheme } from '../context/ThemeContext';
 
 // Only allow access from admin.mirasco.in or localhost (for dev)
 const ALLOWED_HOSTS = ['adminpanel.mirasco.in', 'localhost', '127.0.0.1'];
@@ -12,7 +13,7 @@ const isAllowedHost = ALLOWED_HOSTS.some(h => window.location.hostname === h || 
 
 const SidebarContent = memo(({ navItems, pathname, logout }: { navItems: any[], pathname: string, logout: () => void }) => (
   <div 
-    className="h-full flex flex-col bg-[#0A0203]/90 backdrop-blur-md border-r border-[#D4af37]/10"
+    className="h-full flex flex-col bg-background/95 backdrop-blur-md border-r border-primary/10"
     style={{ transform: 'translateZ(0)' }}
   >
     <div className="p-8 pb-4">
@@ -71,8 +72,10 @@ SidebarContent.displayName = 'SidebarContent';
 
 export default function AdminLayout() {
   const { isAdmin, loading, logout } = useAdminAuth();
+  const { theme, toggleTheme } = useTheme();
   const location = useLocation();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isProfileOpen, setIsProfileOpen] = useState(false);
 
   // Block access if not on the admin subdomain
   if (!isAllowedHost) {
@@ -83,6 +86,7 @@ export default function AdminLayout() {
   // Close menus on navigation
   useEffect(() => {
     setIsMobileMenuOpen(false);
+    setIsProfileOpen(false);
   }, [location.pathname]);
 
   if (loading) {
@@ -122,7 +126,7 @@ export default function AdminLayout() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#0A0203] text-white flex font-body overflow-hidden selection:bg-[#D4af37]/20 selection:text-[#D4af37]">
+    <div className="min-h-screen bg-background text-foreground flex font-body overflow-hidden selection:bg-primary/20 selection:text-primary">
       {/* Desktop Sidebar */}
       <div className="hidden lg:flex w-72 h-screen sticky top-0 flex-col transition-all duration-300 shrink-0">
         <SidebarContent navItems={navItems} pathname={location.pathname} logout={logout} />
@@ -135,19 +139,19 @@ export default function AdminLayout() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[100] bg-[#0A0203]/95 backdrop-blur-md flex flex-col items-center justify-center p-10 lg:hidden"
+            className="fixed inset-0 z-[100] bg-background/95 backdrop-blur-md flex flex-col items-center justify-center p-10 lg:hidden"
             style={{ transform: 'translateZ(0)' }}
           >
             <button
               onClick={() => setIsMobileMenuOpen(false)}
-              className="absolute top-10 right-10 p-4 rounded-full bg-white/5 text-[#D4af37] border border-white/10"
+              className="absolute top-10 right-10 p-4 rounded-full bg-foreground/5 text-primary border border-foreground/10"
             >
               <X size={24} />
             </button>
 
             <div className="w-full max-w-sm space-y-2 overflow-y-auto no-scrollbar py-20">
               <div className="text-center mb-12">
-                <span className="font-display text-4xl font-bold tracking-tighter text-white">MIRASCO</span>
+                <span className="font-display text-4xl font-bold tracking-tighter text-foreground">MIRASCO</span>
                 <p className="font-body text-[10px] uppercase tracking-[0.5em] text-[#D4af37] mt-2 italic">Management Matrix</p>
               </div>
 
@@ -164,7 +168,7 @@ export default function AdminLayout() {
                     <Link
                       to={item.path}
                       className={`flex items-center space-x-6 px-4 py-4 rounded-2xl transition-all
-                        ${isActive ? 'text-[#D4af37] bg-[#D4af37]/5' : 'text-white/40'}
+                        ${isActive ? 'text-primary bg-primary/5' : 'text-foreground/40'}
                       `}
                     >
                       <Icon size={20} />
@@ -190,31 +194,89 @@ export default function AdminLayout() {
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col h-screen overflow-hidden min-w-0">
         <header 
-          className="h-20 bg-[#0A0203]/80 backdrop-blur-md border-b border-[#D4af37]/10 flex items-center justify-between px-6 lg:px-10 shrink-0 relative z-50"
+          className="h-20 bg-background/80 backdrop-blur-md border-b border-primary/10 flex items-center justify-between px-6 lg:px-10 shrink-0 relative z-50"
           style={{ transform: 'translateZ(0)' }}
         >
           <div className="flex items-center gap-6">
             <div>
-              <h1 className="font-display text-2xl font-light italic text-white/90">
+              <h1 className="font-display text-2xl font-light italic text-foreground/90">
                 {navItems.find((i) => i.path === location.pathname)?.name || 'Management'}
               </h1>
             </div>
           </div>
 
-          <div className="flex items-center space-x-6">
+          <div className="flex items-center space-x-6 relative">
+            {/* Theme Toggle */}
+            <button
+              onClick={toggleTheme}
+              className="p-3 rounded-xl bg-white/5 text-[#D4af37] border border-white/10 hover:bg-white/10 transition-all active:scale-95"
+              title="Toggle Theme"
+            >
+              {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
+            </button>
+
             <div className="hidden sm:flex flex-col items-end">
               <span className="text-[10px] uppercase tracking-widest text-[#D4af37] font-bold">Administrator</span>
-              <span className="text-[8px] text-white/40 uppercase tracking-widest">Active Session</span>
+              <span className="text-[8px] text-foreground/40 uppercase tracking-widest">Active Session</span>
             </div>
-            <div className="h-10 w-10 rounded-full bg-gradient-to-tr from-[#D4af37]/20 to-[#D4af37]/40 p-[1px] transition-transform hover:scale-105 active:scale-95">
-              <div className="h-full w-full rounded-full bg-[#0A0203] flex items-center justify-center border border-[#D4af37]/20 overflow-hidden">
-                <img src={logo} alt="M" className="w-full h-full object-cover rounded-full" />
-              </div>
+
+            {/* Profile Dropdown Trigger */}
+            <div className="relative">
+              <button 
+                onClick={() => setIsProfileOpen(!isProfileOpen)}
+                className="h-10 w-10 rounded-full bg-gradient-to-tr from-[#D4af37]/20 to-[#D4af37]/40 p-[1px] transition-transform hover:scale-105 active:scale-95 overflow-hidden"
+              >
+                <div className="h-full w-full rounded-full bg-background flex items-center justify-center border border-primary/20 overflow-hidden">
+                  <img src={logo} alt="M" className="w-full h-full object-cover rounded-full" />
+                </div>
+              </button>
+
+              {/* Profile Dropdown Menu */}
+              <AnimatePresence>
+                {isProfileOpen && (
+                  <>
+                    <div 
+                      className="fixed inset-0 z-40 bg-transparent" 
+                      onClick={() => setIsProfileOpen(false)} 
+                    />
+                    <motion.div
+                      initial={{ opacity: 0, y: 10, scale: 0.95 }}
+                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      exit={{ opacity: 0, y: 10, scale: 0.95 }}
+                      className="absolute right-0 mt-4 w-64 bg-background/95 backdrop-blur-2xl border border-primary/20 rounded-2xl shadow-3xl z-50 overflow-hidden"
+                      style={{ transformOrigin: 'top right' }}
+                    >
+                      <div className="p-6 border-b border-foreground/5 bg-gradient-to-b from-primary/5 to-transparent">
+                        <p className="text-[10px] uppercase tracking-[0.3em] text-[#D4af37] font-black">Secure Profile</p>
+                        <p className="text-[11px] text-foreground/40 mt-1 truncate">Main Administrative Hub</p>
+                      </div>
+                      
+                      <div className="p-3 space-y-1">
+                        <Link
+                          to="/admin/security"
+                          className="flex items-center space-x-3 p-4 rounded-xl text-foreground/60 hover:text-primary hover:bg-primary/5 transition-all group"
+                        >
+                          <ShieldCheck size={18} className="group-hover:scale-110 transition-transform" />
+                          <span className="font-body text-[11px] uppercase tracking-widest font-bold">Security Matrix</span>
+                        </Link>
+                        
+                        <button
+                          onClick={logout}
+                          className="w-full flex items-center space-x-3 p-4 rounded-xl text-red-500/60 hover:text-red-500 hover:bg-red-500/5 transition-all group"
+                        >
+                          <LogOut size={18} className="group-hover:scale-110 transition-transform" />
+                          <span className="font-body text-[11px] uppercase tracking-widest font-bold">Secure Logout</span>
+                        </button>
+                      </div>
+                    </motion.div>
+                  </>
+                )}
+              </AnimatePresence>
             </div>
           </div>
         </header>
 
-        <main className="flex-1 overflow-y-auto overflow-x-hidden p-6 lg:p-10 bg-[#0A0203] relative pb-32 lg:pb-10">
+        <main className="flex-1 overflow-y-auto overflow-x-hidden p-6 lg:p-10 bg-background relative pb-32 lg:pb-10">
           <div className="absolute top-0 right-0 w-96 h-96 bg-[#D4af37]/5 blur-[120px] pointer-events-none rounded-full -translate-y-1/2 translate-x-1/2" />
 
           <div className="relative z-10 max-w-7xl mx-auto">
@@ -226,7 +288,7 @@ export default function AdminLayout() {
       {/* Modern Glassmorphic Floating Dock (Mobile Only) */}
       <div className="fixed bottom-8 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-sm lg:hidden">
         <div 
-          className="bg-[#0A0203]/90 backdrop-blur-md border border-white/10 rounded-[2rem] p-2 flex items-center justify-between shadow-2xl shadow-primary/20"
+          className="bg-background/90 backdrop-blur-md border border-foreground/10 rounded-[2rem] p-2 flex items-center justify-between shadow-2xl shadow-primary/20"
           style={{ transform: 'translateZ(0)' }}
         >
           {primaryMobileItems.map((item) => {
@@ -237,7 +299,7 @@ export default function AdminLayout() {
                 key={item.name}
                 to={item.path}
                 className={`relative p-4 rounded-2xl transition-all duration-500
-                  ${isActive ? 'text-[#D4af37]' : 'text-white/20 hover:text-white/40'}
+                  ${isActive ? 'text-primary' : 'text-foreground/20 hover:text-foreground/40'}
                 `}
               >
                 <Icon size={20} />

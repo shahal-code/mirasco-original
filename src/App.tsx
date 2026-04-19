@@ -28,6 +28,9 @@ import ManageHome from "./pages/admin/ManageHome.tsx";
 import ManageServices from "./pages/admin/ManageServices.tsx";
 import ManageTestimonials from "./pages/admin/ManageTestimonials.tsx";
 import ManageReels from "./pages/admin/ManageReels.tsx";
+import Security from "./pages/admin/Security.tsx";
+
+import { ThemeProvider } from "./context/ThemeContext";
 
 const queryClient = new QueryClient();
 
@@ -35,44 +38,47 @@ const isAdminSubdomain = window.location.hostname === 'adminpanel.mirasco.in';
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      <BrowserRouter>
-        <ScrollToTop />
-        <Routes>
-          <Route path="/" element={isAdminSubdomain ? <Navigate to="/admin/login" replace /> : <Maintenance />} />
-          <Route path="/home" element={<Maintenance />} />
-          <Route path="/test" element={<Index />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/stages" element={<Stages />} />
-          <Route path="/sound" element={<Sound />} />
-          <Route path="/lights" element={<Lights />} />
-          <Route path="/contact" element={<Contact />} />
-          <Route path="/production" element={<ProductionDetails />} />
-          <Route path="/book" element={<BookingPage />} />
+    <ThemeProvider>
+      <TooltipProvider>
+        <Toaster />
+        <Sonner />
+        <BrowserRouter>
+          <ScrollToTop />
+          <Routes>
+            <Route path="/" element={isAdminSubdomain ? <Navigate to="/admin/login" replace /> : <Maintenance />} />
+            <Route path="/home" element={<Maintenance />} />
+            <Route path="/test" element={<Index />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/stages" element={<Stages />} />
+            <Route path="/sound" element={<Sound />} />
+            <Route path="/lights" element={<Lights />} />
+            <Route path="/contact" element={<Contact />} />
+            <Route path="/production" element={<ProductionDetails />} />
+            <Route path="/book" element={<BookingPage />} />
 
-          {/* Admin Routes */}
-          <Route path="/admin/login" element={<Login />} />
-          <Route element={<ProtectedRoute />}>
-            <Route path="/admin" element={<AdminLayout />}>
-              <Route path="dashboard" element={<Dashboard />} />
-              <Route path="events" element={<ManageEvents />} />
-              <Route path="media" element={<MediaUpload />} />
-              <Route path="showcase" element={<ShowcaseControl />} />
-              <Route path="bookings" element={<Bookings />} />
-              <Route path="settings" element={<Settings />} />
-              <Route path="home" element={<ManageHome />} />
-              <Route path="services" element={<ManageServices />} />
-              <Route path="testimonials" element={<ManageTestimonials />} />
-              <Route path="reels" element={<ManageReels />} />
+            {/* Admin Routes */}
+            <Route path="/admin/login" element={<Login />} />
+            <Route element={<ProtectedRoute />}>
+              <Route path="/admin" element={<AdminLayout />}>
+                <Route path="dashboard" element={<Dashboard />} />
+                <Route path="events" element={<ManageEvents />} />
+                <Route path="media" element={<MediaUpload />} />
+                <Route path="showcase" element={<ShowcaseControl />} />
+                <Route path="bookings" element={<Bookings />} />
+                <Route path="settings" element={<Settings />} />
+                <Route path="security" element={<Security />} />
+                <Route path="home" element={<ManageHome />} />
+                <Route path="services" element={<ManageServices />} />
+                <Route path="testimonials" element={<ManageTestimonials />} />
+                <Route path="reels" element={<ManageReels />} />
+              </Route>
             </Route>
-          </Route>
 
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </BrowserRouter>
-    </TooltipProvider>
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </BrowserRouter>
+      </TooltipProvider>
+    </ThemeProvider>
   </QueryClientProvider>
 );
 
