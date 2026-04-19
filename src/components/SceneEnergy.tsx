@@ -95,7 +95,7 @@ const SceneEnergy = () => {
                 <img
                   src={img.src}
                   alt={img.alt}
-                  loading="lazy"
+                  
                   className="aspect-[3/4] h-full w-full object-cover"
                 />
               )}
@@ -136,7 +136,7 @@ const SceneEnergy = () => {
                 <img
                   src={images[i]?.src}
                   alt={images[i]?.alt}
-                  loading="lazy"
+                  
                   className="h-full w-full object-cover"
                 />
               )}

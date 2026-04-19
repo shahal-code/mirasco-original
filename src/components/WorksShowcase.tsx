@@ -94,7 +94,7 @@ const WorksShowcase = () => {
                   <img
                     src={work.src}
                     alt={work.title}
-                    loading="lazy"
+                    
                     className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
                   />
                 )}

@@ -104,7 +104,7 @@ const SceneMoments = () => {
                 <img
                   src={item.src}
                   alt={item.title}
-                  loading="lazy"
+                  
                   className="h-full w-full object-cover"
                 />
               )}
@@ -162,7 +162,7 @@ const SceneMoments = () => {
                         <img
                             src={item.src}
                             alt={item.title}
-                            loading="lazy"
+                            
                             className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
                         />
                     )}
