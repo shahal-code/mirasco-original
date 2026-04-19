@@ -109,8 +109,8 @@ export default function ManageTestimonials() {
     <div className="space-y-10 animate-in fade-in slide-in-from-bottom-4">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div>
-          <h2 className="font-display text-4xl font-bold text-foreground italic">Client <span className="text-primary">Echos</span></h2>
-          <p className="font-body text-[10px] uppercase tracking-[0.4em] text-foreground/40 mt-2">Manage cinematic success stories</p>
+          <h2 className="font-display text-4xl font-bold text-black dark:text-white italic">Client <span className="text-primary">Echos</span></h2>
+          <p className="font-body text-[10px] uppercase tracking-[0.4em] text-black/40 dark:text-white/40 mt-2">Manage cinematic success stories</p>
         </div>
         <button
           onClick={() => openModal()}
@@ -122,16 +122,16 @@ export default function ManageTestimonials() {
         </button>
       </div>
 
-      <div className="bg-foreground/5 backdrop-blur-xl border border-foreground/10 rounded-[2rem] overflow-hidden">
-        <div className="p-8 border-b border-foreground/5 flex items-center bg-white/[0.02]">
+      <div className="bg-white shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:bg-white/5 dark:shadow-none backdrop-blur-xl border border-black/10 dark:border-white/10 rounded-[2rem] overflow-hidden">
+        <div className="p-8 border-b border-black/5 dark:border-white/5 flex items-center bg-white/[0.02]">
           <div className="relative flex-1 max-w-md">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-foreground/20" size={18} />
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-black/20 dark:text-white/20" size={18} />
             <input
               type="text"
               placeholder="Filter by author or insight..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full bg-background/40 border border-foreground/10 rounded-xl pl-12 pr-6 py-3 text-foreground focus:border-primary/50 outline-none font-body text-sm transition-all"
+              className="w-full bg-transparent dark:bg-black/40 border border-black/10 dark:border-white/10 rounded-xl pl-12 pr-6 py-3 text-black dark:text-white focus:border-primary/50 outline-none font-body text-sm transition-all"
             />
           </div>
         </div>
@@ -140,30 +140,30 @@ export default function ManageTestimonials() {
           {filteredTestimonials.map((testimonial) => (
             <div 
               key={testimonial._id} 
-              className="bg-background/20 border border-foreground/5 rounded-[1.5rem] p-10 relative hover:border-primary/20 transition-all duration-500 group"
+              className="bg-transparent dark:bg-black/20 border border-black/5 dark:border-white/5 rounded-[1.5rem] p-10 relative hover:border-primary/20 transition-all duration-500 group"
             >
-              <Quote className="absolute top-8 right-10 text-foreground/[0.03] group-hover:text-primary/5 transition-colors" size={80} strokeWidth={1} />
+              <Quote className="absolute top-8 right-10 text-black dark:text-white/[0.03] group-hover:text-primary/5 transition-colors" size={80} strokeWidth={1} />
               
               <div className="relative z-10 flex flex-col h-full justify-between">
-                <p className="font-display text-xl text-foreground italic leading-relaxed mb-10">
+                <p className="font-display text-xl text-black dark:text-white italic leading-relaxed mb-10">
                   "{testimonial.quote}"
                 </p>
                 
-                <div className="flex items-center justify-between pt-8 border-t border-foreground/5">
+                <div className="flex items-center justify-between pt-8 border-t border-black/5 dark:border-white/5">
                   <div>
-                    <h4 className="font-display text-lg font-bold text-foreground group-hover:text-primary transition-colors">{testimonial.author}</h4>
+                    <h4 className="font-display text-lg font-bold text-black dark:text-white group-hover:text-primary transition-colors">{testimonial.author}</h4>
                     <p className="font-body text-[9px] uppercase tracking-widest text-primary font-black mt-1">{testimonial.role}</p>
                   </div>
                   <div className="flex items-center space-x-1">
                     <button
                       onClick={() => openModal(testimonial)}
-                      className="p-3 text-foreground/20 hover:text-primary hover:bg-primary/10 rounded-xl transition-all"
+                      className="p-3 text-black/20 dark:text-white/20 hover:text-primary hover:bg-primary/10 rounded-xl transition-all"
                     >
                       <Edit2 size={16} />
                     </button>
                     <button
                       onClick={() => handleDelete(testimonial._id)}
-                      className="p-3 text-foreground/20 hover:text-red-400 hover:bg-red-400/10 rounded-xl transition-all"
+                      className="p-3 text-black/20 dark:text-white/20 hover:text-red-400 hover:bg-red-400/10 rounded-xl transition-all"
                     >
                       <Trash2 size={16} />
                     </button>
@@ -174,7 +174,7 @@ export default function ManageTestimonials() {
           ))}
           
           {filteredTestimonials.length === 0 && (
-            <div className="col-span-full py-20 text-center text-foreground/20 font-body text-xs uppercase tracking-[0.4em] italic">
+            <div className="col-span-full py-20 text-center text-black/20 dark:text-white/20 font-body text-xs uppercase tracking-[0.4em] italic">
               No testimonials found. Click "Add New" to get started.
             </div>
           )}
@@ -183,13 +183,13 @@ export default function ManageTestimonials() {
 
       {/* Add/Edit Modal */}
       <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
-        <DialogContent className="max-w-2xl bg-background border-foreground/10 text-foreground rounded-[2rem] p-0 overflow-hidden shadow-3xl">
+        <DialogContent className="max-w-2xl bg-background border-black/10 dark:border-white/10 text-black dark:text-white rounded-[2rem] p-0 overflow-hidden shadow-3xl">
           <div className="p-10">
             <DialogHeader className="mb-8">
-              <DialogTitle className="font-display text-3xl font-bold italic text-foreground">
+              <DialogTitle className="font-display text-3xl font-bold italic text-black dark:text-white">
                 {editingTestimonial ? 'Refine Insight' : 'New Creation'}
               </DialogTitle>
-              <p className="text-foreground/40 font-body text-[10px] uppercase tracking-widest mt-1">Review Workspace</p>
+              <p className="text-black/40 dark:text-white/40 font-body text-[10px] uppercase tracking-widest mt-1">Review Workspace</p>
             </DialogHeader>
             
             <div className="space-y-8">
@@ -197,12 +197,12 @@ export default function ManageTestimonials() {
                 <div className="space-y-3">
                   <label className="font-body text-[10px] uppercase tracking-widest text-primary font-bold ml-1">Author Name</label>
                   <div className="relative">
-                    <User className="absolute left-4 top-1/2 -translate-y-1/2 text-foreground/20" size={16} />
+                    <User className="absolute left-4 top-1/2 -translate-y-1/2 text-black/20 dark:text-white/20" size={16} />
                     <input
                       type="text"
                       value={formData.author}
                       onChange={(e) => setFormData({ ...formData, author: e.target.value })}
-                      className="w-full bg-background/40 border border-foreground/10 rounded-xl pl-12 pr-6 py-4 text-foreground focus:border-primary/50 outline-none font-body text-sm"
+                      className="w-full bg-transparent dark:bg-black/40 border border-black/10 dark:border-white/10 rounded-xl pl-12 pr-6 py-4 text-black dark:text-white focus:border-primary/50 outline-none font-body text-sm"
                       placeholder="Aditya & Sneha"
                     />
                   </div>
@@ -210,12 +210,12 @@ export default function ManageTestimonials() {
                 <div className="space-y-3">
                   <label className="font-body text-[10px] uppercase tracking-widest text-primary font-bold ml-1">Client Role</label>
                   <div className="relative">
-                    <Award className="absolute left-4 top-1/2 -translate-y-1/2 text-foreground/20" size={16} />
+                    <Award className="absolute left-4 top-1/2 -translate-y-1/2 text-black/20 dark:text-white/20" size={16} />
                     <input
                       type="text"
                       value={formData.role}
                       onChange={(e) => setFormData({ ...formData, role: e.target.value })}
-                      className="w-full bg-background/40 border border-foreground/10 rounded-xl pl-12 pr-6 py-4 text-foreground focus:border-primary/50 outline-none font-body text-sm"
+                      className="w-full bg-transparent dark:bg-black/40 border border-black/10 dark:border-white/10 rounded-xl pl-12 pr-6 py-4 text-black dark:text-white focus:border-primary/50 outline-none font-body text-sm"
                       placeholder="Luxury Wedding Clients"
                     />
                   </div>
@@ -227,16 +227,16 @@ export default function ManageTestimonials() {
                 <textarea
                   value={formData.quote}
                   onChange={(e) => setFormData({ ...formData, quote: e.target.value })}
-                  className="w-full bg-background/40 border border-foreground/10 rounded-2xl p-6 text-foreground focus:border-primary/50 outline-none font-display text-lg italic leading-relaxed"
+                  className="w-full bg-transparent dark:bg-black/40 border border-black/10 dark:border-white/10 rounded-2xl p-6 text-black dark:text-white focus:border-primary/50 outline-none font-display text-lg italic leading-relaxed"
                   rows={5}
                   placeholder="Paste the client review here..."
                 />
               </div>
 
-              <div className="flex justify-end space-x-6 pt-8 border-t border-foreground/5">
+              <div className="flex justify-end space-x-6 pt-8 border-t border-black/5 dark:border-white/5">
                 <button
                   onClick={() => setIsModalOpen(false)}
-                  className="px-8 py-4 text-foreground/40 hover:text-foreground font-body text-[10px] uppercase tracking-widest transition-colors"
+                  className="px-8 py-4 text-black/40 dark:text-white/40 hover:text-black dark:text-white font-body text-[10px] uppercase tracking-widest transition-colors"
                 >
                   Discard
                 </button>

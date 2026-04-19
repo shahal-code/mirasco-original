@@ -88,14 +88,14 @@ export default function Login() {
       <motion.div 
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="relative z-10 w-full max-w-md p-10 bg-foreground/5 backdrop-blur-2xl border border-foreground/10 rounded-[2.5rem] shadow-3xl"
+        className="relative z-10 w-full max-w-md p-10 bg-white shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:bg-white/5 dark:shadow-none backdrop-blur-2xl border border-black/10 dark:border-white/10 rounded-[2.5rem] shadow-3xl"
       >
         <div className="text-center mb-10">
           <div className="w-20 h-20 mx-auto mb-6 flex items-center justify-center p-1 bg-gradient-to-tr from-[#D4af37]/20 to-[#D4af37]/40 rounded-full border border-[#D4af37]/30 shadow-[0_0_30px_rgba(212,175,55,0.1)] overflow-hidden">
              <img src={logo} alt="Logo" className="w-full h-full object-cover rounded-full" />
           </div>
-          <h2 className="font-display text-4xl font-bold text-foreground mb-2 tracking-tight">Mirasco <span className="text-[#D4af37] italic">Admin</span></h2>
-          <p className="font-body text-[10px] uppercase tracking-[0.4em] text-foreground/40">Secure Executive Access</p>
+          <h2 className="font-display text-4xl font-bold text-black dark:text-white mb-2 tracking-tight">Mirasco <span className="text-[#D4af37] italic">Admin</span></h2>
+          <p className="font-body text-[10px] uppercase tracking-[0.4em] text-black/40 dark:text-white/40">Secure Executive Access</p>
         </div>
 
         <form onSubmit={handleLogin} className="space-y-8">
@@ -109,7 +109,7 @@ export default function Login() {
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className={`w-full pl-12 pr-6 py-4 bg-background/40 border ${errors.email ? 'border-red-500' : 'border-foreground/10'} rounded-2xl text-foreground placeholder-white/10 focus:outline-none focus:ring-1 focus:ring-[#D4af37]/50 transition-all font-body text-sm`}
+                className={`w-full pl-12 pr-6 py-4 bg-transparent dark:bg-black/40 border ${errors.email ? 'border-red-500' : 'border-black/10 dark:border-white/10'} rounded-2xl text-black dark:text-white placeholder-white/10 focus:outline-none focus:ring-1 focus:ring-[#D4af37]/50 transition-all font-body text-sm`}
                 placeholder="admin@mirasco.com"
               />
             </div>
@@ -126,7 +126,7 @@ export default function Login() {
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className={`w-full pl-12 pr-6 py-4 bg-background/40 border ${errors.password ? 'border-red-500' : 'border-foreground/10'} rounded-2xl text-foreground placeholder-white/10 focus:outline-none focus:ring-1 focus:ring-[#D4af37]/50 transition-all font-body text-sm`}
+                className={`w-full pl-12 pr-6 py-4 bg-transparent dark:bg-black/40 border ${errors.password ? 'border-red-500' : 'border-black/10 dark:border-white/10'} rounded-2xl text-black dark:text-white placeholder-white/10 focus:outline-none focus:ring-1 focus:ring-[#D4af37]/50 transition-all font-body text-sm`}
                 placeholder="••••••••"
               />
             </div>
@@ -153,7 +153,7 @@ export default function Login() {
         </form>
 
         <div className="mt-12 text-center">
-           <p className="font-body text-[8px] uppercase tracking-[0.6em] text-foreground/10">Protected by Mirasco Security Protocols</p>
+           <p className="font-body text-[8px] uppercase tracking-[0.6em] text-black/10 dark:text-white/10">Protected by Mirasco Security Protocols</p>
         </div>
       </motion.div>
     </div>

@@ -22,7 +22,7 @@ const SidebarContent = memo(({ navItems, pathname, logout }: { navItems: any[], 
           <img src={logo} alt="Logo" className="w-full h-full object-cover rounded-full" />
         </div>
         <div className="flex flex-col">
-          <span className="font-display text-lg font-bold tracking-tighter text-foreground group-hover:text-primary transition-colors">MIRASCO</span>
+          <span className="font-display text-lg font-bold tracking-tighter text-black dark:text-white group-hover:text-primary transition-colors">MIRASCO</span>
           <span className="block font-body text-[7px] uppercase tracking-[0.4em] text-primary/80">Admin Suite</span>
         </div>
       </Link>
@@ -39,7 +39,7 @@ const SidebarContent = memo(({ navItems, pathname, logout }: { navItems: any[], 
               className={`flex items-center space-x-4 px-4 py-3.5 rounded-xl transition-all duration-300 group
                 ${isActive
                   ? 'bg-primary/10 text-primary border border-primary/20 shadow-[0_0_20px_rgba(212,175,55,0.05)]'
-                  : 'text-foreground/50 hover:bg-foreground/5 hover:text-foreground'
+                  : 'text-black/50 dark:text-white/50 hover:bg-white shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:bg-white/5 dark:shadow-none hover:text-black dark:text-white'
                 }`}
             >
               <Icon size={18} className={isActive ? 'text-primary' : 'text-inherit'} />
@@ -126,7 +126,7 @@ export default function AdminLayout() {
   ];
 
   return (
-    <div className="min-h-screen bg-background text-foreground flex font-body overflow-hidden selection:bg-primary/20 selection:text-primary">
+    <div className="min-h-screen bg-background text-black dark:text-white flex font-body overflow-hidden selection:bg-primary/20 selection:text-primary">
       {/* Desktop Sidebar */}
       <div className="hidden lg:flex w-72 h-screen sticky top-0 flex-col transition-all duration-300 shrink-0">
         <SidebarContent navItems={navItems} pathname={location.pathname} logout={logout} />
@@ -144,14 +144,14 @@ export default function AdminLayout() {
           >
             <button
               onClick={() => setIsMobileMenuOpen(false)}
-              className="absolute top-10 right-10 p-4 rounded-full bg-foreground/5 text-primary border border-foreground/10"
+              className="absolute top-10 right-10 p-4 rounded-full bg-white shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:bg-white/5 dark:shadow-none text-primary border border-black/10 dark:border-white/10"
             >
               <X size={24} />
             </button>
 
             <div className="w-full max-w-sm space-y-2 overflow-y-auto no-scrollbar py-20">
               <div className="text-center mb-12">
-                <span className="font-display text-4xl font-bold tracking-tighter text-foreground">MIRASCO</span>
+                <span className="font-display text-4xl font-bold tracking-tighter text-black dark:text-white">MIRASCO</span>
                 <p className="font-body text-[10px] uppercase tracking-[0.5em] text-[#D4af37] mt-2 italic">Management Matrix</p>
               </div>
 
@@ -168,7 +168,7 @@ export default function AdminLayout() {
                     <Link
                       to={item.path}
                       className={`flex items-center space-x-6 px-4 py-4 rounded-2xl transition-all
-                        ${isActive ? 'text-primary bg-primary/5' : 'text-foreground/40'}
+                        ${isActive ? 'text-primary bg-primary/5' : 'text-black/40 dark:text-white/40'}
                       `}
                     >
                       <Icon size={20} />
@@ -199,7 +199,7 @@ export default function AdminLayout() {
         >
           <div className="flex items-center gap-6">
             <div>
-              <h1 className="font-display text-2xl font-light italic text-foreground/90">
+              <h1 className="font-display text-2xl font-light italic text-black/90 dark:text-white/90">
                 {navItems.find((i) => i.path === location.pathname)?.name || 'Management'}
               </h1>
             </div>
@@ -209,7 +209,7 @@ export default function AdminLayout() {
             {/* Theme Toggle */}
             <button
               onClick={toggleTheme}
-              className="p-3 rounded-xl bg-foreground/5 text-primary border border-foreground/10 hover:bg-foreground/10 transition-all active:scale-95"
+              className="p-3 rounded-xl bg-white shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:bg-white/5 dark:shadow-none text-primary border border-black/10 dark:border-white/10 hover:bg-foreground/10 transition-all active:scale-95"
               title="Toggle Theme"
             >
               {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
@@ -217,7 +217,7 @@ export default function AdminLayout() {
 
             <div className="hidden sm:flex flex-col items-end">
               <span className="text-[10px] uppercase tracking-widest text-primary font-bold">Administrator</span>
-              <span className="text-[8px] text-foreground/40 uppercase tracking-widest">Active Session</span>
+              <span className="text-[8px] text-black/40 dark:text-white/40 uppercase tracking-widest">Active Session</span>
             </div>
 
             {/* Profile Dropdown Trigger */}
@@ -246,15 +246,15 @@ export default function AdminLayout() {
                       className="absolute right-0 mt-4 w-64 bg-background/95 backdrop-blur-2xl border border-primary/20 rounded-2xl shadow-3xl z-50 overflow-hidden"
                       style={{ transformOrigin: 'top right' }}
                     >
-                      <div className="p-6 border-b border-foreground/5 bg-gradient-to-b from-primary/5 to-transparent">
+                      <div className="p-6 border-b border-black/5 dark:border-white/5 bg-gradient-to-b from-primary/5 to-transparent">
                         <p className="text-[10px] uppercase tracking-[0.3em] text-[#D4af37] font-black">Secure Profile</p>
-                        <p className="text-[11px] text-foreground/40 mt-1 truncate">Main Administrative Hub</p>
+                        <p className="text-[11px] text-black/40 dark:text-white/40 mt-1 truncate">Main Administrative Hub</p>
                       </div>
                       
                       <div className="p-3 space-y-1">
                         <Link
                           to="/admin/security"
-                          className="flex items-center space-x-3 p-4 rounded-xl text-foreground/60 hover:text-primary hover:bg-primary/5 transition-all group"
+                          className="flex items-center space-x-3 p-4 rounded-xl text-black/60 dark:text-white/60 hover:text-primary hover:bg-primary/5 transition-all group"
                         >
                           <ShieldCheck size={18} className="group-hover:scale-110 transition-transform" />
                           <span className="font-body text-[11px] uppercase tracking-widest font-bold">Security Matrix</span>
@@ -288,7 +288,7 @@ export default function AdminLayout() {
       {/* Modern Glassmorphic Floating Dock (Mobile Only) */}
       <div className="fixed bottom-8 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-sm lg:hidden">
         <div 
-          className="bg-background/90 backdrop-blur-md border border-foreground/10 rounded-[2rem] p-2 flex items-center justify-between shadow-2xl shadow-primary/20"
+          className="bg-background/90 backdrop-blur-md border border-black/10 dark:border-white/10 rounded-[2rem] p-2 flex items-center justify-between shadow-2xl shadow-primary/20"
           style={{ transform: 'translateZ(0)' }}
         >
           {primaryMobileItems.map((item) => {
@@ -299,7 +299,7 @@ export default function AdminLayout() {
                 key={item.name}
                 to={item.path}
                 className={`relative p-4 rounded-2xl transition-all duration-500
-                  ${isActive ? 'text-primary' : 'text-foreground/20 hover:text-foreground/40'}
+                  ${isActive ? 'text-primary' : 'text-black/20 dark:text-white/20 hover:text-black/40 dark:text-white/40'}
                 `}
               >
                 <Icon size={20} />

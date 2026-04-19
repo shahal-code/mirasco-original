@@ -37,22 +37,22 @@ function SortableItem({ id, event }: { id: string, event: any }) {
     <div 
       ref={setNodeRef} 
       style={style} 
-      className="bg-foreground/5 backdrop-blur-xl border border-foreground/10 rounded-2xl p-6 flex items-center space-x-6 mb-4 group hover:border-primary/30 transition-all duration-300"
+      className="bg-white shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:bg-white/5 dark:shadow-none backdrop-blur-xl border border-black/10 dark:border-white/10 rounded-2xl p-6 flex items-center space-x-6 mb-4 group hover:border-primary/30 transition-all duration-300"
     >
       <div 
         {...attributes} 
         {...listeners} 
-        className="cursor-grab active:cursor-grabbing text-foreground/20 hover:text-primary flex-shrink-0 p-2 bg-foreground/5 rounded-xl transition-colors"
+        className="cursor-grab active:cursor-grabbing text-black/20 dark:text-white/20 hover:text-primary flex-shrink-0 p-2 bg-white shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:bg-white/5 dark:shadow-none rounded-xl transition-colors"
       >
         <GripVertical size={20} />
       </div>
-      <div className="h-16 w-16 rounded-xl bg-background/40 overflow-hidden flex-shrink-0 border border-foreground/5 shadow-2xl transition-transform duration-500 group-hover:scale-110">
+      <div className="h-16 w-16 rounded-xl bg-transparent dark:bg-black/40 overflow-hidden flex-shrink-0 border border-black/5 dark:border-white/5 shadow-2xl transition-transform duration-500 group-hover:scale-110">
          {event.media && event.media.length > 0 && (
            <img src={event.media[0].url} alt="" className="w-full h-full object-cover" />
          )}
       </div>
       <div className="flex-1 min-w-0">
-        <h4 className="font-display text-lg font-bold text-foreground group-hover:text-primary transition-colors truncate">{event.title}</h4>
+        <h4 className="font-display text-lg font-bold text-black dark:text-white group-hover:text-primary transition-colors truncate">{event.title}</h4>
         <p className="font-body text-[9px] uppercase tracking-widest text-primary font-black mt-1">{event.category}</p>
       </div>
     </div>
@@ -122,8 +122,8 @@ export default function ShowcaseControl() {
     <div className="max-w-3xl space-y-10 animate-in fade-in slide-in-from-bottom-4">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div>
-          <h2 className="font-display text-4xl font-bold text-foreground italic">Curated <span className="text-primary">Sequence</span></h2>
-          <p className="font-body text-[10px] uppercase tracking-[0.4em] text-foreground/40 mt-2">Harmonize the landing showcase layout</p>
+          <h2 className="font-display text-4xl font-bold text-black dark:text-white italic">Curated <span className="text-primary">Sequence</span></h2>
+          <p className="font-body text-[10px] uppercase tracking-[0.4em] text-black/40 dark:text-white/40 mt-2">Harmonize the landing showcase layout</p>
         </div>
         <button 
           onClick={saveOrder}
@@ -135,14 +135,14 @@ export default function ShowcaseControl() {
         </button>
       </div>
 
-      <div className="bg-foreground/5 backdrop-blur-xl border border-foreground/10 p-2 rounded-[2rem] shadow-3xl">
-        <div className="p-8 border-b border-foreground/5">
-          <p className="font-body text-[10px] uppercase tracking-[0.2em] text-foreground/20 italic">Manipulate the vertical stack to alter the landing experience.</p>
+      <div className="bg-white shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:bg-white/5 dark:shadow-none backdrop-blur-xl border border-black/10 dark:border-white/10 p-2 rounded-[2rem] shadow-3xl">
+        <div className="p-8 border-b border-black/5 dark:border-white/5">
+          <p className="font-body text-[10px] uppercase tracking-[0.2em] text-black/20 dark:text-white/20 italic">Manipulate the vertical stack to alter the landing experience.</p>
         </div>
 
         <div className="p-8">
           {events.length === 0 ? (
-            <div className="p-16 text-center text-foreground/20 font-body text-xs uppercase tracking-widest italic">
+            <div className="p-16 text-center text-black/20 dark:text-white/20 font-body text-xs uppercase tracking-widest italic">
               No manifestations available for sequence.
             </div>
           ) : (

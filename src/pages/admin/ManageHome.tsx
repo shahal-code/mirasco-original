@@ -88,8 +88,8 @@ export default function ManageHome() {
     <div className="space-y-10 max-w-5xl animate-in fade-in slide-in-from-bottom-4">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div>
-          <h2 className="font-display text-4xl font-bold text-foreground">Home Page <span className="text-primary italic">Content</span></h2>
-          <p className="text-foreground/40 font-body text-[10px] uppercase tracking-[0.4em] mt-2">Manage your cinematic landing page</p>
+          <h2 className="font-display text-4xl font-bold text-black dark:text-white">Home Page <span className="text-primary italic">Content</span></h2>
+          <p className="text-black/40 dark:text-white/40 font-body text-[10px] uppercase tracking-[0.4em] mt-2">Manage your cinematic landing page</p>
         </div>
         <button
           onClick={handleSaveAll}
@@ -104,14 +104,14 @@ export default function ManageHome() {
 
       <div className="grid grid-cols-1 gap-10">
         {/* Hero Section */}
-        <div className="bg-foreground/5 backdrop-blur-xl border border-foreground/10 rounded-[2rem] p-10 relative overflow-hidden group">
+        <div className="bg-white shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:bg-white/5 dark:shadow-none backdrop-blur-xl border border-black/10 dark:border-white/10 rounded-[2rem] p-10 relative overflow-hidden group">
           <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 blur-3xl rounded-full -translate-y-1/2 translate-x-1/2 group-hover:bg-primary/10 transition-colors" />
           
           <div className="flex items-center space-x-4 mb-8">
             <div className="p-3 bg-primary/10 rounded-xl text-primary">
               <Layout size={24} />
             </div>
-            <h3 className="font-display text-2xl font-bold text-foreground">Hero Section</h3>
+            <h3 className="font-display text-2xl font-bold text-black dark:text-white">Hero Section</h3>
           </div>
 
           <div className="space-y-8">
@@ -120,7 +120,7 @@ export default function ManageHome() {
               <textarea
                 value={heroHeadline}
                 onChange={(e) => setHeroHeadline(e.target.value)}
-                className="w-full bg-background/40 border border-foreground/10 rounded-2xl p-6 text-foreground focus:border-primary/50 focus:ring-1 focus:ring-primary/20 outline-none transition-all font-display text-2xl leading-tight italic"
+                className="w-full bg-transparent dark:bg-black/40 border border-black/10 dark:border-white/10 rounded-2xl p-6 text-black dark:text-white focus:border-primary/50 focus:ring-1 focus:ring-primary/20 outline-none transition-all font-display text-2xl leading-tight italic"
                 rows={2}
                 placeholder="The Art of Cinematic Event Production"
               />
@@ -131,7 +131,7 @@ export default function ManageHome() {
                 type="text"
                 value={heroSubheadline}
                 onChange={(e) => setHeroSubheadline(e.target.value)}
-                className="w-full bg-background/40 border border-foreground/10 rounded-2xl p-6 text-foreground focus:border-primary/50 focus:ring-1 focus:ring-primary/20 outline-none transition-all font-body text-sm"
+                className="w-full bg-transparent dark:bg-black/40 border border-black/10 dark:border-white/10 rounded-2xl p-6 text-black dark:text-white focus:border-primary/50 focus:ring-1 focus:ring-primary/20 outline-none transition-all font-body text-sm"
                 placeholder="Elite Stages, Sound & Lights in Kozichena"
               />
             </div>
@@ -139,14 +139,14 @@ export default function ManageHome() {
         </div>
 
         {/* About Section */}
-        <div className="bg-foreground/5 backdrop-blur-xl border border-foreground/10 rounded-[2rem] p-10 relative overflow-hidden group">
+        <div className="bg-white shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:bg-white/5 dark:shadow-none backdrop-blur-xl border border-black/10 dark:border-white/10 rounded-[2rem] p-10 relative overflow-hidden group">
           <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 blur-3xl rounded-full -translate-y-1/2 translate-x-1/2 group-hover:bg-primary/10 transition-colors" />
 
           <div className="flex items-center space-x-4 mb-8">
             <div className="p-3 bg-primary/10 rounded-xl text-primary">
               <Info size={24} />
             </div>
-            <h3 className="font-display text-2xl font-bold text-foreground">About Section</h3>
+            <h3 className="font-display text-2xl font-bold text-black dark:text-white">About Section</h3>
           </div>
 
           <div className="space-y-8">
@@ -156,7 +156,7 @@ export default function ManageHome() {
                 type="text"
                 value={aboutHeadline}
                 onChange={(e) => setAboutHeadline(e.target.value)}
-                className="w-full bg-background/40 border border-foreground/10 rounded-2xl p-6 text-foreground focus:border-primary/50 focus:ring-1 focus:ring-primary/20 outline-none transition-all font-display text-xl italic"
+                className="w-full bg-transparent dark:bg-black/40 border border-black/10 dark:border-white/10 rounded-2xl p-6 text-black dark:text-white focus:border-primary/50 focus:ring-1 focus:ring-primary/20 outline-none transition-all font-display text-xl italic"
                 placeholder="Mastering the Cinematic Stage"
               />
             </div>
@@ -165,7 +165,7 @@ export default function ManageHome() {
               <textarea
                 value={aboutDescription}
                 onChange={(e) => setAboutDescription(e.target.value)}
-                className="w-full bg-background/40 border border-foreground/10 rounded-2xl p-6 text-foreground focus:border-primary/50 focus:ring-1 focus:ring-primary/20 outline-none transition-all font-body text-sm leading-relaxed"
+                className="w-full bg-transparent dark:bg-black/40 border border-black/10 dark:border-white/10 rounded-2xl p-6 text-black dark:text-white focus:border-primary/50 focus:ring-1 focus:ring-primary/20 outline-none transition-all font-body text-sm leading-relaxed"
                 rows={5}
                 placeholder="Share your cinematic vision..."
               />
@@ -174,14 +174,14 @@ export default function ManageHome() {
         </div>
 
         {/* Stats Section */}
-        <div className="bg-foreground/5 backdrop-blur-xl border border-foreground/10 rounded-[2rem] p-10 relative overflow-hidden group">
+        <div className="bg-white shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:bg-white/5 dark:shadow-none backdrop-blur-xl border border-black/10 dark:border-white/10 rounded-[2rem] p-10 relative overflow-hidden group">
           <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 blur-3xl rounded-full -translate-y-1/2 translate-x-1/2 group-hover:bg-primary/10 transition-colors" />
 
           <div className="flex items-center space-x-4 mb-8">
             <div className="p-3 bg-primary/10 rounded-xl text-primary">
               <BarChart3 size={24} />
             </div>
-            <h3 className="font-display text-2xl font-bold text-foreground">Highlights & Stats</h3>
+            <h3 className="font-display text-2xl font-bold text-black dark:text-white">Highlights & Stats</h3>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -191,10 +191,10 @@ export default function ManageHome() {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.1 }}
-                className="p-8 bg-background/20 border border-foreground/5 rounded-[1.5rem] flex flex-col gap-6 hover:border-primary/20 transition-all group/stat"
+                className="p-8 bg-transparent dark:bg-black/20 border border-black/5 dark:border-white/5 rounded-[1.5rem] flex flex-col gap-6 hover:border-primary/20 transition-all group/stat"
               >
                 <div className="space-y-3">
-                  <label className="font-body text-[9px] uppercase tracking-widest text-foreground/30 font-bold ml-1 group-hover/stat:text-primary transition-colors">Value</label>
+                  <label className="font-body text-[9px] uppercase tracking-widest text-black/30 dark:text-white/30 font-bold ml-1 group-hover/stat:text-primary transition-colors">Value</label>
                   <input
                     type="text"
                     value={stat.value}
@@ -203,12 +203,12 @@ export default function ManageHome() {
                       newStats[i].value = e.target.value;
                       setStats(newStats);
                     }}
-                    className="w-full bg-background/40 border border-foreground/10 rounded-xl p-4 text-foreground font-display text-2xl focus:border-primary/50 outline-none"
+                    className="w-full bg-transparent dark:bg-black/40 border border-black/10 dark:border-white/10 rounded-xl p-4 text-black dark:text-white font-display text-2xl focus:border-primary/50 outline-none"
                     placeholder="12+"
                   />
                 </div>
                 <div className="space-y-3">
-                  <label className="font-body text-[9px] uppercase tracking-widest text-foreground/30 font-bold ml-1 group-hover/stat:text-primary transition-colors">Label</label>
+                  <label className="font-body text-[9px] uppercase tracking-widest text-black/30 dark:text-white/30 font-bold ml-1 group-hover/stat:text-primary transition-colors">Label</label>
                   <input
                     type="text"
                     value={stat.label}
@@ -217,7 +217,7 @@ export default function ManageHome() {
                       newStats[i].label = e.target.value;
                       setStats(newStats);
                     }}
-                    className="w-full bg-background/40 border border-foreground/10 rounded-xl p-4 text-foreground font-body text-xs uppercase tracking-[0.2em] focus:border-primary/50 outline-none"
+                    className="w-full bg-transparent dark:bg-black/40 border border-black/10 dark:border-white/10 rounded-xl p-4 text-black dark:text-white font-body text-xs uppercase tracking-[0.2em] focus:border-primary/50 outline-none"
                     placeholder="Years of Excellence"
                   />
                 </div>
