@@ -105,29 +105,29 @@ export default function ManageReels() {
     <div className="space-y-10 animate-in fade-in slide-in-from-bottom-4">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div>
-          <h2 className="font-display text-4xl font-bold text-white italic uppercase tracking-tight">Social <span className="text-primary">Reels</span></h2>
-          <p className="font-body text-[10px] uppercase tracking-[0.4em] text-white/40 mt-2">Manage your cinematic highlights</p>
+          <h2 className="font-display text-4xl font-bold text-foreground italic uppercase tracking-tight">Social <span className="text-primary">Reels</span></h2>
+          <p className="font-body text-[10px] uppercase tracking-[0.4em] text-foreground/40 mt-2">Manage your cinematic highlights</p>
         </div>
         <button
           onClick={() => openModal()}
           className="group relative flex items-center justify-center space-x-3 px-8 py-4 bg-primary text-black font-body text-[10px] uppercase tracking-[0.3em] font-black rounded-2xl shadow-2xl shadow-primary/20 transition-all hover:bg-white active:scale-95 overflow-hidden"
         >
-          <div className="absolute inset-0 bg-white/20 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700" />
+          <div className="absolute inset-0 bg-foreground/20 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700" />
           <Plus size={18} className="relative z-10" />
           <span className="relative z-10">Sync New Reel</span>
         </button>
       </div>
 
-      <div className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-[2rem] overflow-hidden">
-        <div className="p-8 border-b border-white/5 flex items-center bg-white/[0.02]">
+      <div className="bg-foreground/5 backdrop-blur-xl border border-foreground/10 rounded-[2rem] overflow-hidden">
+        <div className="p-8 border-b border-foreground/5 flex items-center bg-white/[0.02]">
           <div className="relative flex-1 max-w-md">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-white/20" size={18} />
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-foreground/20" size={18} />
             <input
               type="text"
               placeholder="Filter reels..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full bg-black/40 border border-white/10 rounded-xl pl-12 pr-6 py-3 text-white focus:border-primary/50 outline-none font-body text-sm transition-all"
+              className="w-full bg-background/40 border border-foreground/10 rounded-xl pl-12 pr-6 py-3 text-foreground focus:border-primary/50 outline-none font-body text-sm transition-all"
             />
           </div>
         </div>
@@ -136,29 +136,29 @@ export default function ManageReels() {
           {filteredReels.map((reel) => (
             <div 
               key={reel._id} 
-              className="bg-black/20 border border-white/5 rounded-[1.5rem] p-8 group hover:border-primary/20 transition-all flex flex-col justify-between"
+              className="bg-background/20 border border-foreground/5 rounded-[1.5rem] p-8 group hover:border-primary/20 transition-all flex flex-col justify-between"
             >
               <div>
                 <div className="h-12 w-12 bg-primary/10 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-500">
                   <Video className="text-primary" size={24} />
                 </div>
-                <h3 className="font-display text-xl font-bold text-white truncate mb-2 group-hover:text-primary transition-colors">{reel.title || 'Untitled Creation'}</h3>
-                <div className="flex items-center space-x-3 text-[10px] text-white/20 font-body uppercase tracking-widest break-all line-clamp-1">
+                <h3 className="font-display text-xl font-bold text-foreground truncate mb-2 group-hover:text-primary transition-colors">{reel.title || 'Untitled Creation'}</h3>
+                <div className="flex items-center space-x-3 text-[10px] text-foreground/20 font-body uppercase tracking-widest break-all line-clamp-1">
                    <LinkIcon size={12} className="shrink-0" />
                    <span>{reel.videoUrl}</span>
                 </div>
               </div>
               
-              <div className="flex items-center justify-end space-x-2 mt-8 pt-6 border-t border-white/5">
+              <div className="flex items-center justify-end space-x-2 mt-8 pt-6 border-t border-foreground/5">
                 <button
                   onClick={() => openModal(reel)}
-                  className="p-3 text-white/20 hover:text-primary hover:bg-primary/10 rounded-xl transition-all"
+                  className="p-3 text-foreground/20 hover:text-primary hover:bg-primary/10 rounded-xl transition-all"
                 >
                   <Edit2 size={16} />
                 </button>
                 <button
                   onClick={() => handleDelete(reel._id)}
-                  className="p-3 text-white/20 hover:text-red-400 hover:bg-red-400/10 rounded-xl transition-all"
+                  className="p-3 text-foreground/20 hover:text-red-400 hover:bg-red-400/10 rounded-xl transition-all"
                 >
                   <Trash2 size={16} />
                 </button>
@@ -167,7 +167,7 @@ export default function ManageReels() {
           ))}
           
           {filteredReels.length === 0 && (
-            <div className="col-span-full py-20 text-center text-white/20 font-body text-xs uppercase tracking-[0.4em] italic leading-relaxed">
+            <div className="col-span-full py-20 text-center text-foreground/20 font-body text-xs uppercase tracking-[0.4em] italic leading-relaxed">
               No reels identified in the database.<br/>Connect an Instagram link to begin.
             </div>
           )}
@@ -175,13 +175,13 @@ export default function ManageReels() {
       </div>
 
       <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
-        <DialogContent className="max-w-lg bg-[#0A0203] border-white/10 text-white rounded-[2rem] p-0 overflow-hidden shadow-3xl">
+        <DialogContent className="max-w-lg bg-background border-foreground/10 text-foreground rounded-[2rem] p-0 overflow-hidden shadow-3xl">
           <div className="p-10">
             <DialogHeader className="mb-8">
-              <DialogTitle className="font-display text-3xl font-bold italic text-white">
+              <DialogTitle className="font-display text-3xl font-bold italic text-foreground">
                 {editingReel ? 'Synchronize Reel' : 'Add New Reel'}
               </DialogTitle>
-              <p className="text-white/40 font-body text-[10px] uppercase tracking-widest mt-1">Social Feed Control</p>
+              <p className="text-foreground/40 font-body text-[10px] uppercase tracking-widest mt-1">Social Feed Control</p>
             </DialogHeader>
             
             <div className="space-y-8">
@@ -189,12 +189,12 @@ export default function ManageReels() {
                 <div className="space-y-3">
                   <label className="font-body text-[10px] uppercase tracking-widest text-primary font-bold ml-1">Instagram Reel URL</label>
                   <div className="relative">
-                    <LinkIcon className="absolute left-4 top-1/2 -translate-y-1/2 text-white/20" size={16} />
+                    <LinkIcon className="absolute left-4 top-1/2 -translate-y-1/2 text-foreground/20" size={16} />
                     <input
                       type="url"
                       value={formData.videoUrl}
                       onChange={(e) => setFormData({ ...formData, videoUrl: e.target.value })}
-                      className="w-full bg-black/40 border border-white/10 rounded-xl pl-12 pr-6 py-4 text-white focus:border-primary/50 outline-none font-body text-sm"
+                      className="w-full bg-background/40 border border-foreground/10 rounded-xl pl-12 pr-6 py-4 text-foreground focus:border-primary/50 outline-none font-body text-sm"
                       placeholder="https://www.instagram.com/reels/..."
                     />
                   </div>
@@ -206,16 +206,16 @@ export default function ManageReels() {
                     type="text"
                     value={formData.title}
                     onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-                    className="w-full bg-black/40 border border-white/10 rounded-xl px-6 py-4 text-white focus:border-primary/50 outline-none font-body text-sm"
+                    className="w-full bg-background/40 border border-foreground/10 rounded-xl px-6 py-4 text-foreground focus:border-primary/50 outline-none font-body text-sm"
                     placeholder="e.g. Cinematic Wedding Highlights"
                   />
                 </div>
               </div>
 
-              <div className="flex justify-end space-x-6 pt-8 border-t border-white/5">
+              <div className="flex justify-end space-x-6 pt-8 border-t border-foreground/5">
                 <button
                   onClick={() => setIsModalOpen(false)}
-                  className="px-8 py-4 text-white/40 hover:text-white font-body text-[10px] uppercase tracking-widest transition-colors"
+                  className="px-8 py-4 text-foreground/40 hover:text-foreground font-body text-[10px] uppercase tracking-widest transition-colors"
                 >
                   Discard
                 </button>

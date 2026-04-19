@@ -156,7 +156,7 @@ export default function Settings() {
             disabled={saving}
             className="group relative flex items-center justify-center space-x-3 px-12 py-4 bg-primary text-black font-body text-[10px] uppercase tracking-[0.3em] font-black rounded-2xl shadow-2xl shadow-primary/20 transition-all hover:bg-white active:scale-95 overflow-hidden"
           >
-            <div className="absolute inset-0 bg-white/20 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700" />
+            <div className="absolute inset-0 bg-foreground/20 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700" />
             <span className="relative z-10">{saving ? 'Syncing...' : 'Commit Configuration'}</span>
           </button>
         </div>
@@ -171,7 +171,7 @@ export default function Settings() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setShowCountryModal(false)}
-              className="absolute inset-0 bg-black/90 backdrop-blur-md"
+              className="absolute inset-0 bg-background/90 backdrop-blur-md"
             />
             <motion.div 
               initial={{ scale: 0.9, opacity: 0, y: 20 }}
@@ -191,7 +191,7 @@ export default function Settings() {
               
               <div className="px-8 py-6 bg-white/[0.01]">
                 <div className="relative">
-                  <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-white/20" size={16} />
+                  <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-foreground/20" size={16} />
                   <input 
                     type="text" 
                     placeholder="Search regional identifiers..."
@@ -227,7 +227,7 @@ export default function Settings() {
                   </button>
                 ))}
                 {filteredCountries.length === 0 && (
-                  <div className="text-center py-20 text-white/20 font-body text-[9px] uppercase tracking-[0.4em] italic">
+                  <div className="text-center py-20 text-foreground/20 font-body text-[9px] uppercase tracking-[0.4em] italic">
                     Origin not identified
                   </div>
                 )}

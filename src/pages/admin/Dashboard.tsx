@@ -89,7 +89,7 @@ export default function Dashboard() {
         </div>
         <div className="flex gap-4">
            <button className="group relative px-8 py-4 bg-primary text-black rounded-2xl font-body text-[10px] uppercase tracking-[0.3em] font-black transition-all active:scale-95 overflow-hidden shadow-2xl shadow-primary/20">
-             <div className="absolute inset-0 bg-white/20 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-500" />
+             <div className="absolute inset-0 bg-foreground/20 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-500" />
              <span className="relative z-10">Export Intelligence</span>
            </button>
         </div>
@@ -113,7 +113,7 @@ export default function Dashboard() {
                 <Icon size={32} />
               </div>
               <div className="relative z-10">
-                <p className="text-foreground/40 text-[9px] uppercase tracking-[0.3em] font-black mb-2">{stat.title}</p>
+                <p className="text-foreground/60 text-[9px] uppercase tracking-[0.3em] font-black mb-2">{stat.title}</p>
                 <h3 className="text-5xl font-display font-light text-foreground italic">{stat.value}</h3>
               </div>
             </motion.div>
@@ -133,7 +133,7 @@ export default function Dashboard() {
            <div className="flex items-center justify-between mb-10">
              <div>
                <h3 className="font-display text-2xl font-bold italic tracking-tight text-foreground">Demand <span className="text-primary italic">Geometry</span></h3>
-               <p className="font-body text-[9px] uppercase tracking-widest text-foreground/30 mt-1">Status distribution analysis</p>
+               <p className="font-body text-[9px] uppercase tracking-widest text-foreground/50 mt-1">Status distribution analysis</p>
              </div>
              <div className="h-px w-24 bg-gradient-to-r from-primary/40 to-transparent" />
            </div>
@@ -209,7 +209,7 @@ export default function Dashboard() {
                     </div>
                     <div className="flex-1 min-w-0">
                       <p className="text-[13px] font-bold text-foreground truncate group-hover:text-primary transition-colors italic">{activity.title}</p>
-                      <p className="text-[8px] text-foreground/30 uppercase tracking-[0.3em] font-black mt-2">{activity.date.toLocaleString()}</p>
+                      <p className="text-[8px] text-foreground/50 uppercase tracking-[0.3em] font-black mt-2">{activity.date.toLocaleString()}</p>
                     </div>
                   </div>
                 ))

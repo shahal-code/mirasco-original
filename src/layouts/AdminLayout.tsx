@@ -18,12 +18,12 @@ const SidebarContent = memo(({ navItems, pathname, logout }: { navItems: any[], 
   >
     <div className="p-8 pb-4">
       <Link to="/" className="flex items-center space-x-4 group">
-        <div className="w-12 h-12 rounded-full border border-[#D4af37]/20 p-0.5 overflow-hidden transition-transform group-hover:scale-105">
+        <div className="w-12 h-12 rounded-full border border-primary/20 p-0.5 overflow-hidden transition-transform group-hover:scale-105">
           <img src={logo} alt="Logo" className="w-full h-full object-cover rounded-full" />
         </div>
         <div className="flex flex-col">
-          <span className="font-display text-lg font-bold tracking-tighter text-white group-hover:text-[#D4af37] transition-colors">MIRASCO</span>
-          <span className="block font-body text-[7px] uppercase tracking-[0.4em] text-[#D4af37]/80">Admin Suite</span>
+          <span className="font-display text-lg font-bold tracking-tighter text-foreground group-hover:text-primary transition-colors">MIRASCO</span>
+          <span className="block font-body text-[7px] uppercase tracking-[0.4em] text-primary/80">Admin Suite</span>
         </div>
       </Link>
     </div>
@@ -38,11 +38,11 @@ const SidebarContent = memo(({ navItems, pathname, logout }: { navItems: any[], 
               to={item.path}
               className={`flex items-center space-x-4 px-4 py-3.5 rounded-xl transition-all duration-300 group
                 ${isActive
-                  ? 'bg-[#D4af37]/10 text-[#D4af37] border border-[#D4af37]/20 shadow-[0_0_20px_rgba(212,175,55,0.05)]'
-                  : 'text-white/40 hover:bg-white/5 hover:text-white'
+                  ? 'bg-primary/10 text-primary border border-primary/20 shadow-[0_0_20px_rgba(212,175,55,0.05)]'
+                  : 'text-foreground/50 hover:bg-foreground/5 hover:text-foreground'
                 }`}
             >
-              <Icon size={18} className={isActive ? 'text-[#D4af37]' : 'text-inherit'} />
+              <Icon size={18} className={isActive ? 'text-primary' : 'text-inherit'} />
               <span className="font-body text-[11px] uppercase tracking-[0.2em] font-bold">{item.name}</span>
               {isActive && (
                 <motion.div
@@ -209,14 +209,14 @@ export default function AdminLayout() {
             {/* Theme Toggle */}
             <button
               onClick={toggleTheme}
-              className="p-3 rounded-xl bg-white/5 text-[#D4af37] border border-white/10 hover:bg-white/10 transition-all active:scale-95"
+              className="p-3 rounded-xl bg-foreground/5 text-primary border border-foreground/10 hover:bg-foreground/10 transition-all active:scale-95"
               title="Toggle Theme"
             >
               {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
             </button>
 
             <div className="hidden sm:flex flex-col items-end">
-              <span className="text-[10px] uppercase tracking-widest text-[#D4af37] font-bold">Administrator</span>
+              <span className="text-[10px] uppercase tracking-widest text-primary font-bold">Administrator</span>
               <span className="text-[8px] text-foreground/40 uppercase tracking-widest">Active Session</span>
             </div>
 

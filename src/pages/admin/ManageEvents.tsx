@@ -151,14 +151,14 @@ export default function ManageEvents() {
     <div className="space-y-10 animate-in fade-in slide-in-from-bottom-4">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div>
-          <h2 className="font-display text-4xl font-bold text-white">Event <span className="text-primary italic">Gallery</span></h2>
-          <p className="font-body text-[10px] uppercase tracking-[0.3em] text-white/40 mt-2">Manage your cinematic portfolio</p>
+          <h2 className="font-display text-4xl font-bold text-foreground">Event <span className="text-primary italic">Gallery</span></h2>
+          <p className="font-body text-[10px] uppercase tracking-[0.3em] text-foreground/40 mt-2">Manage your cinematic portfolio</p>
         </div>
         <button 
           onClick={openNewModal}
           className="group relative flex items-center space-x-3 px-8 py-4 bg-primary text-black font-body text-[10px] uppercase tracking-[0.3em] font-black rounded-2xl shadow-2xl shadow-primary/20 transition-all hover:bg-white active:scale-95 overflow-hidden"
         >
-          <div className="absolute inset-0 bg-white/20 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700" />
+          <div className="absolute inset-0 bg-foreground/20 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700" />
           <Plus size={18} className="relative z-10" />
           <span className="relative z-10">New Creation</span>
         </button>
@@ -167,31 +167,31 @@ export default function ManageEvents() {
       {/* Mobile Card Layout */}
       <div className="grid grid-cols-1 gap-6 md:hidden">
         {events.length === 0 ? (
-          <div className="bg-white/5 border border-white/10 rounded-[2rem] p-12 text-center text-white/20 font-body text-xs uppercase tracking-widest italic">
+          <div className="bg-foreground/5 border border-foreground/10 rounded-[2rem] p-12 text-center text-foreground/20 font-body text-xs uppercase tracking-widest italic">
             No events found
           </div>
         ) : (
           events.map((event) => (
-            <div key={event._id} className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-[1.5rem] p-6 space-y-5 group">
+            <div key={event._id} className="bg-foreground/5 backdrop-blur-xl border border-foreground/10 rounded-[1.5rem] p-6 space-y-5 group">
               <div className="flex justify-between items-start">
                 <div className="flex-1 min-w-0">
-                  <h3 className="font-display text-lg font-bold text-white group-hover:text-primary transition-colors truncate">{event.title}</h3>
-                  <p className="font-body text-xs text-white/30 mt-1 line-clamp-2">{event.description}</p>
+                  <h3 className="font-display text-lg font-bold text-foreground group-hover:text-primary transition-colors truncate">{event.title}</h3>
+                  <p className="font-body text-xs text-foreground/30 mt-1 line-clamp-2">{event.description}</p>
                 </div>
                 <div className="flex items-center space-x-2 shrink-0 ml-4">
-                  <button onClick={() => openEditModal(event)} className="p-3 bg-white/5 text-white/40 hover:text-primary rounded-xl transition-all">
+                  <button onClick={() => openEditModal(event)} className="p-3 bg-foreground/5 text-foreground/40 hover:text-primary rounded-xl transition-all">
                     <Edit2 size={16} />
                   </button>
-                  <button onClick={() => handleDelete(event._id)} className="p-3 bg-white/5 text-white/40 hover:text-red-400 rounded-xl transition-all">
+                  <button onClick={() => handleDelete(event._id)} className="p-3 bg-foreground/5 text-foreground/40 hover:text-red-400 rounded-xl transition-all">
                     <Trash2 size={16} />
                   </button>
                 </div>
               </div>
-              <div className="flex items-center space-x-3 pt-4 border-t border-white/5">
+              <div className="flex items-center space-x-3 pt-4 border-t border-foreground/5">
                 <span className="px-3 py-1 bg-primary/10 rounded-full text-[9px] uppercase font-black tracking-widest text-primary border border-primary/20">
                   {event.category}
                 </span>
-                <span className="text-[9px] uppercase tracking-widest font-bold text-white/20">
+                <span className="text-[9px] uppercase tracking-widest font-bold text-foreground/20">
                   {event.displaySection || 'portfolio'}
                 </span>
                 {event.media && event.media.length > 0 && (
@@ -206,10 +206,10 @@ export default function ManageEvents() {
       </div>
 
       {/* Desktop Table View */}
-      <div className="hidden md:block bg-white/5 backdrop-blur-xl border border-white/10 rounded-[2rem] overflow-hidden">
+      <div className="hidden md:block bg-foreground/5 backdrop-blur-xl border border-foreground/10 rounded-[2rem] overflow-hidden">
         <div className="overflow-x-auto">
-          <table className="w-full text-left font-body text-sm text-white/60 min-w-[700px]">
-            <thead className="bg-white/[0.02] text-white/20 border-b border-white/5 font-body text-[10px] uppercase tracking-[0.3em]">
+          <table className="w-full text-left font-body text-sm text-foreground/60 min-w-[700px]">
+            <thead className="bg-foreground/[0.02] text-foreground/20 border-b border-foreground/5 font-body text-[10px] uppercase tracking-[0.3em]">
             <tr>
               <th className="px-8 py-6 font-black">Event Identifier</th>
               <th className="px-8 py-6 font-black">Section</th>
@@ -218,19 +218,19 @@ export default function ManageEvents() {
               <th className="px-8 py-6 font-black text-right">Control</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-white/5">
+          <tbody className="divide-y divide-foreground/5">
             {events.length === 0 ? (
               <tr>
-                <td colSpan={5} className="px-8 py-16 text-center text-white/20 italic">Awaiting events...</td>
+                <td colSpan={5} className="px-8 py-16 text-center text-foreground/20 italic">Awaiting events...</td>
               </tr>
             ) : (
               events.map((event) => (
-                <tr key={event._id} className="group hover:bg-white/[0.01] transition-colors">
+                <tr key={event._id} className="group hover:bg-foreground/[0.01] transition-colors">
                   <td className="px-8 py-6">
-                    <p className="font-display text-base font-bold text-white group-hover:text-primary transition-colors">{event.title}</p>
-                    <p className="font-body text-[10px] text-white/20 mt-1 truncate max-w-[250px] italic">{event.description}</p>
+                    <p className="font-display text-base font-bold text-foreground group-hover:text-primary transition-colors">{event.title}</p>
+                    <p className="font-body text-[10px] text-foreground/20 mt-1 truncate max-w-[250px] italic">{event.description}</p>
                   </td>
-                  <td className="px-8 py-6 uppercase text-[9px] tracking-[0.2em] font-black text-white/30">
+                  <td className="px-8 py-6 uppercase text-[9px] tracking-[0.2em] font-black text-foreground/30">
                     {event.displaySection || 'portfolio'}
                   </td>
                   <td className="px-8 py-6">
@@ -246,14 +246,14 @@ export default function ManageEvents() {
                          </div>
                        </div>
                     ) : (
-                       <span className="text-white/10 text-xs">-</span>
+                       <span className="text-foreground/10 text-xs">-</span>
                     )}
                   </td>
                   <td className="px-8 py-6 text-right space-x-2">
-                    <button onClick={() => openEditModal(event)} className="p-3 text-white/20 hover:text-primary hover:bg-primary/10 rounded-xl transition-all">
+                    <button onClick={() => openEditModal(event)} className="p-3 text-foreground/20 hover:text-primary hover:bg-primary/10 rounded-xl transition-all">
                       <Edit2 size={16} />
                     </button>
-                    <button onClick={() => handleDelete(event._id)} className="p-3 text-white/20 hover:text-red-400 hover:bg-red-400/10 rounded-xl transition-all">
+                    <button onClick={() => handleDelete(event._id)} className="p-3 text-foreground/20 hover:text-red-400 hover:bg-red-400/10 rounded-xl transition-all">
                       <Trash2 size={16} />
                     </button>
                   </td>
@@ -266,11 +266,11 @@ export default function ManageEvents() {
     </div>
 
     {isModalOpen && (
-        <div className="fixed inset-0 bg-black/80 backdrop-blur-md flex items-center justify-center z-50 p-4">
-           <div className="bg-[#0A0203] border border-white/10 rounded-[2rem] w-full max-w-2xl p-10 shadow-3xl relative animate-in zoom-in-95 duration-300">
+        <div className="fixed inset-0 bg-background/80 backdrop-blur-md flex items-center justify-center z-50 p-4">
+           <div className="bg-background border border-foreground/10 rounded-[2rem] w-full max-w-2xl p-10 shadow-3xl relative animate-in zoom-in-95 duration-300">
             <div className="mb-8">
-              <h3 className="font-display text-3xl font-bold italic text-white">{editingEvent ? 'Refine Creation' : 'New Creation'}</h3>
-              <p className="text-white/40 font-body text-[10px] uppercase tracking-widest mt-1">Event Workspace</p>
+              <h3 className="font-display text-3xl font-bold italic text-foreground">{editingEvent ? 'Refine Creation' : 'New Creation'}</h3>
+              <p className="text-foreground/40 font-body text-[10px] uppercase tracking-widest mt-1">Event Workspace</p>
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-8">
@@ -281,7 +281,7 @@ export default function ManageEvents() {
                     type="text" 
                     value={formData.title} 
                     onChange={e => {setFormData({...formData, title: e.target.value}); setFormErrors({...formErrors, title: ''})}} 
-                    className={`w-full bg-black/40 border ${formErrors.title ? 'border-red-500' : 'border-white/10'} rounded-xl p-4 text-white focus:border-primary/50 outline-none font-body text-sm`} 
+                    className={`w-full bg-background/40 border ${formErrors.title ? 'border-red-500' : 'border-foreground/10'} rounded-xl p-4 text-foreground focus:border-primary/50 outline-none font-body text-sm`} 
                     placeholder="Grand Wedding 2024"
                   />
                   {formErrors.title && <p className="text-red-500 text-[9px] uppercase tracking-wider mt-1">{formErrors.title}</p>}
@@ -291,7 +291,7 @@ export default function ManageEvents() {
                     <select 
                       value={formData.displaySection} 
                       onChange={e => setFormData({...formData, displaySection: e.target.value})} 
-                      className="w-full bg-black/40 border border-white/10 rounded-xl p-4 text-white focus:border-primary/50 outline-none font-body text-sm"
+                      className="w-full bg-background/40 border border-foreground/10 rounded-xl p-4 text-foreground focus:border-primary/50 outline-none font-body text-sm"
                     >
                         <option value="portfolio">Portfolio (Our Works)</option>
                         <option value="energy">The Energy (Scene 2)</option>
@@ -306,7 +306,7 @@ export default function ManageEvents() {
                   <select 
                     value={formData.category} 
                     onChange={e => setFormData({...formData, category: e.target.value})} 
-                    className="w-full bg-black/40 border border-white/10 rounded-xl p-4 text-white focus:border-primary/50 outline-none font-body text-sm"
+                    className="w-full bg-background/40 border border-foreground/10 rounded-xl p-4 text-foreground focus:border-primary/50 outline-none font-body text-sm"
                   >
                     <option value="Wedding">Wedding</option>
                     <option value="Corporate">Corporate</option>
@@ -322,7 +322,7 @@ export default function ManageEvents() {
                           onChange={(e) => {handleFileUpload(e); setFormErrors({...formErrors, media: ''})}} 
                           accept="image/*,video/*" 
                           disabled={uploadingMedia} 
-                          className="block w-full text-[10px] text-white/20 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-[10px] file:font-black file:uppercase file:bg-white/5 file:text-primary hover:file:bg-white/10" 
+                          className="block w-full text-[10px] text-foreground/20 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-[10px] file:font-black file:uppercase file:bg-foreground/5 file:text-primary hover:file:bg-foreground/10" 
                         />
                         {uploadingMedia && <Loader2 className="animate-spin text-primary" size={18} />}
                     </div>
@@ -342,13 +342,13 @@ export default function ManageEvents() {
                   rows={4} 
                   value={formData.description} 
                   onChange={e => {setFormData({...formData, description: e.target.value}); setFormErrors({...formErrors, description: ''})}} 
-                  className={`w-full bg-black/40 border ${formErrors.description ? 'border-red-500' : 'border-white/10'} rounded-xl p-4 text-white focus:border-primary/50 outline-none font-body text-sm leading-relaxed resize-none`} 
+                  className={`w-full bg-background/40 border ${formErrors.description ? 'border-red-500' : 'border-foreground/10'} rounded-xl p-4 text-foreground focus:border-primary/50 outline-none font-body text-sm leading-relaxed resize-none`} 
                   placeholder="Tell the story of this event..."
                 />
                 {formErrors.description && <p className="text-red-500 text-[9px] uppercase tracking-wider mt-1">{formErrors.description}</p>}
               </div>
-              <div className="flex justify-end space-x-6 pt-8 border-t border-white/5">
-                <button type="button" onClick={() => setIsModalOpen(false)} className="font-body text-[10px] uppercase tracking-widest text-white/40 hover:text-white transition-colors">Discard</button>
+              <div className="flex justify-end space-x-6 pt-8 border-t border-foreground/5">
+                <button type="button" onClick={() => setIsModalOpen(false)} className="font-body text-[10px] uppercase tracking-widest text-foreground/40 hover:text-foreground transition-colors">Discard</button>
                 <button 
                   type="submit" 
                   disabled={uploadingMedia} 

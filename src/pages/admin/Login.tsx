@@ -78,7 +78,7 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[#0A0203] font-body relative overflow-hidden selection:bg-[#D4af37]/20 selection:text-[#D4af37]">
+    <div className="min-h-screen flex items-center justify-center bg-background font-body relative overflow-hidden selection:bg-[#D4af37]/20 selection:text-[#D4af37]">
       {/* Decorative background elements */}
       <div className="absolute top-0 left-0 w-full h-full opacity-20 pointer-events-none">
         <div className="absolute top-[-10%] right-[-10%] w-[50%] h-[50%] bg-[#D4af37]/10 blur-[120px] rounded-full" />
@@ -88,14 +88,14 @@ export default function Login() {
       <motion.div 
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="relative z-10 w-full max-w-md p-10 bg-white/5 backdrop-blur-2xl border border-white/10 rounded-[2.5rem] shadow-3xl"
+        className="relative z-10 w-full max-w-md p-10 bg-foreground/5 backdrop-blur-2xl border border-foreground/10 rounded-[2.5rem] shadow-3xl"
       >
         <div className="text-center mb-10">
           <div className="w-20 h-20 mx-auto mb-6 flex items-center justify-center p-1 bg-gradient-to-tr from-[#D4af37]/20 to-[#D4af37]/40 rounded-full border border-[#D4af37]/30 shadow-[0_0_30px_rgba(212,175,55,0.1)] overflow-hidden">
              <img src={logo} alt="Logo" className="w-full h-full object-cover rounded-full" />
           </div>
-          <h2 className="font-display text-4xl font-bold text-white mb-2 tracking-tight">Mirasco <span className="text-[#D4af37] italic">Admin</span></h2>
-          <p className="font-body text-[10px] uppercase tracking-[0.4em] text-white/40">Secure Executive Access</p>
+          <h2 className="font-display text-4xl font-bold text-foreground mb-2 tracking-tight">Mirasco <span className="text-[#D4af37] italic">Admin</span></h2>
+          <p className="font-body text-[10px] uppercase tracking-[0.4em] text-foreground/40">Secure Executive Access</p>
         </div>
 
         <form onSubmit={handleLogin} className="space-y-8">
@@ -109,7 +109,7 @@ export default function Login() {
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className={`w-full pl-12 pr-6 py-4 bg-black/40 border ${errors.email ? 'border-red-500' : 'border-white/10'} rounded-2xl text-white placeholder-white/10 focus:outline-none focus:ring-1 focus:ring-[#D4af37]/50 transition-all font-body text-sm`}
+                className={`w-full pl-12 pr-6 py-4 bg-background/40 border ${errors.email ? 'border-red-500' : 'border-foreground/10'} rounded-2xl text-foreground placeholder-white/10 focus:outline-none focus:ring-1 focus:ring-[#D4af37]/50 transition-all font-body text-sm`}
                 placeholder="admin@mirasco.com"
               />
             </div>
@@ -126,7 +126,7 @@ export default function Login() {
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className={`w-full pl-12 pr-6 py-4 bg-black/40 border ${errors.password ? 'border-red-500' : 'border-white/10'} rounded-2xl text-white placeholder-white/10 focus:outline-none focus:ring-1 focus:ring-[#D4af37]/50 transition-all font-body text-sm`}
+                className={`w-full pl-12 pr-6 py-4 bg-background/40 border ${errors.password ? 'border-red-500' : 'border-foreground/10'} rounded-2xl text-foreground placeholder-white/10 focus:outline-none focus:ring-1 focus:ring-[#D4af37]/50 transition-all font-body text-sm`}
                 placeholder="••••••••"
               />
             </div>
@@ -144,7 +144,7 @@ export default function Login() {
                 <motion.div 
                   initial={{ x: '-100%' }}
                   whileHover={{ x: '100%' }}
-                  className="absolute inset-0 bg-white/20 skew-x-12"
+                  className="absolute inset-0 bg-foreground/20 skew-x-12"
                   transition={{ duration: 0.5 }}
                 />
               </>
@@ -153,7 +153,7 @@ export default function Login() {
         </form>
 
         <div className="mt-12 text-center">
-           <p className="font-body text-[8px] uppercase tracking-[0.6em] text-white/10">Protected by Mirasco Security Protocols</p>
+           <p className="font-body text-[8px] uppercase tracking-[0.6em] text-foreground/10">Protected by Mirasco Security Protocols</p>
         </div>
       </motion.div>
     </div>
