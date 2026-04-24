@@ -51,7 +51,7 @@ const App = () => (
           <Routes>
             <Route path="/" element={isAdminSubdomain ? <Navigate to="/admin/login" replace /> : <Maintenance />} />
             <Route path="/home" element={<Maintenance />} />
-            <Route path="/test" element={<Index />} />
+            <Route path="/check" element={<Index />} />
             <Route path="/about" element={<About />} />
             <Route path="/stages" element={<Stages />} />
             <Route path="/sound" element={<Sound />} />

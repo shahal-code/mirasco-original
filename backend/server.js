@@ -17,8 +17,8 @@ app.use(cors({
     'https://mirasco.in',
     'https://www.mirasco.in',
     'https://adminpanel.mirasco.in',
-    'https://mirasco-original.onrender.com',
     'https://mirasco-original.vercel.app',
+    'https://mirasco-original-production.up.railway.app',
     'http://localhost:8080',
     'http://localhost:5173',
   ],
@@ -82,10 +82,11 @@ const connectDB = async () => {
       return;
     }
     await mongoose.connect(process.env.MONGODB_URI);
-    console.log('MongoDB connected');
+    console.log('✅ MongoDB connected successfully');
     await seedAdmin();
   } catch (error) {
-    console.error('MongoDB connection error:', error);
+    console.error('❌ MongoDB connection error:', error.message);
+    console.error('Check if MONGODB_URI is set correctly in Railway Variables.');
     process.exit(1);
   }
 };
@@ -132,17 +133,7 @@ app.use((err, req, res, next) => {
   });
 });
 
-app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
-
-  // self-pinging to keep Render free tier awake
-  const url = `https://mirasco-original.onrender.com/health`;
-  setInterval(async () => {
-    try {
-      await axios.get(url);
-      console.log('Self-ping successful: Server is awake');
-    } catch (err) {
-      console.error('Self-ping failed:', err.message);
-    }
-  }, 10 * 60 * 1000); // Ping every 10 minutes
+app.listen(PORT, '0.0.0.0', () => {
+  console.log(`🚀 Server running on port ${PORT}`);
+  console.log(`CORS allowed for specific production domains and localhost.`);
 });
