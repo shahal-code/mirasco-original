@@ -29,7 +29,7 @@ const HeroSection = () => {
         />
       </Link>
 
-      {/* Cinemascopic Letterbox Reveal — desktop only */}
+      {/* Cinemascopic Letterbox Reveal — Desktop (shrinks to 8%) */}
       <div className="absolute inset-0 z-50 pointer-events-none hidden md:block">
         <motion.div 
           initial={{ height: "50%" }}
@@ -40,6 +40,22 @@ const HeroSection = () => {
         <motion.div 
           initial={{ height: "50%" }}
           animate={{ height: isLoaded ? "8%" : "50%" }}
+          transition={{ duration: 2, ease: [0.76, 0, 0.24, 1], delay: 0.5 }}
+          className="absolute bottom-0 left-0 w-full bg-[#0D0D0D]"
+        />
+      </div>
+
+      {/* Cinemascopic Letterbox Reveal — Mobile (shrinks to 0% to save space) */}
+      <div className="absolute inset-0 z-50 pointer-events-none block md:hidden">
+        <motion.div 
+          initial={{ height: "50%" }}
+          animate={{ height: isLoaded ? "0%" : "50%" }}
+          transition={{ duration: 2, ease: [0.76, 0, 0.24, 1], delay: 0.5 }}
+          className="absolute top-0 left-0 w-full bg-[#0D0D0D]"
+        />
+        <motion.div 
+          initial={{ height: "50%" }}
+          animate={{ height: isLoaded ? "0%" : "50%" }}
           transition={{ duration: 2, ease: [0.76, 0, 0.24, 1], delay: 0.5 }}
           className="absolute bottom-0 left-0 w-full bg-[#0D0D0D]"
         />
