@@ -28,11 +28,15 @@ export default function Settings() {
   const [settings, setSettings] = useState({ whatsappNumber: '', whatsappCountryCode: '91', whatsappMessageTemplate: '', heroVideoUrl: '', heroVideoRotation: 0 as 0 | 90 | 180 | 270 });
   const [videoUrlInput, setVideoUrlInput] = useState('');
   const [videoUploadMode, setVideoUploadMode] = useState<'url' | 'upload'>('url');
+  const [previewMode, setPreviewMode] = useState<'desktop' | 'mobile'>('mobile');
   const [uploadingVideo, setUploadingVideo] = useState(false);
+  const [deletingVideo, setDeletingVideo] = useState(false);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
   const [showCountryModal, setShowCountryModal] = useState(false);
+  const [showDeleteModal, setShowDeleteModal] = useState(false);
+  const [isCloudinaryDelete, setIsCloudinaryDelete] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
 
   useEffect(() => {
@@ -73,6 +77,34 @@ export default function Settings() {
     accept: { 'video/*': ['.mp4', '.mov', '.webm'] },
     maxFiles: 1,
   });
+
+  const handleDeleteVideo = () => {
+    if (!settings.heroVideoUrl && !videoUrlInput) return;
+    
+    const isCloudinary = (settings.heroVideoUrl || videoUrlInput).includes('cloudinary.com');
+    setIsCloudinaryDelete(isCloudinary);
+    setShowDeleteModal(true);
+  };
+
+  const confirmDeleteVideo = async () => {
+    setShowDeleteModal(false);
+    setDeletingVideo(true);
+    try {
+      if (isCloudinaryDelete) {
+        await api.delete('/media/delete', { data: { url: settings.heroVideoUrl || videoUrlInput } });
+      }
+      
+      const newSettings = { ...settings, heroVideoUrl: '' };
+      await api.put('/settings', newSettings);
+      setSettings(newSettings);
+      setVideoUrlInput('');
+      toast.success('Video removed successfully');
+    } catch (error) {
+      toast.error('Failed to remove video');
+    } finally {
+      setDeletingVideo(false);
+    }
+  };
 
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -258,25 +290,85 @@ export default function Settings() {
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              className="rounded-[1.5rem] overflow-hidden border border-black/5 dark:border-white/5 bg-black relative"
+              className="rounded-[1.5rem] overflow-hidden border border-black/5 dark:border-white/5 bg-[#1A1A1A] relative"
             >
-              <div className="absolute top-4 left-4 z-10 px-3 py-1 bg-primary text-black font-body text-[9px] uppercase tracking-widest font-black rounded-full">
-                Live Preview
+              <div className="absolute top-4 left-4 z-10 flex items-center gap-2">
+                <div className="px-3 py-1 bg-primary text-black font-body text-[9px] uppercase tracking-widest font-black rounded-full">
+                  Live Preview
+                </div>
+                <div className="flex bg-black/50 backdrop-blur-md rounded-full p-1 border border-white/10">
+                  <button
+                    type="button"
+                    onClick={() => setPreviewMode('desktop')}
+                    className={`px-3 py-1 text-[9px] uppercase tracking-widest font-bold rounded-full transition-all ${previewMode === 'desktop' ? 'bg-white text-black' : 'text-white/40 hover:text-white/80'}`}
+                  >
+                    Desktop
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setPreviewMode('mobile')}
+                    className={`px-3 py-1 text-[9px] uppercase tracking-widest font-bold rounded-full transition-all ${previewMode === 'mobile' ? 'bg-white text-black' : 'text-white/40 hover:text-white/80'}`}
+                  >
+                    Mobile
+                  </button>
+                </div>
               </div>
-              <div className="w-full flex items-center justify-center" style={{ minHeight: '200px' }}>
-                <video
-                  key={(settings.heroVideoUrl || videoUrlInput) + settings.heroVideoRotation}
-                  src={settings.heroVideoUrl || videoUrlInput}
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
-                  className="max-h-[280px] object-cover transition-all duration-500"
+              
+              <div className="absolute top-4 right-4 z-10">
+                <button
+                  type="button"
+                  onClick={handleDeleteVideo}
+                  disabled={deletingVideo}
+                  className="p-2 bg-red-500/20 hover:bg-red-500/40 text-red-500 border border-red-500/20 rounded-full transition-all backdrop-blur-md disabled:opacity-50"
+                  title="Delete Video"
+                >
+                  {deletingVideo ? <Loader2 size={16} className="animate-spin" /> : <Trash2 size={16} />}
+                </button>
+              </div>
+
+              <div className="w-full flex items-center justify-center py-16" style={{ minHeight: '300px' }}>
+                <div 
+                  className="relative overflow-hidden bg-black shadow-2xl transition-all duration-500 ease-in-out border border-white/10"
                   style={{
-                    transform: `rotate(${settings.heroVideoRotation}deg)`,
-                    width: (settings.heroVideoRotation === 90 || settings.heroVideoRotation === 270) ? '160px' : '100%',
+                    width: previewMode === 'desktop' ? '100%' : '225px',
+                    height: previewMode === 'desktop' ? '280px' : '400px',
+                    maxWidth: previewMode === 'desktop' ? '100%' : '225px',
+                    borderRadius: previewMode === 'mobile' ? '24px' : '0'
                   }}
-                />
+                >
+                  <video
+                    key={(settings.heroVideoUrl || videoUrlInput) + settings.heroVideoRotation}
+                    src={settings.heroVideoUrl || videoUrlInput}
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    className="absolute inset-0 object-cover opacity-80"
+                    style={{
+                      width: (settings.heroVideoRotation === 90 || settings.heroVideoRotation === 270) ? '100vh' : '100%',
+                      height: (settings.heroVideoRotation === 90 || settings.heroVideoRotation === 270) ? '100vw' : '100%',
+                      top: '50%',
+                      left: '50%',
+                      translate: '-50% -50%',
+                      transform: `rotate(${settings.heroVideoRotation}deg)`,
+                      objectFit: 'cover'
+                    }}
+                  />
+                  
+                  {/* Mock Mobile UI Overlay */}
+                  {previewMode === 'mobile' && (
+                    <div className="absolute inset-0 pointer-events-none z-10 flex flex-col justify-between p-4">
+                      <div className="w-full flex justify-between items-center opacity-50">
+                        <div className="w-8 h-8 rounded-full border border-white/20" />
+                        <div className="w-6 h-6 rounded-sm border border-white/20" />
+                      </div>
+                      <div className="w-full flex flex-col items-center gap-2 mb-8">
+                        <div className="w-3/4 h-8 bg-white/20 rounded-md backdrop-blur-sm" />
+                        <div className="w-1/2 h-4 bg-white/20 rounded-sm backdrop-blur-sm" />
+                      </div>
+                    </div>
+                  )}
+                </div>
               </div>
             </motion.div>
           )}
@@ -391,6 +483,50 @@ export default function Settings() {
                     Origin not identified
                   </div>
                 )}
+              </div>
+            </motion.div>
+          </div>
+        )}
+
+        {/* Custom Delete Confirmation Modal */}
+        {showDeleteModal && (
+          <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
+            <motion.div 
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setShowDeleteModal(false)}
+              className="absolute inset-0 bg-background/90 backdrop-blur-md"
+            />
+            <motion.div 
+              initial={{ scale: 0.9, opacity: 0, y: 20 }}
+              animate={{ scale: 1, opacity: 1, y: 0 }}
+              exit={{ scale: 0.9, opacity: 0, y: 20 }}
+              className="relative w-full max-w-sm bg-background border border-red-500/20 rounded-[2rem] shadow-3xl flex flex-col overflow-hidden p-8 text-center"
+            >
+              <div className="mx-auto w-16 h-16 bg-red-500/10 rounded-full flex items-center justify-center mb-6">
+                <Trash2 className="text-red-500" size={24} />
+              </div>
+              <h3 className="font-display text-2xl font-bold text-black dark:text-white italic mb-2">Delete <span className="text-red-500">Video</span></h3>
+              <p className="font-body text-sm text-black/60 dark:text-white/60 mb-8">
+                {isCloudinaryDelete 
+                  ? "This will permanently delete the video from Cloudinary and remove it from your site. This action cannot be undone."
+                  : "Remove this video URL from your site?"}
+              </p>
+              
+              <div className="flex gap-4 w-full">
+                <button 
+                  onClick={() => setShowDeleteModal(false)}
+                  className="flex-1 py-4 bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-black dark:text-white rounded-xl font-body text-[10px] uppercase tracking-widest font-black transition-all"
+                >
+                  Cancel
+                </button>
+                <button 
+                  onClick={confirmDeleteVideo}
+                  className="flex-1 py-4 bg-red-500 hover:bg-red-600 text-white rounded-xl font-body text-[10px] uppercase tracking-widest font-black transition-all"
+                >
+                  Confirm
+                </button>
               </div>
             </motion.div>
           </div>

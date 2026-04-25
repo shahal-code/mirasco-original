@@ -60,4 +60,39 @@ router.post('/upload', protectRoute, (req, res) => {
   });
 });
 
+router.delete('/delete', protectRoute, async (req, res) => {
+  try {
+    const { url } = req.body;
+    if (!url) {
+      return res.status(400).json({ message: 'URL is required' });
+    }
+
+    // Only attempt to delete if it's a Cloudinary URL
+    if (url.includes('cloudinary.com')) {
+      // Extract public ID from Cloudinary URL
+      // Example: https://res.cloudinary.com/demo/video/upload/v1573556754/folder/video.mp4
+      // We want: folder/video
+      const urlParts = url.split('/');
+      const fileNameWithExt = urlParts[urlParts.length - 1];
+      const folder = urlParts[urlParts.length - 2];
+      const fileName = fileNameWithExt.split('.')[0];
+      const publicId = folder !== 'upload' ? `${folder}/${fileName}` : fileName;
+
+      // Determine resource type (usually video for mp4/webm/mov)
+      const isVideo = url.match(/\.(mp4|webm|mov|mkv)$/i);
+      
+      const result = await cloudinary.uploader.destroy(publicId, {
+        resource_type: isVideo ? 'video' : 'image'
+      });
+      
+      console.log('CLOUDINARY DELETE RESULT:', result);
+    }
+
+    res.status(200).json({ message: 'Media deleted successfully' });
+  } catch (error) {
+    console.error('Delete Media Error:', error);
+    res.status(500).json({ message: 'Failed to delete media' });
+  }
+});
+
 export default router;

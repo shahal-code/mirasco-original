@@ -77,7 +77,7 @@ const ServicesSection = () => {
                 <motion.img
                   src={service.image}
                   alt={service.title}
-                  
+
                   decoding="async"
                   className="h-full w-full object-cover transition-transform duration-[2s] group-hover:scale-110"
                 />
