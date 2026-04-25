@@ -22,13 +22,13 @@ router.post('/upload', protectRoute, (req, res) => {
       console.error('MULTA ERR:', err);
       return res.status(500).json({ message: 'Multer error' });
     }
-    
+
     try {
       if (!req.file) {
         console.log("No req.file found!");
         return res.status(400).json({ message: 'No file uploaded' });
       }
-      
+
       const isVideo = req.file.mimetype && req.file.mimetype.includes('video');
       console.log("Uploading file of type:", req.file.mimetype);
 
@@ -80,11 +80,11 @@ router.delete('/delete', protectRoute, async (req, res) => {
 
       // Determine resource type (usually video for mp4/webm/mov)
       const isVideo = url.match(/\.(mp4|webm|mov|mkv)$/i);
-      
+
       const result = await cloudinary.uploader.destroy(publicId, {
         resource_type: isVideo ? 'video' : 'image'
       });
-      
+
       console.log('CLOUDINARY DELETE RESULT:', result);
     }
 

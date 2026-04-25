@@ -54,7 +54,7 @@ const SocialFeed = () => {
 
   return (
     <section id="social" className="relative bg-[#0D0D0D] py-24 md:py-40 overflow-hidden border-t border-white/5">
-      
+
       {/* Narrative Watermark */}
       <div className="absolute top-1/2 left-0 w-full opacity-[0.02] pointer-events-none select-none z-0">
         <p className="font-display text-[25vw] font-black text-center uppercase tracking-tighter">Cinema</p>

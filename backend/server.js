@@ -18,7 +18,6 @@ app.use(cors({
     'https://www.mirasco.in',
     'https://adminpanel.mirasco.in',
     'https://mirasco-original.vercel.app',
-    'https://mirasco-original-production.up.railway.app',
     'http://localhost:8080',
     'http://localhost:5173',
   ],
