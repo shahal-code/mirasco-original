@@ -3,10 +3,17 @@ import { useState, useEffect } from "react";
 import api from "../lib/api";
 
 const defaultStats = [
-  { label: "Years of Excellence", value: "12+" },
-  { label: "Events Managed", value: "850+" },
-  { label: "Luxury Venues", value: "45" },
-  { label: "Happy Clients", value: "1.2k" },
+  { label: "Directorial Legacy", value: "12+" },
+  { label: "Scenes Produced", value: "850+" },
+  { label: "Elite Locations", value: "45" },
+  { label: "Client Ovations", value: "1.2k" },
+];
+
+const fixedLabels = [
+  "Directorial Legacy",
+  "Scenes Produced",
+  "Elite Locations",
+  "Client Ovations"
 ];
 
 const StatsSection = () => {
@@ -18,7 +25,11 @@ const StatsSection = () => {
         const response = await api.get('/content/stats');
         const statsItem = response.data.find((item: any) => item.key === 'home_stats');
         if (statsItem && statsItem.value && statsItem.value.length > 0) {
-          setStats(statsItem.value);
+          const updatedStats = fixedLabels.map((label, i) => ({
+            label: label,
+            value: statsItem.value?.[i]?.value || defaultStats[i].value
+          }));
+          setStats(updatedStats);
         }
       } catch (error) {
         console.error("Failed to load stats:", error);
@@ -26,30 +37,37 @@ const StatsSection = () => {
     };
     fetchStats();
   }, []);
+
   return (
-    <section className="relative bg-background py-24 md:py-32 overflow-hidden border-y border-primary/5">
-      <div className="absolute inset-0 bg-radial-gold opacity-5" />
-
+    <section className="relative bg-[#0D0D0D] py-24 md:py-32 overflow-hidden border-b border-white/5">
+      
       <div className="mx-auto max-w-7xl px-6 relative z-10">
-        <div className="glass-panel border-primary/10 rounded-[3rem] p-12 md:p-24 flex flex-wrap justify-between gap-16 md:gap-24 text-center md:text-left bg-black/20 group hover:border-primary/20 transition-all duration-700">
-          {stats.map((stat, i) => (
-            <motion.div
-              key={i}
-              className="flex flex-col gap-4 flex-grow sm:flex-grow-0 relative"
-            >
-              <div className="absolute -top-4 -left-4 w-8 h-8 border-l border-t border-primary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
+        <div className="p-12 lg:p-24 bg-[#1A1A1A] border border-white/5 group hover:border-[#E8D5B5]/30 transition-all duration-700 shadow-2xl rounded-sm">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-24">
+            {stats.map((stat, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.1, duration: 0.8 }}
+                className="flex flex-col items-center lg:items-start gap-4 relative"
+              >
+                <motion.h3 
+                  whileHover={{ scale: 1.05 }}
+                  className="text-[#E8D5B5] font-display text-5xl lg:text-7xl font-bold italic tracking-tighter"
+                >
+                  {stat.value}
+                </motion.h3>
 
-              <h3 className="text-gradient-gold font-display text-5xl md:text-8xl font-black tracking-tighter">
-                {stat.value}
-              </h3>
+                <div className="h-px w-12 bg-[#E8D5B5]/20 mb-2" />
 
-              <div className="h-px w-8 bg-primary/20 mb-2" />
-
-              <p className="font-body text-[10px] md:text-xs uppercase tracking-[0.4em] text-muted-foreground font-bold opacity-60">
-                {stat.label}
-              </p>
-            </motion.div>
-          ))}
+                <p className="font-body text-[10px] uppercase tracking-[0.4em] text-white/40 font-bold leading-tight">
+                  {stat.label}
+                </p>
+              </motion.div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

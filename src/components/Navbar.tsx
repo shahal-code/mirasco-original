@@ -1,41 +1,25 @@
 import { useState, useEffect } from "react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, ChevronLeft } from "lucide-react";
+import { Menu, X, MessageSquare, Calendar, Home, Phone } from "lucide-react";
 import clientLogo from "@/assets/mirasco-logo-transparent.png";
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const location = useLocation();
-  const navigate = useNavigate();
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-    };
+    const handleScroll = () => setIsScrolled(window.scrollY > 50);
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Prevent scrolling when mobile menu is open
-  useEffect(() => {
-    if (mobileMenuOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "auto";
-    }
-    return () => {
-      document.body.style.overflow = "auto";
-    };
-  }, [mobileMenuOpen]);
-
   const navLinks = [
-    { name: "Home", href: "/" },
     { name: "Stages", href: "/stages" },
     { name: "Sound", href: "/sound" },
-    { name: "Lights", href: "/lights" },
     { name: "About", href: "/about" },
+    { name: "Lights", href: "/lights" },
     { name: "Contact", href: "/contact" },
   ];
 
@@ -43,175 +27,113 @@ const Navbar = () => {
 
   return (
     <>
+      {/* Desktop Top Navbar */}
       <nav
-        className={`fixed top-0 left-0 right-0 z-[100] outline-none pointer-events-auto transition-all duration-300 ${mobileMenuOpen
-            ? "bg-background py-4 px-0 z-[120]"
-            : isScrolled
-              ? "bg-background/80 backdrop-blur-xl py-4 border-b border-white/5 shadow-[0_8px_30px_rgba(0,0,0,0.3)]"
-              : "bg-transparent py-8 border-b border-white/0"
+        className={`fixed top-0 left-0 right-0 z-[100] transition-all duration-500 hidden md:block ${isScrolled ? "py-4" : "py-10"
           }`}
       >
-        <div className="mx-auto max-w-7xl px-6 flex items-center justify-between">
-          {/* Logo only - removed the permanent back button */}
-          <Link
-            to="/"
-            onClick={() => setMobileMenuOpen(false)}
-            className="flex flex-col cursor-pointer group relative z-[60] pointer-events-auto"
-          >
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              className="relative"
-            >
-              <img
-                src={clientLogo}
-                alt="Mirasco Logo"
-                className="h-12 md:h-16 w-auto object-contain scale-[1.8] md:scale-[2.2] origin-left transition-transform duration-500"
-              />
-              <div className="absolute -bottom-2 left-0 w-0 h-[2px] bg-primary group-hover:w-full transition-all duration-700" />
-            </motion.div>
+        <div className="mx-auto max-w-7xl px-8 flex items-center justify-between">
+          <Link to="/" className="relative z-[110]">
+            <img src={clientLogo} alt="Mirasco" className="h-10 w-auto object-contain" />
           </Link>
 
-          <div className="hidden md:flex items-center gap-16 relative z-[60] pointer-events-auto">
-            {navLinks.map((link, i) => (
-              <motion.div
-                key={link.name}
-                initial={{ opacity: 0, y: -10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: i * 0.1 }}
-              >
-                <Link
-                  to={link.href}
-                  className={`font-body text-[10px] uppercase tracking-[0.3em] font-medium transition-all duration-500 ${isActive(link.href) ? "text-primary tracking-[0.4em] font-bold" : "text-white/60 hover:text-primary hover:tracking-[0.4em]"
-                    }`}
-                >
-                  {link.name}
-                </Link>
-              </motion.div>
-            ))}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              className="flex items-center gap-4"
-            >
-
+          <div className={`flex items-center gap-12 px-10 py-4 rounded-full transition-all duration-500 ${isScrolled ? "bg-white/5 backdrop-blur-2xl border border-white/10 shadow-2xl" : "bg-transparent"
+            }`}>
+            {navLinks.map((link) => (
               <Link
-                to="/book"
-                className="relative group overflow-hidden border border-primary/30 rounded-full px-10 py-3 font-body text-[10px] uppercase tracking-[0.3em] font-black text-primary hover:text-black transition-all duration-500 flex items-center justify-center whitespace-nowrap"
+                key={link.name}
+                to={link.href}
+                className={`font-body text-[10px] uppercase tracking-[0.3em] font-bold transition-colors ${isActive(link.href) ? "text-[#E8D5B5]" : "text-white/60 hover:text-white"
+                  }`}
               >
-                {/* Hover Fill Effect */}
-                <div className="absolute inset-0 bg-primary translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-in-out" />
-                <span className="relative z-10">Book Now</span>
+                {link.name}
               </Link>
-            </motion.div>
+            ))}
           </div>
 
-          <div className="flex items-center gap-4 md:hidden">
-
-            <button
-              className="relative z-[130] flex items-center justify-center rounded-full border border-white/20 bg-black/40 backdrop-blur-xl p-4 px-6 transition-all hover:bg-white/10 group active:scale-95"
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            >
-              <div className="text-white">
-                {mobileMenuOpen ? (
-                  <div className="flex items-center gap-2 text-primary">
-                    <ChevronLeft size={20} />
-                    <span className="font-body text-[10px] uppercase tracking-[0.2em] font-black">Back</span>
-                  </div>
-                ) : (
-                  <span className="font-body text-[10px] uppercase tracking-[0.4em] font-black text-primary">Menu</span>
-                )}
-              </div>
-            </button>
-          </div>
+          <Link
+            to="/book"
+            className="bg-[#E8D5B5] text-[#0D0D0D] px-8 py-3 rounded-full font-body text-[10px] uppercase tracking-[0.2em] font-black hover:scale-105 transition-transform"
+          >
+            Reserve Event
+          </Link>
         </div>
       </nav>
 
-      {/* Cinematic Fullscreen Mobile Menu */}
+
+
+      {/* Mobile Bottom-Docked Action Bar */}
+      <nav className="fixed bottom-6 left-6 right-6 z-[100] md:hidden">
+        <div className="bg-[#0D0D0D]/80 backdrop-blur-2xl border border-white/10 rounded-3xl p-3 flex items-center justify-between shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
+          <Link to="/" className={`p-4 rounded-2xl flex flex-col items-center gap-1 ${isActive('/') ? 'text-[#E8D5B5]' : 'text-white/40'}`}>
+            <Home size={20} />
+            <span className="text-[8px] uppercase tracking-widest font-bold">Home</span>
+          </Link>
+
+          <a href="https://wa.me/919999999999" className="p-4 rounded-2xl flex flex-col items-center gap-1 text-white/40">
+            <MessageSquare size={20} />
+            <span className="text-[8px] uppercase tracking-widest font-bold">WhatsApp</span>
+          </a>
+
+          <Link to="/book" className="bg-[#E8D5B5] text-[#0D0D0D] p-4 rounded-2xl flex flex-col items-center gap-1 shadow-lg">
+            <Calendar size={20} />
+            <span className="text-[8px] uppercase tracking-widest font-black">Book</span>
+          </Link>
+
+          <button
+            onClick={() => setMobileMenuOpen(true)}
+            className="p-4 rounded-2xl flex flex-col items-center gap-1 text-white/40"
+          >
+            <Menu size={20} />
+            <span className="text-[8px] uppercase tracking-widest font-bold">Menu</span>
+          </button>
+        </div>
+      </nav>
+
+      {/* Fullscreen Mobile Menu (Triggered by Bottom Bar) */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
-            initial={{ opacity: 0, clipPath: "circle(0% at 85% 5%)" }}
-            animate={{ opacity: 1, clipPath: "circle(150% at 85% 5%)" }}
-            exit={{ opacity: 0, clipPath: "circle(0% at 85% 5%)" }}
-            transition={{ duration: 1, ease: [0.76, 0, 0.24, 1] }}
-            className="fixed inset-0 z-[100] md:hidden bg-[#0A0203] flex flex-col"
+            initial={{ opacity: 0, y: "100%" }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: "100%" }}
+            transition={{ type: "spring", damping: 25, stiffness: 200 }}
+            className="fixed inset-0 z-[120] bg-[#0D0D0D] flex flex-col p-10 md:hidden"
           >
-            {/* Background Texture & Art */}
-            <div className="absolute inset-0 opacity-20 pointer-events-none">
-              <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?q=80&w=2070')] bg-cover bg-center mix-blend-overlay grayscale" />
-              <div className="absolute inset-0 bg-gradient-to-br from-black via-black/90 to-primary/10" />
+            <div className="flex justify-between items-center mb-20">
+              <img src={clientLogo} alt="Mirasco" className="h-8 w-auto" />
+              <button onClick={() => setMobileMenuOpen(false)} className="p-4 rounded-full bg-white/5 text-white">
+                <X size={24} />
+              </button>
             </div>
 
-            <div className="relative z-10 px-10 h-full flex flex-col justify-center pt-24">
-              <div className="space-y-4">
-                <p className="font-body text-[10px] uppercase tracking-[0.5em] text-primary mb-8 opacity-60">Experience Mirasco</p>
-
-                <div className="flex flex-col gap-4">
-                  {navLinks.map((link, i) => (
-                    <motion.div
-                      key={link.name}
-                      initial={{ opacity: 0, rotateX: -90, y: 50 }}
-                      animate={{ opacity: 1, rotateX: 0, y: 0 }}
-                      exit={{ opacity: 0, rotateX: -90, y: 50 }}
-                      transition={{ delay: 0.2 + i * 0.1, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-                      className="perspective-1000"
-                    >
-                      <Link
-                        to={link.href}
-                        onClick={() => setMobileMenuOpen(false)}
-                        className={`font-display text-5xl italic transition-all block
-                          ${isActive(link.href) ? "text-primary font-bold" : "text-white/80 hover:text-white font-light"}
-                        `}
-                      >
-                        {link.name}
-                      </Link>
-                    </motion.div>
-                  ))}
-                </div>
-
+            <div className="flex flex-col gap-8">
+              <p className="font-body text-[10px] uppercase tracking-[0.5em] text-[#E8D5B5] mb-4">Master Directory</p>
+              {navLinks.map((link, i) => (
                 <motion.div
-                  initial={{ opacity: 0, y: 30 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.8 }}
-                  className="pt-12"
+                  key={link.name}
+                  initial={{ opacity: 0, x: -20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: i * 0.1 }}
                 >
                   <Link
-                    to="/book"
+                    to={link.href}
                     onClick={() => setMobileMenuOpen(false)}
-                    className="group relative inline-flex items-center gap-4 text-primary"
+                    className="font-display text-5xl font-light italic text-white hover:text-[#E8D5B5] transition-colors"
                   >
-                    <span className="font-body text-xs uppercase tracking-[0.4em] font-black">Reserve Event</span>
-                    <div className="w-12 h-px bg-primary transition-all group-hover:w-20" />
+                    {link.name}
                   </Link>
                 </motion.div>
-              </div>
+              ))}
             </div>
 
-            {/* Decorative Sidebar Text */}
-            <div className="absolute left-8 bottom-24 origin-left -rotate-90 pointer-events-none">
-              <span className="font-body text-[8px] uppercase tracking-[1em] text-white/10 whitespace-nowrap">AUTHENTIC · LUXURY · KERALA</span>
+            <div className="mt-auto pt-20 border-t border-white/5 flex flex-col gap-4">
+              <div className="flex items-center gap-4 text-white/40">
+                <Phone size={16} />
+                <span className="font-body text-xs">+91 9999 999 999</span>
+              </div>
+              <p className="font-body text-[10px] uppercase tracking-[0.3em] text-[#E8D5B5]">Kerala · Dubai · London</p>
             </div>
-
-            {/* Mobile Menu Footer */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 1 }}
-              className="absolute bottom-10 left-10 right-10 flex justify-between items-end"
-            >
-              <div className="flex flex-col gap-1">
-                <span className="font-body text-[8px] uppercase tracking-[0.2em] text-primary">Reach us</span>
-                <span className="font-body text-[10px] text-white/40 italic">Inquiry@mirasco.in</span>
-              </div>
-              <div className="flex flex-col items-end gap-1">
-                <span className="font-body text-[8px] uppercase tracking-[0.2em] text-primary">Follow us</span>
-                <div className="flex gap-4 text-white/40 text-[10px]">
-                  <span>IG</span>
-                  <span>FB</span>
-                </div>
-              </div>
-            </motion.div>
           </motion.div>
         )}
       </AnimatePresence>

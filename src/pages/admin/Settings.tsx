@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useCallback } from 'react';
+import { useDropzone } from 'react-dropzone';
 import api from '../../lib/api';
 import { toast } from 'sonner';
-import { Globe, Search, X, Check, Loader2, Edit2 } from 'lucide-react';
+import { Globe, Search, X, Check, Loader2, Edit2, Video, UploadCloud, Link2, Trash2 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const countries = [
@@ -24,7 +25,10 @@ const countries = [
 ].sort((a, b) => a.name.localeCompare(b.name));
 
 export default function Settings() {
-  const [settings, setSettings] = useState({ whatsappNumber: '', whatsappCountryCode: '91', whatsappMessageTemplate: '' });
+  const [settings, setSettings] = useState({ whatsappNumber: '', whatsappCountryCode: '91', whatsappMessageTemplate: '', heroVideoUrl: '', heroVideoRotation: 0 as 0 | 90 | 180 | 270 });
+  const [videoUrlInput, setVideoUrlInput] = useState('');
+  const [videoUploadMode, setVideoUploadMode] = useState<'url' | 'upload'>('url');
+  const [uploadingVideo, setUploadingVideo] = useState(false);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
@@ -36,6 +40,7 @@ export default function Settings() {
       try {
         const res = await api.get('/settings');
         setSettings(res.data);
+        setVideoUrlInput(res.data.heroVideoUrl || '');
       } catch (error) {
         toast.error('Failed to load settings');
       } finally {
@@ -45,22 +50,44 @@ export default function Settings() {
     fetchSettings();
   }, []);
 
+  const onVideoDrop = useCallback(async (acceptedFiles: File[]) => {
+    if (acceptedFiles.length === 0) return;
+    const file = acceptedFiles[0];
+    setUploadingVideo(true);
+    const formData = new FormData();
+    formData.append('file', file);
+    try {
+      const res = await api.post('/media/upload', formData);
+      setVideoUrlInput(res.data.url);
+      setSettings(prev => ({ ...prev, heroVideoUrl: res.data.url }));
+      toast.success('Video uploaded! Click Save to apply.');
+    } catch {
+      toast.error('Video upload failed');
+    } finally {
+      setUploadingVideo(false);
+    }
+  }, []);
+
+  const { getRootProps: getVideoRootProps, getInputProps: getVideoInputProps, isDragActive: isVideoDragActive } = useDropzone({
+    onDrop: onVideoDrop,
+    accept: { 'video/*': ['.mp4', '.mov', '.webm'] },
+    maxFiles: 1,
+  });
+
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
     
-    // Validation
+    // Validation (only if number is provided)
     const cleanNumber = settings.whatsappNumber.replace(/\s/g, '');
-    if (!cleanNumber) {
-      setError('Phone number is required');
-      return;
-    }
-    if (!/^\d+$/.test(cleanNumber)) {
-      setError('Phone number must contain only digits');
-      return;
-    }
-    if (cleanNumber.length < 7 || cleanNumber.length > 15) {
-      setError('Phone number must be between 7 and 15 digits');
-      return;
+    if (cleanNumber) {
+      if (!/^\d+$/.test(cleanNumber)) {
+        setError('Phone number must contain only digits');
+        return;
+      }
+      if (cleanNumber.length < 7 || cleanNumber.length > 15) {
+        setError('Phone number must be between 7 and 15 digits');
+        return;
+      }
     }
 
     setError('');
@@ -147,6 +174,139 @@ export default function Settings() {
               />
               <p className="font-body text-[9px] text-black/90 dark:text-white/20 mt-3 italic uppercase tracking-[0.2em] px-1">Tip: This dialogue is presented to the client upon initiation.</p>
             </div>
+          </div>
+        </div>
+
+        {/* ── Landing Video Section ── */}
+        <div className="space-y-8 pt-8 border-t border-black/5 dark:border-white/5">
+          <div className="flex items-center space-x-4 border-b border-black/5 dark:border-white/5 pb-8">
+            <div className="p-3 bg-primary/10 rounded-2xl">
+              <Video className="text-primary" size={24} />
+            </div>
+            <div>
+              <h3 className="font-display text-xl font-bold text-black dark:text-white uppercase tracking-tight">Landing Video</h3>
+              <p className="font-body text-[10px] uppercase tracking-widest text-black/90 dark:text-white/20">Full-screen hero background reel</p>
+            </div>
+          </div>
+
+          {/* Mode Toggle */}
+          <div className="flex items-center gap-2 p-1 bg-black/5 dark:bg-white/5 rounded-xl w-fit">
+            {(['url', 'upload'] as const).map(mode => (
+              <button
+                key={mode}
+                type="button"
+                onClick={() => setVideoUploadMode(mode)}
+                className={`flex items-center gap-2 px-5 py-2.5 rounded-lg font-body text-[10px] uppercase tracking-widest font-black transition-all ${
+                  videoUploadMode === mode
+                    ? 'bg-primary text-black shadow'
+                    : 'text-black/90 dark:text-white/40 hover:text-black dark:hover:text-white'
+                }`}
+              >
+                {mode === 'url' ? <Link2 size={13} /> : <UploadCloud size={13} />}
+                {mode === 'url' ? 'Paste URL' : 'Upload File'}
+              </button>
+            ))}
+          </div>
+
+          {videoUploadMode === 'url' ? (
+            <div className="space-y-3">
+              <label className="font-body text-[10px] uppercase tracking-widest text-primary font-black ml-1">Video URL</label>
+              <div className="flex gap-3">
+                <input
+                  type="url"
+                  value={videoUrlInput}
+                  onChange={e => {
+                    setVideoUrlInput(e.target.value);
+                    setSettings(prev => ({ ...prev, heroVideoUrl: e.target.value }));
+                  }}
+                  placeholder="https://example.com/video.mp4"
+                  className="flex-1 bg-transparent dark:bg-black/40 border border-black/10 dark:border-white/10 rounded-xl p-4 text-black dark:text-white focus:border-primary/50 transition-all outline-none font-body text-sm"
+                />
+                {videoUrlInput && (
+                  <button
+                    type="button"
+                    onClick={() => { setVideoUrlInput(''); setSettings(prev => ({ ...prev, heroVideoUrl: '' })); }}
+                    className="p-4 text-red-400 hover:text-red-300 border border-red-500/20 rounded-xl transition-colors"
+                  >
+                    <Trash2 size={16} />
+                  </button>
+                )}
+              </div>
+            </div>
+          ) : (
+            <div
+              {...getVideoRootProps()}
+              className={`relative overflow-hidden border border-dashed rounded-[1.5rem] p-12 text-center cursor-pointer transition-all duration-500 ${
+                isVideoDragActive
+                  ? 'border-primary bg-primary/10'
+                  : 'border-black/10 dark:border-white/10 hover:border-primary/40 bg-white shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:bg-white/5 dark:shadow-none'
+              } ${uploadingVideo ? 'pointer-events-none opacity-50' : ''}`}
+            >
+              <input {...getVideoInputProps()} />
+              <div className="mx-auto w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mb-6">
+                {uploadingVideo ? <Loader2 className="animate-spin text-primary" size={28} /> : <UploadCloud className={isVideoDragActive ? 'text-primary' : 'text-black/90 dark:text-white/20'} size={28} />}
+              </div>
+              <p className="font-display text-xl font-bold text-black dark:text-white uppercase tracking-tight mb-2">
+                {uploadingVideo ? 'Uploading...' : isVideoDragActive ? 'Drop to Ingest' : 'Upload Hero Video'}
+              </p>
+              <p className="font-body text-[10px] uppercase tracking-widest text-black/90 dark:text-white/20">MP4, MOV, WEBM supported</p>
+            </div>
+          )}
+
+          {/* Live Preview */}
+          {(settings.heroVideoUrl || videoUrlInput) && (
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="rounded-[1.5rem] overflow-hidden border border-black/5 dark:border-white/5 bg-black relative"
+            >
+              <div className="absolute top-4 left-4 z-10 px-3 py-1 bg-primary text-black font-body text-[9px] uppercase tracking-widest font-black rounded-full">
+                Live Preview
+              </div>
+              <div className="w-full flex items-center justify-center" style={{ minHeight: '200px' }}>
+                <video
+                  key={(settings.heroVideoUrl || videoUrlInput) + settings.heroVideoRotation}
+                  src={settings.heroVideoUrl || videoUrlInput}
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  className="max-h-[280px] object-cover transition-all duration-500"
+                  style={{
+                    transform: `rotate(${settings.heroVideoRotation}deg)`,
+                    width: (settings.heroVideoRotation === 90 || settings.heroVideoRotation === 270) ? '160px' : '100%',
+                  }}
+                />
+              </div>
+            </motion.div>
+          )}
+
+          {/* Rotation Selector */}
+          <div className="space-y-3">
+            <label className="font-body text-[10px] uppercase tracking-widest text-primary font-black ml-1">Video Rotation</label>
+            <div className="flex items-center gap-3 flex-wrap">
+              {([0, 90, 180, 270] as const).map((deg) => (
+                <button
+                  key={deg}
+                  type="button"
+                  onClick={() => setSettings(prev => ({ ...prev, heroVideoRotation: deg }))}
+                  className={`flex flex-col items-center gap-2 px-5 py-3 rounded-xl border font-body text-[10px] uppercase tracking-widest font-black transition-all ${
+                    settings.heroVideoRotation === deg
+                      ? 'bg-primary text-black border-primary shadow'
+                      : 'text-black/60 dark:text-white/40 border-black/10 dark:border-white/10 hover:border-primary/40'
+                  }`}
+                >
+                  <span
+                    className="text-lg leading-none"
+                    style={{ display: 'inline-block', transform: `rotate(${deg}deg)`, transition: 'transform 0.3s' }}
+                  >
+                    ▶
+                  </span>
+                  {deg}°
+                </button>
+              ))}
+            </div>
+            <p className="font-body text-[9px] text-black/40 dark:text-white/20 italic uppercase tracking-widest px-1">Use this if your video appears sideways or upside down.</p>
           </div>
         </div>
 

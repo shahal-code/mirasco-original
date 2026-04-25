@@ -33,10 +33,10 @@ const ServicesSection = () => {
         const response = await api.get('/services');
         if (response.data && response.data.length > 0) {
           const mappedServices = response.data.map((s: any) => ({
-            image: s.image.url,
-            title: s.title,
-            desc: s.description,
-            tag: s.tag
+            image: s.image?.url || defaultServices[0].image,
+            title: s.title || "Elite Service",
+            desc: s.description || "",
+            tag: s.tag || "Experience"
           }));
           setServices(mappedServices);
         }

@@ -5,6 +5,8 @@ export interface Settings {
   whatsappNumber: string;
   whatsappCountryCode: string;
   whatsappMessageTemplate: string;
+  heroVideoUrl: string;
+  heroVideoRotation: 0 | 90 | 180 | 270;
 }
 
 export const useSettings = () => {

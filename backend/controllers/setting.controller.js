@@ -15,7 +15,7 @@ export const getSettings = async (req, res) => {
 
 export const updateSettings = async (req, res) => {
   try {
-    const { whatsappNumber, whatsappCountryCode, whatsappMessageTemplate } = req.body;
+    const { whatsappNumber, whatsappCountryCode, whatsappMessageTemplate, heroVideoUrl, heroVideoRotation } = req.body;
     
     // Validation
     if (whatsappNumber && !/^\d+$/.test(whatsappNumber.replace(/\s/g, ''))) {
@@ -34,6 +34,8 @@ export const updateSettings = async (req, res) => {
     settings.whatsappNumber = whatsappNumber !== undefined ? whatsappNumber : settings.whatsappNumber;
     settings.whatsappCountryCode = whatsappCountryCode !== undefined ? whatsappCountryCode : settings.whatsappCountryCode;
     settings.whatsappMessageTemplate = whatsappMessageTemplate !== undefined ? whatsappMessageTemplate : settings.whatsappMessageTemplate;
+    settings.heroVideoUrl = heroVideoUrl !== undefined ? heroVideoUrl : settings.heroVideoUrl;
+    settings.heroVideoRotation = heroVideoRotation !== undefined ? heroVideoRotation : settings.heroVideoRotation;
 
     const updatedSettings = await settings.save();
     res.json(updatedSettings);

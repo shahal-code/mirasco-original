@@ -1,93 +1,134 @@
 import { motion } from "framer-motion";
-import { useState, useEffect } from "react";
-import api from "../lib/api";
+import { Film, Trophy, Sparkles, ArrowRight } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const AboutSection = () => {
-  const [headline, setHeadline] = useState("Mastering the Cinematic Stage.");
-  const [description, setDescription] = useState("At Mirasco Events, we define the intersection of world-class architecture and advanced production.");
+  const features = [
+    {
+      icon: <Film className="w-6 h-6" />,
+      title: "Directorial Vision",
+      desc: "We treat every event like a cinematic production, focusing on lighting, sound, and narrative flow."
+    },
+    {
+      icon: <Sparkles className="w-6 h-6" />,
+      title: "Artisan Hospitality",
+      desc: "Our catering is a performance of flavors, rooted in Kerala's heritage and elevated for the modern palate."
+    },
+    {
+      icon: <Trophy className="w-6 h-6" />,
+      title: "Elite Production",
+      desc: "From architectural stage design to immersive sound systems, we build the worlds where memories happen."
+    }
+  ];
 
-  useEffect(() => {
-    const fetchAbout = async () => {
-      try {
-        const response = await api.get('/content/about');
-        const headlineItem = response.data.find((item: any) => item.key === 'about_headline');
-        const descItem = response.data.find((item: any) => item.key === 'about_description');
-        if (headlineItem) setHeadline(headlineItem.value);
-        if (descItem) setDescription(descItem.value);
-      } catch (error) {
-        console.error("Failed to load about content:", error);
-      }
-    };
-    fetchAbout();
-  }, []);
   return (
-    <section id="about" className="relative bg-background py-24 md:py-40 overflow-hidden">
-      <div className="mx-auto max-w-7xl px-6">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-16 md:gap-24 items-center">
-          {/* Left Side: Images/Creative elements */}
-          <div className="relative">
+    <section id="about" className="relative bg-[#0D0D0D] py-24 md:py-40 overflow-hidden border-t border-white/5">
+      
+      <div className="mx-auto max-w-7xl px-6 relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-24 items-start mb-32">
+          
+          {/* Content Left */}
+          <div className="flex flex-col pt-12">
             <motion.div
-              className="relative aspect-square overflow-hidden rounded-3xl border border-primary/20 shadow-2xl"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
             >
-              <img
-                src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?q=80&w=2070&auto=format&fit=crop"
-                alt="Luxury event layout"
-                className="h-full w-full object-cover grayscale-[0.5] hover:grayscale-0 transition-all duration-1000"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-80" />
-            </motion.div>
-
-            {/* Small floating detail image/info */}
-            <motion.div
-              className="absolute -bottom-10 -right-6 md:-right-12 glass-panel p-6 rounded-2xl border border-primary/30 max-w-[200px] hidden sm:block"
-            >
-              <p className="font-display text-4xl font-bold text-primary mb-1">12+</p>
-              <p className="font-body text-[10px] uppercase tracking-widest text-muted-foreground">Years of Award-Winning event management</p>
-            </motion.div>
-          </div>
-
-          {/* Right Side: Content */}
-          <div className="flex flex-col gap-10">
-            <motion.div
-            >
-              <p className="font-body text-xs uppercase tracking-[0.5em] text-primary mb-8 font-bold">The Mirasco Legacy</p>
-              <h2 className="font-display text-5xl md:text-9xl font-light italic leading-[0.9] text-foreground mb-10 tracking-tighter">
-                {headline.split(' ').map((word, i) => (
-                  word.toLowerCase() === 'cinematic'
-                    ? <span key={i} className="text-gradient-gold block font-bold not-italic font-display">{word} </span>
-                    : <span key={i}>{word} </span>
-                ))}
+              <span className="font-body text-[10px] uppercase tracking-[0.6em] text-[#E8D5B5] mb-8 block font-black">The Mirasco Narrative</span>
+              <h2 className="font-display text-5xl md:text-8xl font-light italic leading-[0.95] text-white mb-12 tracking-tighter">
+                Directing the <br /> 
+                <span className="text-[#E8D5B5] not-italic font-bold">Extraordinary.</span>
               </h2>
             </motion.div>
 
             <motion.p
-              className="font-body text-xl text-muted-foreground leading-relaxed md:text-2xl italic opacity-80"
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.2 }}
+              className="font-body text-xl md:text-2xl text-white/60 leading-relaxed italic mb-16 border-l border-[#E8D5B5]/30 pl-8"
             >
-              "{description}"
+              "Born from a vision to elevate events into masterpieces, Mirasco is where cinematic design meets elite hospitality."
             </motion.p>
 
             <motion.div
-              className="flex flex-col gap-6"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.4 }}
+              className="space-y-8"
             >
-              <div className="flex items-start gap-4">
-                <div className="h-px w-8 bg-primary mt-3" />
-                <p className="font-body text-sm text-foreground/80">From massive stadium-level stage architecture to intimate, acoustically perfect wedding celebrations, we orchestrate every technical detail with surgical precision.</p>
-              </div>
-              <div className="flex items-start gap-4">
-                <div className="h-px w-8 bg-primary mt-3" />
-                <p className="font-body text-sm text-foreground/80">Our mission is simple: to push the boundaries of technical production and create experiences that leave an indelible mark on the soul.</p>
-              </div>
+              <p className="font-body text-base md:text-lg text-white/40 max-w-xl leading-relaxed font-light">
+                For over a decade, we have been the silent architects behind the region's most prestigious gatherings. Our journey is defined by a relentless pursuit of cinematic perfection.
+              </p>
+              
+              <Link to="/contact" className="inline-flex items-center gap-4 text-[#E8D5B5] font-body text-[10px] uppercase tracking-[0.4em] font-black group pt-4">
+                The Heritage <ArrowRight size={14} className="group-hover:translate-x-2 transition-transform" />
+              </Link>
             </motion.div>
+          </div>
 
-            <motion.button
-              whileHover={{ scale: 1.02 }}
-              className="mt-8 border border-primary/30 rounded-full px-10 py-4 font-body text-xs uppercase tracking-widest text-primary hover:bg-primary/5 transition-all self-start"
-            >
-              Our Story
-            </motion.button>
+          {/* Cinematic Gallery Right */}
+          <div className="relative">
+             <motion.div
+               initial={{ opacity: 0, scale: 1.1 }}
+               whileInView={{ opacity: 1, scale: 1 }}
+               viewport={{ once: true }}
+               transition={{ duration: 2 }}
+               className="relative aspect-[4/5] overflow-hidden rounded-sm grayscale-[0.5] hover:grayscale-0 transition-all duration-1000"
+             >
+                <img 
+                  src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?q=80&w=2070" 
+                  alt="Mirasco Production" 
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0D0D0D] via-transparent to-transparent opacity-60" />
+             </motion.div>
+             
+             {/* Floating Info Card */}
+             <motion.div
+               initial={{ opacity: 0, x: 50 }}
+               whileInView={{ opacity: 1, x: 0 }}
+               viewport={{ once: true }}
+               transition={{ delay: 1 }}
+               className="absolute -bottom-10 -left-10 bg-[#1A1A1A] p-8 border border-white/5 shadow-2xl max-w-[280px]"
+             >
+                <p className="font-display text-4xl font-bold text-[#E8D5B5] mb-2">Since 2014</p>
+                <p className="font-body text-[10px] uppercase tracking-[0.3em] text-white/40 font-bold leading-tight">
+                  Kerala's premier cinematic event production house.
+                </p>
+             </motion.div>
           </div>
         </div>
+
+        {/* Cinematic Features Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mt-40">
+           {features.map((item, i) => (
+             <motion.div
+               key={i}
+               initial={{ opacity: 0, y: 30 }}
+               whileInView={{ opacity: 1, y: 0 }}
+               viewport={{ once: true }}
+               transition={{ delay: i * 0.2 }}
+               className="group p-8 border-l border-white/5 hover:border-[#E8D5B5]/30 transition-all"
+             >
+                <div className="text-[#E8D5B5] mb-8 opacity-40 group-hover:opacity-100 transition-opacity">
+                  {item.icon}
+                </div>
+                <h3 className="font-display text-2xl font-bold text-white mb-4 italic uppercase tracking-tighter">
+                  {item.title}
+                </h3>
+                <p className="font-body text-sm text-white/40 leading-relaxed font-light">
+                  {item.desc}
+                </p>
+             </motion.div>
+           ))}
+        </div>
       </div>
+
+      {/* Decorative vertical lines */}
+      <div className="absolute left-[10%] top-0 w-px h-full bg-white/[0.03] pointer-events-none" />
+      <div className="absolute left-[20%] top-0 w-px h-full bg-white/[0.03] pointer-events-none" />
     </section>
   );
 };

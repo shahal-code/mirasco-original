@@ -40,7 +40,7 @@ const Testimonials = () => {
   return (
     <section className="relative bg-background py-24 md:py-48 overflow-hidden border-t border-primary/5">
       <div className="absolute inset-0 bg-radial-gold opacity-5" />
-      
+
       <div className="mx-auto max-w-7xl px-6">
         <div className="mb-20 text-center">
           <motion.p
@@ -62,7 +62,7 @@ const Testimonials = () => {
               className="glass-panel relative p-10 md:p-14 rounded-[2.5rem] border border-primary/10 shadow-2xl bg-black/20 flex flex-col justify-between group"
             >
               <Quote className="absolute top-10 right-10 text-primary/10 group-hover:text-primary/20 transition-colors" size={80} strokeWidth={1} />
-              
+
               <div className="relative z-10">
                 <p className="font-body text-xl text-muted-foreground leading-relaxed mb-12 italic opacity-80 group-hover:opacity-100 transition-opacity">
                   "{t.quote}"

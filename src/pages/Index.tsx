@@ -10,6 +10,7 @@ import ProductionSection from "@/components/ProductionSection";
 import Testimonials from "@/components/Testimonials";
 import SocialFeed from "@/components/SocialFeed";
 import ContactSection from "@/components/ContactSection";
+import PhilosophySection from "@/components/PhilosophySection";
 import MainLayout from "@/layouts/MainLayout";
 
 const Index = () => {
@@ -51,6 +52,9 @@ const Index = () => {
 
         {/* Event Portfolio / Stage Gallery */}
         <WorksShowcase />
+
+        {/* Philosophy & Trust Section */}
+        <PhilosophySection />
 
         {/* Final Action / Inquiry */}
         <ContactSection />

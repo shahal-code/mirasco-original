@@ -4,7 +4,7 @@ import { Instagram, Facebook, Twitter, Youtube, Mail, Phone, MapPin } from "luci
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
-  
+
   const navLinks = [
     { name: "Home", href: "/" },
     { name: "Stages", href: "/stages" },
@@ -22,44 +22,47 @@ const Footer = () => {
   ];
 
   return (
-    <footer className="relative bg-background border-t border-primary/10 pt-20 pb-10 overflow-hidden">
-      <div className="absolute inset-0 bg-radial-gold opacity-5" />
-      
+    <footer className="relative bg-[#0D0D0D] border-t border-white/5 pt-24 pb-12 overflow-hidden">
+      {/* Decorative Brand Watermark */}
+      <div className="absolute bottom-0 left-0 w-full opacity-[0.01] pointer-events-none select-none z-0">
+        <p className="font-display text-[20vw] font-black text-center uppercase tracking-tighter leading-none translate-y-1/2">MIRASCO</p>
+      </div>
+
       <div className="relative z-10 mx-auto max-w-7xl px-6">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-20">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-16 mb-24">
           {/* Brand Column */}
-          <div className="flex flex-col gap-6">
+          <div className="flex flex-col gap-8">
             <div className="flex flex-col">
-              <span className="font-display text-2xl font-bold tracking-tighter text-white">MIRASCO</span>
-              <span className="font-body text-[8px] uppercase tracking-[0.4em] text-primary">Events & Experiences</span>
+              <span className="font-display text-3xl font-bold tracking-tighter text-white">MIRASCO</span>
+              <span className="font-body text-[8px] uppercase tracking-[0.5em] text-[#E8D5B5] font-black">Events & Experiences</span>
             </div>
-            <p className="font-body text-sm text-muted-foreground leading-relaxed">
-              Based in Kozichena, Kerala, we craft luxury event experiences across the globe. From grand stage architecture to elite sound and lighting productions.
+            <p className="font-body text-sm text-white/40 leading-relaxed font-light italic">
+              "We don't just manage events; we direct masterpieces of hospitality and design. Based in Kerala, operating globally."
             </p>
-            <div className="flex gap-4">
+            <div className="flex gap-6">
               {socials.map((s, i) => (
                 <motion.a
                   key={i}
                   href={s.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  whileHover={{ y: -5, color: "var(--primary)" }}
-                  className="text-muted-foreground transition-colors"
+                  whileHover={{ y: -3, color: "#E8D5B5" }}
+                  className="text-white/30 transition-colors"
                   aria-label={s.name}
                 >
-                  <s.icon size={20} />
+                  <s.icon size={18} />
                 </motion.a>
               ))}
             </div>
           </div>
 
           {/* Quick Links */}
-          <div className="flex flex-col gap-6">
-            <h4 className="font-display text-xl font-bold text-white">Quick Links</h4>
-            <ul className="flex flex-col gap-4">
+          <div className="flex flex-col gap-8">
+            <h4 className="font-body text-[10px] uppercase tracking-[0.4em] text-[#E8D5B5] font-black">Navigation</h4>
+            <ul className="flex flex-col gap-5">
               {navLinks.map((link) => (
                 <li key={link.name}>
-                  <Link to={link.href} className="font-body text-sm text-muted-foreground hover:text-primary transition-colors">
+                  <Link to={link.href} className="font-body text-xs text-white/40 hover:text-white transition-colors uppercase tracking-widest">
                     {link.name}
                   </Link>
                 </li>
@@ -68,41 +71,45 @@ const Footer = () => {
           </div>
 
           {/* Contact Info */}
-          <div className="flex flex-col gap-6 text-left">
-            <h4 className="font-display text-xl font-bold text-white">Contact Us</h4>
-            <div className="flex flex-col gap-4">
-              <div className="flex items-start gap-3">
-                <MapPin size={18} className="text-primary mt-1 shrink-0" />
-                <p className="font-body text-sm text-muted-foreground">Kozichena, Kerala<br />India</p>
+          <div className="flex flex-col gap-8">
+            <h4 className="font-body text-[10px] uppercase tracking-[0.4em] text-[#E8D5B5] font-black">Studio</h4>
+            <div className="flex flex-col gap-6">
+              <div className="flex items-start gap-4">
+                <MapPin size={16} className="text-[#E8D5B5] mt-0.5 shrink-0" />
+                <p className="font-body text-xs text-white/40 leading-relaxed tracking-wide">
+                  Kozichena, Kerala<br />India · 676508
+                </p>
               </div>
-              <div className="flex items-center gap-3">
-                <Phone size={18} className="text-primary shrink-0" />
-                <p className="font-body text-sm text-muted-foreground">+91 98XXX XXXXX</p>
+              <div className="flex items-center gap-4">
+                <Phone size={16} className="text-[#E8D5B5] shrink-0" />
+                <p className="font-body text-xs text-white/40 tracking-widest">+91 98XXX XXXXX</p>
               </div>
-              <div className="flex items-center gap-3">
-                <Mail size={18} className="text-primary shrink-0" />
-                <p className="font-body text-sm text-muted-foreground">info@mirascoevents.com</p>
+              <div className="flex items-center gap-4">
+                <Mail size={16} className="text-[#E8D5B5] shrink-0" />
+                <p className="font-body text-xs text-white/40 tracking-widest italic">info@mirascoevents.com</p>
               </div>
             </div>
           </div>
 
           {/* Newsletter / Inquiry */}
-          <div className="flex flex-col gap-6">
-            <h4 className="font-display text-xl font-bold text-white">Inquiries</h4>
-            <p className="font-body text-sm text-muted-foreground">Ready to start planning your next extraordinary event?</p>
-            <button className="glass-panel border-primary/30 rounded-full px-8 py-3 font-body text-[10px] uppercase tracking-widest text-primary hover:glow-gold transition-all self-start">
-              Get an Estimate
-            </button>
+          <div className="flex flex-col gap-8">
+            <h4 className="font-body text-[10px] uppercase tracking-[0.4em] text-[#E8D5B5] font-black">Direct Access</h4>
+            <p className="font-body text-xs text-white/40 leading-relaxed font-light italic">
+              Ready to begin your cinematic journey with us?
+            </p>
+            <Link to="/book" className="inline-flex items-center justify-center bg-white/5 border border-white/10 rounded-sm px-8 py-4 font-body text-[10px] uppercase tracking-[0.3em] text-[#E8D5B5] hover:bg-white hover:text-black transition-all font-black">
+              Book a Session
+            </Link>
           </div>
         </div>
 
-        <div className="flex flex-col md:flex-row justify-between items-center pt-8 border-t border-primary/5 gap-4">
-          <p className="font-body text-[10px] uppercase tracking-widest text-muted-foreground text-center md:text-left">
-            © {currentYear} Mirasco Events & Catering. All rights reserved.
+        <div className="flex flex-col md:flex-row justify-between items-center pt-12 border-t border-white/5 gap-6">
+          <p className="font-body text-[9px] uppercase tracking-[0.3em] text-white/20 text-center md:text-left">
+            © {currentYear} Mirasco Events & Catering · Directed by Excellence
           </p>
-          <div className="flex gap-8">
-            <a href="#" className="font-body text-[10px] uppercase tracking-widest text-muted-foreground hover:text-primary">Privacy Policy</a>
-            <a href="#" className="font-body text-[10px] uppercase tracking-widest text-muted-foreground hover:text-primary">Terms of Service</a>
+          <div className="flex gap-10">
+            <a href="#" className="font-body text-[9px] uppercase tracking-[0.3em] text-white/20 hover:text-white">Privacy</a>
+            <a href="#" className="font-body text-[9px] uppercase tracking-[0.3em] text-white/20 hover:text-white">Terms</a>
           </div>
         </div>
       </div>
