@@ -110,12 +110,10 @@ export default function AdminLayout() {
     { name: 'Home Content', path: '/admin/home', icon: LayoutDashboard },
     { name: 'About Section', path: '/admin/about', icon: User },
     { name: 'Technical Section', path: '/admin/production', icon: Zap },
+    { name: 'Stages Works', path: '/admin/stages', icon: LayoutDashboard },
     { name: 'Services', path: '/admin/services', icon: ImageIcon },
     { name: 'Testimonials', path: '/admin/testimonials', icon: Grid },
     { name: 'Social Reels', path: '/admin/reels', icon: ImageIcon },
-    { name: 'Events', path: '/admin/events', icon: Calendar },
-    { name: 'Media Upload', path: '/admin/media', icon: ImageIcon },
-    { name: 'Showcase Control', path: '/admin/showcase', icon: Grid },
     { name: 'Bookings', path: '/admin/bookings', icon: Grid },
     { name: 'Settings', path: '/admin/settings', icon: Settings },
   ];
@@ -123,7 +121,7 @@ export default function AdminLayout() {
   const primaryMobileItems = [
     { name: 'Dashboard', path: '/admin/dashboard', icon: LayoutDashboard },
     { name: 'Bookings', path: '/admin/bookings', icon: Grid },
-    { name: 'Events', path: '/admin/events', icon: Calendar },
+    { name: 'Stages', path: '/admin/stages', icon: LayoutDashboard },
     { name: 'Services', path: '/admin/services', icon: ImageIcon },
   ];
 
