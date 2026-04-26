@@ -70,6 +70,7 @@ const App = () => (
                 <Route path="home" element={<ManageHome />} />
                 <Route path="about" element={<ManageAbout />} />
                 <Route path="production" element={<ManageProduction />} />
+                <Route path="stages" element={<ManageStages />} />
                 <Route path="services" element={<ManageServices />} />
                 <Route path="testimonials" element={<ManageTestimonials />} />
                 <Route path="reels" element={<ManageReels />} />
