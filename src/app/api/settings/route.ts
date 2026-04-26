@@ -74,3 +74,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ message: "Server error" }, { status: 500 });
   }
 }
+
+export async function PUT(request: Request) {
+  return POST(request);
+}
