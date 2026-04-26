@@ -82,6 +82,8 @@ const HeroSection = () => {
           muted
           loop
           playsInline
+          preload="auto"
+          poster={videoSrc.replace(/\.mp4$/i, '.jpg')}
           className="absolute inset-0 w-full h-full object-cover opacity-80"
           style={{
             objectFit: 'cover',
