@@ -109,6 +109,7 @@ export default function AdminLayout() {
     { name: 'Dashboard', path: '/admin/dashboard', icon: LayoutDashboard },
     { name: 'Home Content', path: '/admin/home', icon: LayoutDashboard },
     { name: 'About Section', path: '/admin/about', icon: User },
+    { name: 'Technical Section', path: '/admin/production', icon: Zap },
     { name: 'Services', path: '/admin/services', icon: ImageIcon },
     { name: 'Testimonials', path: '/admin/testimonials', icon: Grid },
     { name: 'Social Reels', path: '/admin/reels', icon: ImageIcon },

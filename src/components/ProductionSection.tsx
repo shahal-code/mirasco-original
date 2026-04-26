@@ -4,50 +4,47 @@ import { Mic2, Sparkles, Zap, Flame } from "lucide-react";
 import { useState, useEffect } from "react";
 import api from "../lib/api";
 
-const features = [
-  {
-    icon: Flame,
-    title: "Grand Pyrotechnics",
-    desc: "Spectacular firework displays and aerial narratives that transform the sky into a masterpiece."
-  },
-  {
-    icon: Zap,
-    title: "Intelligent Lighting",
-    desc: "Luminous architecture and laser designs that sync perfectly with the rhythm of your celebration."
-  },
-  {
-    icon: Sparkles,
-    title: "Atmospheric Magic",
-    desc: "Creating breathtaking moments with cold fire pyrotechnics, CO2 jets, and professional stage fog."
-  },
-  {
-    icon: Mic2,
-    title: "Spectacle Sync",
-    desc: "Flawless synchronization between intelligent lighting, pyrotechnics, and concert-level audio."
-  }
-];
-
 const ProductionSection = () => {
-  const [headline, setHeadline] = useState("The Art of Light & Fireworks");
+   const [headline, setHeadline] = useState("The Art of Light & Fireworks");
   const [description, setDescription] = useState("Transforming the night sky into a cinematic masterpiece through intelligent light design and breathtaking pyrotechnics.");
   const [image, setImage] = useState("https://images.unsplash.com/photo-1492684223066-81342ee5ff30?q=80&w=2070&auto=format&fit=crop");
+  const [featuresData, setFeaturesData] = useState([
+    { title: 'Grand Pyrotechnics', description: 'Spectacular firework displays and aerial narratives that transform the sky into a masterpiece.', icon: 'fire' },
+    { title: 'Intelligent Lighting', description: 'Luminous architecture and laser designs that sync perfectly with the rhythm of your celebration.', icon: 'light' },
+    { title: 'Atmospheric Magic', description: 'Creating breathtaking moments with cold fire pyrotechnics, CO2 jets, and professional stage fog.', icon: 'sfx' },
+    { title: 'Spectacle Sync', description: 'Flawless synchronization between intelligent lighting, pyrotechnics, and concert-level audio.', icon: 'sync' }
+  ]);
+
+  const getIcon = (type: string) => {
+    switch(type) {
+      case 'fire': return <Flame size={36} strokeWidth={1} />;
+      case 'light': return <Zap size={36} strokeWidth={1} />;
+      case 'sfx': return <Sparkles size={36} strokeWidth={1} />;
+      case 'sync': return <Mic2 size={36} strokeWidth={1} />;
+      default: return <Zap size={36} strokeWidth={1} />;
+    }
+  };
 
   useEffect(() => {
     const fetchProduction = async () => {
       try {
-        const response = await api.get('/content/production');
+        const response = await api.get('/content');
         const headlineItem = response.data.find((item: any) => item.key === 'production_headline');
         const descItem = response.data.find((item: any) => item.key === 'production_description');
         const imageItem = response.data.find((item: any) => item.key === 'production_main_image');
+        const featuresItem = response.data.find((item: any) => item.key === 'production_features');
+        
         if (headlineItem) setHeadline(headlineItem.value);
         if (descItem) setDescription(descItem.value);
         if (imageItem) setImage(imageItem.value);
+        if (featuresItem) setFeaturesData(featuresItem.value);
       } catch (error) {
         console.error("Failed to load production content:", error);
       }
     };
     fetchProduction();
   }, []);
+  
   return (
     <section className="relative bg-black py-24 md:py-48 overflow-hidden text-white">
       <div className="absolute inset-0 bg-radial-gold opacity-10" />
@@ -100,19 +97,19 @@ const ProductionSection = () => {
             </motion.div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
-              {features.map((item, i) => (
+              {featuresData.map((item: any, i: number) => (
                 <motion.div
                   key={i}
                   className="bg-white/5 p-8 rounded-2xl border border-white/5 hover:bg-white/10 transition-all group"
                 >
                   <div className="mb-6 text-primary group-hover:scale-110 transition-transform duration-500">
-                    <item.icon size={36} strokeWidth={1} />
+                    {getIcon(item.icon)}
                   </div>
                   <h3 className="font-display text-xl font-bold mb-3 tracking-tight uppercase">
                     {item.title}
                   </h3>
                   <p className="font-body text-sm text-white/40 leading-relaxed">
-                    {item.desc}
+                    {item.description}
                   </p>
                 </motion.div>
               ))}
