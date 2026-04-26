@@ -100,12 +100,12 @@ const HeroSection = () => {
             </div>
 
             <h1 className="font-display text-6xl md:text-9xl font-light italic leading-none text-white tracking-tighter">
-              Cinematic <br /> 
-              <span className="font-bold not-italic text-[#E8D5B5]">Experiences.</span>
+              {settings?.heroTitle || "Cinematic"} <br /> 
+              <span className="font-bold not-italic text-[#E8D5B5]">{settings?.heroSubtitle || "Experiences."}</span>
             </h1>
 
             <p className="font-body text-sm md:text-xl text-white/60 max-w-2xl mx-auto leading-relaxed font-light italic">
-              "We don't just manage premium catering and events; we direct masterpieces of hospitality and bespoke design."
+              {settings?.heroDescription || "\"We don't just manage premium catering and events; we direct masterpieces of hospitality and bespoke design.\""}
             </p>
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-8 pt-8">
