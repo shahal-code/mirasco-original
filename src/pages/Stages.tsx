@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 import MainLayout from "@/layouts/MainLayout";
 import { ArrowUpRight, Loader2 } from "lucide-react";
 import api from "@/lib/api";
@@ -16,9 +17,9 @@ const Stages = () => {
       try {
         const { data } = await api.get('/content');
         data.forEach((item: any) => {
-          if (item.key === 'stages_headline') setHeadline(item.value);
-          if (item.key === 'stages_description') setDescription(item.value);
-          if (item.key === 'stages_hero_image') setHeroImage(item.value);
+          if (item.key === 'stages_headline') setHeadline(item.value || 'Cinematic Stages');
+          if (item.key === 'stages_description') setDescription(item.value || 'Stage Architecture & Design');
+          if (item.key === 'stages_hero_image') setHeroImage(item.value || 'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?q=80&w=2070');
           if (item.key === 'stages_gallery') {
             try {
               setGallery(JSON.parse(item.value));
@@ -46,9 +47,9 @@ const Stages = () => {
 
   return (
     <MainLayout>
-      <div className="bg-[#1A0406] text-white min-h-screen overflow-hidden selection:bg-primary/20 selection:text-primary">
+      <div className="bg-black text-white min-h-screen overflow-hidden selection:bg-primary/20 selection:text-primary">
 
-        {/* --- RESTORED ORIGINAL HERO SECTION (FULL WIDTH) --- */}
+        {/* --- RESTORED ORIGINAL HERO SECTION (FULL WIDTH - BLACK THEME) --- */}
         <section className="relative h-[60vh] flex items-center justify-center overflow-hidden">
           <motion.div
             initial={{ scale: 1.1 }}
@@ -64,8 +65,9 @@ const Stages = () => {
             />
           </motion.div>
           
-          {/* Original Dark Red Gradient */}
-          <div className="absolute inset-0 bg-gradient-to-t from-[#1A0406] via-transparent to-transparent z-10" />
+          {/* Black Vignette Gradient */}
+          <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent z-10" />
+          <div className="absolute inset-0 bg-black/40 z-5" />
 
           <div className="relative z-20 text-center px-6">
             <motion.div
@@ -73,10 +75,10 @@ const Stages = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1 }}
             >
-              <p className="font-body text-xs uppercase tracking-[0.5em] text-[#D4af37] mb-6">{description}</p>
+              <p className="font-body text-xs uppercase tracking-[0.5em] text-primary mb-6 font-bold">{description}</p>
               <h1 className="font-display text-5xl md:text-8xl font-light italic leading-tight">
-                {headline.split(' ').map((word, i) => (
-                  <span key={i} className={i === 1 ? "text-[#D4af37] font-bold not-italic" : ""}>
+                {(headline || "").split(' ').map((word, i) => (
+                  <span key={i} className={i === 1 ? "text-primary font-bold not-italic" : ""}>
                     {word}{' '}
                   </span>
                 ))}
@@ -85,8 +87,8 @@ const Stages = () => {
           </div>
         </section>
 
-        {/* --- NEW STAGE WORKS GALLERY (KEEPING YOUR GALLERY CONTENT) --- */}
-        <section className="py-24 md:py-40 bg-[#1A0406] relative border-t border-white/5">
+        {/* --- STAGE WORKS GALLERY --- */}
+        <section className="py-24 md:py-40 bg-black relative border-t border-white/5">
           <div className="mx-auto max-w-[1600px] px-6 relative z-10">
             <div className="flex flex-col md:flex-row md:items-end justify-between mb-24 gap-12">
               <motion.div
@@ -95,7 +97,7 @@ const Stages = () => {
                 viewport={{ once: true }}
                 className="space-y-4"
               >
-                <span className="font-body text-[10px] uppercase tracking-[0.5em] text-[#D4af37] font-black block italic font-bold">Portfolio</span>
+                <span className="font-body text-[10px] uppercase tracking-[0.5em] text-primary font-black block italic font-bold">Portfolio</span>
                 <h2 className="font-display text-5xl md:text-8xl font-light italic tracking-tighter">Client <span className="font-bold not-italic">Works.</span></h2>
               </motion.div>
               <p className="font-body text-white/30 text-[10px] max-w-[200px] leading-relaxed font-black uppercase tracking-[0.3em]">
@@ -124,7 +126,7 @@ const Stages = () => {
                     <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent opacity-80 group-hover:opacity-90 transition-opacity duration-700" />
                     
                     <div className="absolute bottom-0 left-0 p-10 w-full translate-y-4 group-hover:translate-y-0 transition-all duration-700">
-                      <p className="font-body text-[10px] text-[#D4af37] mb-2 uppercase tracking-[0.4em] font-black opacity-0 group-hover:opacity-100 transition-all delay-100 italic">Featured Architecture</p>
+                      <p className="font-body text-[10px] text-primary mb-2 uppercase tracking-[0.4em] font-black opacity-0 group-hover:opacity-100 transition-all delay-100 italic">Featured Architecture</p>
                       <h3 className="font-display text-3xl font-bold italic tracking-tight text-white">{item.title}</h3>
                     </div>
 
@@ -145,14 +147,14 @@ const Stages = () => {
         {/* --- FINAL CTA --- */}
         <section className="py-24 text-center">
           <h2 className="font-display text-3xl md:text-5xl font-light italic mb-12">
-            Build your <span className="text-[#D4af37] font-bold not-italic">Dream Stage.</span>
+            Build your <span className="text-primary font-bold not-italic">Dream Stage.</span>
           </h2>
-          <a
-            href="/contact"
-            className="bg-[#D4af37] text-black hover:bg-white transition-all px-12 py-5 rounded-full font-body text-xs uppercase tracking-widest font-bold"
+          <Link
+            to="/contact"
+            className="inline-flex items-center gap-4 bg-primary text-black hover:bg-white transition-all px-12 py-5 rounded-full font-body text-xs uppercase tracking-widest font-bold"
           >
-            Start Designing
-          </a>
+            Start Designing <ArrowUpRight size={18} />
+          </Link>
         </section>
 
       </div>
