@@ -21,9 +21,6 @@ import { SpeedInsights } from "@vercel/speed-insights/react";
 import AdminLayout from "./layouts/AdminLayout";
 import Login from "./pages/admin/Login";
 import Dashboard from "./pages/admin/Dashboard";
-import ManageEvents from "./pages/admin/ManageEvents";
-import MediaUpload from "./pages/admin/MediaUpload";
-import ShowcaseControl from "./pages/admin/ShowcaseControl";
 import Bookings from "./pages/admin/Bookings";
 import Settings from "./pages/admin/Settings";
 import ManageHome from "./pages/admin/ManageHome.tsx";
@@ -67,9 +64,6 @@ const App = () => (
             <Route element={<ProtectedRoute />}>
               <Route path="/admin" element={<AdminLayout />}>
                 <Route path="dashboard" element={<Dashboard />} />
-                <Route path="events" element={<ManageEvents />} />
-                <Route path="media" element={<MediaUpload />} />
-                <Route path="showcase" element={<ShowcaseControl />} />
                 <Route path="bookings" element={<Bookings />} />
                 <Route path="settings" element={<Settings />} />
                 <Route path="security" element={<Security />} />
