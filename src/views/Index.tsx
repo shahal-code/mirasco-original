@@ -23,45 +23,46 @@ const Index = () => {
     return () => clearTimeout(timer);
   }, []);
 
-  if (loading) return <LoadingScreen visible={true} />;
-
   return (
-    <MainLayout>
-      <div className="flex flex-col">
-        {/* Cinematic Video Hero (Direct Landing) */}
-        <HeroSection />
+    <>
+      <LoadingScreen visible={loading} />
+      <MainLayout>
+        <div className="flex flex-col">
+          {/* Cinematic Video Hero (Direct Landing) */}
+          <HeroSection />
 
-        {/* Core Values / Hygiene / Professionalism (Bar) */}
-        <TrustCore />
+          {/* Core Values / Hygiene / Professionalism (Bar) */}
+          <TrustCore />
 
-        {/* Top Priority Trust Signals (Stats) */}
-        <StatsSection />
+          {/* Top Priority Trust Signals (Stats) */}
+          <StatsSection />
 
-        {/* Professional Presence Preview (About Us) */}
-        <AboutSection />
+          {/* Professional Presence Preview (About Us) */}
+          <AboutSection />
 
-        {/* Detailed Service Portfolio (What We Do) */}
-        <ServicesSection />
+          {/* Detailed Service Portfolio (What We Do) */}
+          <ServicesSection />
 
-        {/* Technical Mastery / Production & SFX */}
-        <ProductionSection />
+          {/* Technical Mastery / Production & SFX */}
+          <ProductionSection />
 
-        {/* Social Proof / Reels & Highlights */}
-        <SocialFeed />
+          {/* Social Proof / Reels & Highlights */}
+          <SocialFeed />
 
-        {/* Global Testimonials */}
-        <Testimonials />
+          {/* Global Testimonials */}
+          <Testimonials />
 
-        {/* Event Portfolio / Stage Gallery */}
-        <WorksShowcase />
+          {/* Event Portfolio / Stage Gallery */}
+          <WorksShowcase />
 
-        {/* Philosophy & Trust Section */}
-        <PhilosophySection />
+          {/* Philosophy & Trust Section */}
+          <PhilosophySection />
 
-        {/* Final Action / Inquiry */}
-        <ContactSection />
-      </div>
-    </MainLayout>
+          {/* Final Action / Inquiry */}
+          <ContactSection />
+        </div>
+      </MainLayout>
+    </>
   );
 };
 
