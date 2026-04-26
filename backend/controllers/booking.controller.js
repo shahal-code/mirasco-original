@@ -46,6 +46,7 @@ export const createBooking = async (req, res) => {
 
     // Send Email Notification (Non-blocking)
     if (process.env.EMAIL_USER && process.env.EMAIL_PASS) {
+      console.log("System: Attempting to send booking notification email...");
       const mailOptions = {
         from: process.env.EMAIL_USER,
         to: process.env.ADMIN_EMAIL || process.env.EMAIL_USER,
@@ -64,13 +65,14 @@ export const createBooking = async (req, res) => {
 
       transporter.sendMail(mailOptions, (error, info) => {
         if (error) {
-          console.error("Error sending booking email:", error);
+          console.error("❌ NODEMAILER ERROR:", error.message);
+          console.error("Check your EMAIL_USER and EMAIL_PASS on Render Dashboard.");
         } else {
-          console.log("Booking Email sent: " + info.response);
+          console.log("✅ Booking Email sent successfully: " + info.response);
         }
       });
     } else {
-      console.log("Mock Email Sent (EMAIL_USER not configured in .env):", `To ${name} for ${eventType}`);
+      console.warn("⚠️ EMAIL NOT SENT: EMAIL_USER or EMAIL_PASS missing in environment variables.");
     }
 
     res.status(201).json(createdBooking);
