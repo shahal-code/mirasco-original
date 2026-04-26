@@ -1,36 +1,36 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { Mic2, Sparkles, Sliders, Zap } from "lucide-react";
+import { Mic2, Sparkles, Zap, Flame } from "lucide-react";
 import { useState, useEffect } from "react";
 import api from "../lib/api";
 
 const features = [
   {
-    icon: Mic2,
-    title: "Audio Engineering",
-    desc: "State-of-the-art sound systems for grand concert-level venues and intimate gatherings."
-  },
-  {
-    icon: Sparkles,
-    title: "Visual SFX",
-    desc: "Breathtaking atmospheres with cold pyrotechnics, CO2 jets, and professional stage fog."
-  },
-  {
-    icon: Sliders,
-    title: "Technical Production",
-    desc: "Seamless synchronization of complex audio-visual flows and precise stage management."
+    icon: Flame,
+    title: "Grand Pyrotechnics",
+    desc: "Spectacular firework displays and aerial narratives that transform the sky into a masterpiece."
   },
   {
     icon: Zap,
     title: "Intelligent Lighting",
-    desc: "Dynamic light architecture designed to enhance every beat and emotional milestone."
+    desc: "Luminous architecture and laser designs that sync perfectly with the rhythm of your celebration."
+  },
+  {
+    icon: Sparkles,
+    title: "Atmospheric Magic",
+    desc: "Creating breathtaking moments with cold fire pyrotechnics, CO2 jets, and professional stage fog."
+  },
+  {
+    icon: Mic2,
+    title: "Spectacle Sync",
+    desc: "Flawless synchronization between intelligent lighting, pyrotechnics, and concert-level audio."
   }
 ];
 
 const ProductionSection = () => {
-  const [headline, setHeadline] = useState("Production & SFX Mastery");
-  const [description, setDescription] = useState("Impactful soundscapes and breathtaking effects that define the atmosphere of every grand milestone.");
-  const [image, setImage] = useState("https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?q=80&w=2070&auto=format&fit=crop");
+  const [headline, setHeadline] = useState("The Art of Light & Fireworks");
+  const [description, setDescription] = useState("Transforming the night sky into a cinematic masterpiece through intelligent light design and breathtaking pyrotechnics.");
+  const [image, setImage] = useState("https://images.unsplash.com/photo-1492684223066-81342ee5ff30?q=80&w=2070&auto=format&fit=crop");
 
   useEffect(() => {
     const fetchProduction = async () => {
@@ -61,15 +61,15 @@ const ProductionSection = () => {
             >
               <img
                 src={image}
-                alt="Mirasco SFX & Audio Setup"
+                alt="Mirasco Fireworks & Light Setup"
                 className="h-full w-full object-cover grayscale-[0.2] hover:grayscale-0 transition-all duration-1000"
               />
 
               {/* Floating Badge */}
               <div className="absolute bottom-10 left-1/2 -translate-x-1/2 w-[85%]">
                 <div className="bg-primary p-6 rounded-xl shadow-2xl flex flex-col gap-1 glow-gold-strong transition-transform group-hover:scale-105 duration-700">
-                  <p className="text-black font-display text-2xl font-black italic tracking-tighter">SFX & SOUND</p>
-                  <p className="text-black/70 font-body text-[10px] uppercase tracking-widest font-bold">Ultra-HD Audio Capture</p>
+                  <p className="text-black font-display text-2xl font-black italic tracking-tighter uppercase">Light & Pyro</p>
+                  <p className="text-black/70 font-body text-[10px] uppercase tracking-widest font-bold text-center">Cinematic Sky Design</p>
                 </div>
               </div>
             </motion.div>
@@ -92,10 +92,10 @@ const ProductionSection = () => {
               </p>
 
               <Link
-                to="/sound"
+                to="/lights"
                 className="inline-flex items-center gap-3 bg-primary text-black hover:bg-white transition-all px-10 py-5 rounded-full font-body text-[10px] uppercase tracking-[0.3em] font-bold shadow-2xl"
               >
-                Discover our Sound System
+                Experience the Spectacle
               </Link>
             </motion.div>
 
@@ -108,7 +108,7 @@ const ProductionSection = () => {
                   <div className="mb-6 text-primary group-hover:scale-110 transition-transform duration-500">
                     <item.icon size={36} strokeWidth={1} />
                   </div>
-                  <h3 className="font-display text-xl font-bold mb-3 tracking-tight">
+                  <h3 className="font-display text-xl font-bold mb-3 tracking-tight uppercase">
                     {item.title}
                   </h3>
                   <p className="font-body text-sm text-white/40 leading-relaxed">
