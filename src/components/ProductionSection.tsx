@@ -45,22 +45,37 @@ const ProductionSection = () => {
     fetchProduction();
   }, []);
   
+  const isVideo = (url: string) => {
+    return url?.match(/\.(mp4|webm|mov|ogg)$/i) || url?.includes('video/upload');
+  };
+
   return (
     <section className="relative bg-black py-24 md:py-48 overflow-hidden text-white">
       <div className="absolute inset-0 bg-radial-gold opacity-10" />
       <div className="mx-auto max-w-7xl px-6 relative z-10">
         <div className="flex flex-col lg:flex-row gap-16 lg:gap-24 items-center">
 
-          {/* Left: Highlight Image */}
+          {/* Left: Highlight Media */}
           <div className="w-full lg:w-5/12 relative">
             <motion.div
               className="relative aspect-[4/5] rounded-3xl overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.5)] border border-white/10"
             >
-              <img
-                src={image}
-                alt="Mirasco Fireworks & Light Setup"
-                className="h-full w-full object-cover grayscale-[0.2] hover:grayscale-0 transition-all duration-1000"
-              />
+              {isVideo(image) ? (
+                <video
+                  src={image}
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  className="h-full w-full object-cover transition-all duration-1000"
+                />
+              ) : (
+                <img
+                  src={image}
+                  alt="Mirasco Fireworks & Light Setup"
+                  className="h-full w-full object-cover grayscale-[0.2] hover:grayscale-0 transition-all duration-1000"
+                />
+              )}
 
               {/* Floating Badge */}
               <div className="absolute bottom-10 left-1/2 -translate-x-1/2 w-[85%]">

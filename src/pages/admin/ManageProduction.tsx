@@ -61,7 +61,7 @@ export default function ManageProduction() {
     }
   };
 
-  const onImageDrop = useCallback(async (acceptedFiles: File[]) => {
+  const onMediaDrop = useCallback(async (acceptedFiles: File[]) => {
     if (acceptedFiles.length === 0) return;
     setUploadingImage(true);
     const formData = new FormData();
@@ -69,19 +69,26 @@ export default function ManageProduction() {
     try {
       const res = await api.post('/media/upload', formData);
       setMainImage(res.data.url);
-      toast.success('Image uploaded!');
+      toast.success('Media uploaded!');
     } catch {
-      toast.error('Image upload failed');
+      toast.error('Media upload failed');
     } finally {
       setUploadingImage(false);
     }
   }, []);
 
   const { getRootProps, getInputProps, isDragActive } = useDropzone({
-    onDrop: onImageDrop,
-    accept: { 'image/*': ['.jpeg', '.jpg', '.png', '.webp'] },
+    onDrop: onMediaDrop,
+    accept: { 
+      'image/*': ['.jpeg', '.jpg', '.png', '.webp'],
+      'video/*': ['.mp4', '.mov', '.webm']
+    },
     maxFiles: 1,
   });
+
+  const isVideo = (url: string) => {
+    return url?.match(/\.(mp4|webm|mov|ogg)$/i) || url?.includes('video/upload');
+  };
 
   if (loading) {
     return (
@@ -141,13 +148,13 @@ export default function ManageProduction() {
           </div>
         </div>
 
-        {/* Image Upload */}
+        {/* Image/Video Upload */}
         <div className="bg-white dark:bg-white/5 backdrop-blur-xl border border-black/10 dark:border-white/10 rounded-[2rem] p-10">
           <div className="flex items-center space-x-4 mb-8">
             <div className="p-3 bg-primary/10 rounded-xl text-primary">
               <ImageIcon size={24} />
             </div>
-            <h3 className="font-display text-2xl font-bold text-black dark:text-white">Featured Media</h3>
+            <h3 className="font-display text-2xl font-bold text-black dark:text-white">Featured Media (Image or Video)</h3>
           </div>
           
           <div
@@ -159,15 +166,20 @@ export default function ManageProduction() {
             <input {...getInputProps()} />
             {mainImage ? (
               <div className="relative group max-w-md mx-auto">
-                <img src={mainImage} alt="Preview" className="w-full aspect-[4/5] object-cover rounded-xl shadow-2xl" />
+                {isVideo(mainImage) ? (
+                  <video src={mainImage} className="w-full aspect-[4/5] object-cover rounded-xl shadow-2xl" autoPlay muted loop />
+                ) : (
+                  <img src={mainImage} alt="Preview" className="w-full aspect-[4/5] object-cover rounded-xl shadow-2xl" />
+                )}
                 <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-all rounded-xl">
-                  <p className="text-white text-xs font-bold uppercase tracking-widest">Change Image</p>
+                  <p className="text-white text-xs font-bold uppercase tracking-widest">Change Media</p>
                 </div>
               </div>
             ) : (
               <div className="py-12 flex flex-col items-center">
                 <UploadCloud size={40} className="text-white/20 mb-4" />
-                <p className="text-white/40 text-xs uppercase tracking-widest">Upload Masterpiece Image</p>
+                <p className="text-white/40 text-xs uppercase tracking-widest">Upload Masterpiece (Image or Video)</p>
+                <p className="text-white/20 text-[8px] uppercase tracking-widest mt-2">MP4, MOV, WEBM or JPG, PNG</p>
               </div>
             )}
           </div>
