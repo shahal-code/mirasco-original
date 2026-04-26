@@ -21,6 +21,9 @@ import { SpeedInsights } from "@vercel/speed-insights/react";
 import AdminLayout from "./layouts/AdminLayout";
 import Login from "./pages/admin/Login";
 import Dashboard from "./pages/admin/Dashboard";
+import ManageEvents from "./pages/admin/ManageEvents";
+import MediaUpload from "./pages/admin/MediaUpload";
+import ShowcaseControl from "./pages/admin/ShowcaseControl";
 import Bookings from "./pages/admin/Bookings";
 import Settings from "./pages/admin/Settings";
 import ManageHome from "./pages/admin/ManageHome.tsx";
@@ -29,7 +32,6 @@ import ManageTestimonials from "./pages/admin/ManageTestimonials.tsx";
 import ManageReels from "./pages/admin/ManageReels.tsx";
 import ManageAbout from "./pages/admin/ManageAbout.tsx";
 import ManageProduction from "./pages/admin/ManageProduction.tsx";
-import ManageStages from "./pages/admin/ManageStages.tsx";
 import Security from "./pages/admin/Security.tsx";
 
 import { ThemeProvider } from "./context/ThemeContext";
@@ -65,13 +67,15 @@ const App = () => (
             <Route element={<ProtectedRoute />}>
               <Route path="/admin" element={<AdminLayout />}>
                 <Route path="dashboard" element={<Dashboard />} />
+                <Route path="events" element={<ManageEvents />} />
+                <Route path="media" element={<MediaUpload />} />
+                <Route path="showcase" element={<ShowcaseControl />} />
                 <Route path="bookings" element={<Bookings />} />
                 <Route path="settings" element={<Settings />} />
                 <Route path="security" element={<Security />} />
                 <Route path="home" element={<ManageHome />} />
                 <Route path="about" element={<ManageAbout />} />
                 <Route path="production" element={<ManageProduction />} />
-                <Route path="stages" element={<ManageStages />} />
                 <Route path="services" element={<ManageServices />} />
                 <Route path="testimonials" element={<ManageTestimonials />} />
                 <Route path="reels" element={<ManageReels />} />

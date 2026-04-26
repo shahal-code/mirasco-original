@@ -12,7 +12,7 @@ const ALLOWED_HOSTS = ['adminpanel.mirasco.in', 'localhost', '127.0.0.1'];
 const isAllowedHost = ALLOWED_HOSTS.some(h => window.location.hostname === h || window.location.hostname.startsWith('localhost'));
 
 const SidebarContent = memo(({ navItems, pathname, logout }: { navItems: any[], pathname: string, logout: () => void }) => (
-  <div 
+  <div
     className="h-full flex flex-col bg-background/95 backdrop-blur-md border-r border-primary/10"
     style={{ transform: 'translateZ(0)' }}
   >
@@ -110,10 +110,12 @@ export default function AdminLayout() {
     { name: 'Home Content', path: '/admin/home', icon: LayoutDashboard },
     { name: 'About Section', path: '/admin/about', icon: User },
     { name: 'Technical Section', path: '/admin/production', icon: Zap },
-    { name: 'Stages Works', path: '/admin/stages', icon: LayoutDashboard },
     { name: 'Services', path: '/admin/services', icon: ImageIcon },
     { name: 'Testimonials', path: '/admin/testimonials', icon: Grid },
     { name: 'Social Reels', path: '/admin/reels', icon: ImageIcon },
+    { name: 'Events', path: '/admin/events', icon: Calendar },
+    { name: 'Media Upload', path: '/admin/media', icon: ImageIcon },
+    { name: 'Showcase Control', path: '/admin/showcase', icon: Grid },
     { name: 'Bookings', path: '/admin/bookings', icon: Grid },
     { name: 'Settings', path: '/admin/settings', icon: Settings },
   ];
@@ -121,6 +123,7 @@ export default function AdminLayout() {
   const primaryMobileItems = [
     { name: 'Dashboard', path: '/admin/dashboard', icon: LayoutDashboard },
     { name: 'Bookings', path: '/admin/bookings', icon: Grid },
+    { name: 'Events', path: '/admin/events', icon: Calendar },
     { name: 'Services', path: '/admin/services', icon: ImageIcon },
   ];
 
@@ -192,7 +195,7 @@ export default function AdminLayout() {
 
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col h-screen overflow-hidden min-w-0">
-        <header 
+        <header
           className="h-20 bg-background/80 backdrop-blur-md border-b border-primary/10 flex items-center justify-between px-6 lg:px-10 shrink-0 relative z-50"
           style={{ transform: 'translateZ(0)' }}
         >
@@ -221,7 +224,7 @@ export default function AdminLayout() {
 
             {/* Profile Dropdown Trigger */}
             <div className="relative">
-              <button 
+              <button
                 onClick={() => setIsProfileOpen(!isProfileOpen)}
                 className="h-10 w-10 rounded-full bg-gradient-to-tr from-[#D4af37]/20 to-[#D4af37]/40 p-[1px] transition-transform hover:scale-105 active:scale-95 overflow-hidden"
               >
@@ -234,9 +237,9 @@ export default function AdminLayout() {
               <AnimatePresence>
                 {isProfileOpen && (
                   <>
-                    <div 
-                      className="fixed inset-0 z-40 bg-transparent" 
-                      onClick={() => setIsProfileOpen(false)} 
+                    <div
+                      className="fixed inset-0 z-40 bg-transparent"
+                      onClick={() => setIsProfileOpen(false)}
                     />
                     <motion.div
                       initial={{ opacity: 0, y: 10, scale: 0.95 }}
@@ -249,7 +252,7 @@ export default function AdminLayout() {
                         <p className="text-[10px] uppercase tracking-[0.3em] text-[#D4af37] font-black">Secure Profile</p>
                         <p className="text-[11px] text-black/90 dark:text-white/40 mt-1 truncate">Main Administrative Hub</p>
                       </div>
-                      
+
                       <div className="p-3 space-y-1">
                         <Link
                           to="/admin/security"
@@ -258,7 +261,7 @@ export default function AdminLayout() {
                           <ShieldCheck size={18} className="group-hover:scale-110 transition-transform" />
                           <span className="font-body text-[11px] uppercase tracking-widest font-bold">Security Matrix</span>
                         </Link>
-                        
+
                         <button
                           onClick={logout}
                           className="w-full flex items-center space-x-3 p-4 rounded-xl text-red-500/60 hover:text-red-500 hover:bg-red-500/5 transition-all group"
@@ -286,7 +289,7 @@ export default function AdminLayout() {
 
       {/* Modern Glassmorphic Floating Dock (Mobile Only) */}
       <div className="fixed bottom-8 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-sm lg:hidden">
-        <div 
+        <div
           className="bg-background/90 backdrop-blur-md border border-black/10 dark:border-white/10 rounded-[2rem] p-2 flex items-center justify-between shadow-2xl shadow-primary/20"
           style={{ transform: 'translateZ(0)' }}
         >
