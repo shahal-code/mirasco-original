@@ -9,7 +9,7 @@ const Stages = () => {
   const [loading, setLoading] = useState(true);
   const [headline, setHeadline] = useState('Cinematic Stages');
   const [description, setDescription] = useState('Stage Architecture & Design');
-  const [heroImage, setHeroImage] = useState('https://images.unsplash.com/photo-1492684223066-81342ee5ff30?q=80&w=2070');
+  const [heroImage, setHeroImage] = useState('');
   const [gallery, setGallery] = useState<{ url: string; title: string }[]>([]);
 
   useEffect(() => {
@@ -19,7 +19,7 @@ const Stages = () => {
         data.forEach((item: any) => {
           if (item.key === 'stages_headline') setHeadline(item.value || 'Cinematic Stages');
           if (item.key === 'stages_description') setDescription(item.value || 'Stage Architecture & Design');
-          if (item.key === 'stages_hero_image') setHeroImage(item.value || 'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?q=80&w=2070');
+          if (item.key === 'stages_hero_image') setHeroImage(item.value || '');
           if (item.key === 'stages_gallery') {
             try {
               setGallery(JSON.parse(item.value));
@@ -57,12 +57,18 @@ const Stages = () => {
             transition={{ duration: 4, ease: "linear" }}
             className="absolute inset-0 z-0 will-change-transform"
           >
-            <img
-              src={heroImage}
-              alt="Mirasco Stage Hero"
-              className="w-full h-full object-cover opacity-70"
-              decoding="async"
-            />
+            {heroImage ? (
+              <img
+                src={heroImage}
+                alt="Mirasco Stage Hero"
+                className="w-full h-full object-cover opacity-70"
+                decoding="async"
+              />
+            ) : (
+              <div className="w-full h-full bg-black flex items-center justify-center border-b border-white/5">
+                <p className="font-body text-[10px] uppercase tracking-[1em] text-white/20">Please upload a Hero Image in Admin</p>
+              </div>
+            )}
           </motion.div>
           
           {/* Black Vignette Gradient (Softer) */}
@@ -136,8 +142,11 @@ const Stages = () => {
                   </motion.div>
                 ))
               ) : (
-                <div className="col-span-full py-40 text-center border border-white/5 rounded-3xl bg-white/5">
-                  <p className="font-body text-[10px] uppercase tracking-widest text-white/20 italic">No works uploaded yet. Visit Admin Panel.</p>
+                <div className="col-span-full py-64 text-center border-2 border-dashed border-white/5 rounded-3xl bg-white/5 backdrop-blur-sm">
+                  <p className="font-body text-[10px] uppercase tracking-[0.8em] text-primary font-black italic mb-4">Architecture Gallery Pending</p>
+                  <p className="font-body text-xs text-white/30 max-w-xs mx-auto leading-relaxed">
+                    Please upload your stage design works from the Admin Panel.
+                  </p>
                 </div>
               )}
             </div>

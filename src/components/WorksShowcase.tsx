@@ -3,13 +3,8 @@ import { useState, useEffect } from "react";
 import { X } from "lucide-react";
 import api from "@/lib/api";
 
-// Reliable Unsplash Fallbacks
-const dynamicFallbackWorks = [
-  { src: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?q=80&w=2069", title: "Royal Stage Architecture", desc: "A massive multi-tiered stage for a royal wedding, featuring custom gold-leaf accents.", category: "Stages" },
-  { src: "https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?q=80&w=2070", title: "Sonic Arena", desc: "Concert-grade audio setup for 5000+ guests using premium JBL line arrays.", category: "Sound" },
-  { src: "https://images.unsplash.com/photo-1514525253344-99a42999aa2e?q=80&w=2070", title: "Luminescent Gala", desc: "Archi-lighting and intelligent SFX production for an elite corporate summit.", category: "Lights" },
-  { src: "https://images.unsplash.com/photo-1469334031218-e382a71b716b?q=80&w=2070", title: "Minimalist Noir", desc: "Sleek lines and dramatic intelligent lighting for modern celebrations.", category: "Production" }
-];
+// No fallback images — force user to upload their own work
+const dynamicFallbackWorks: any[] = [];
 
 const optimizeCloudinaryUrl = (url: string) => {
   if (!url || !url.includes('cloudinary.com')) return url;

@@ -9,7 +9,7 @@ const AboutSection = () => {
   const headline = getContentValue('about_headline', 'Directing the Extraordinary.');
   const description = getContentValue('about_description', 'In the world of Mirasco, every event is a narrative waiting to be told. We view hospitality as an art form and stage design as architecture.');
   const paragraph = getContentValue('about_paragraph', 'For over a decade, we have been the silent architects behind the region\'s most prestigious gatherings. Our journey is defined by a relentless pursuit of cinematic perfection.');
-  const image = getContentValue('about_image', 'https://images.unsplash.com/photo-1469334031218-e382a71b716b?q=80&w=2070');
+  const image = getContentValue('about_image', '');
   const sinceYear = getContentValue('about_since_year', '2014');
   const sinceText = getContentValue('about_since_text', 'Kerala\'s premier cinematic event production house.');
   const featuresData = getContentValue('about_features', [
@@ -81,11 +81,23 @@ const AboutSection = () => {
               transition={{ duration: 2 }}
               className="relative aspect-[4/5] overflow-hidden rounded-sm grayscale-[0.5] hover:grayscale-0 transition-all duration-1000"
             >
-              <img
-                src={image}
-                alt="Mirasco Production"
-                className="w-full h-full object-cover"
-              />
+              {image ? (
+                <img
+                  src={image}
+                  alt="Mirasco Production"
+                  className="w-full h-full object-cover"
+                />
+              ) : (
+                <div className="w-full h-full flex flex-col items-center justify-center p-12 text-center space-y-6 bg-white/5">
+                  <div className="w-20 h-20 rounded-full border border-[#E8D5B5]/20 flex items-center justify-center">
+                    <Target className="text-[#E8D5B5]/40" size={32} strokeWidth={1} />
+                  </div>
+                  <div>
+                    <p className="font-body text-[10px] uppercase tracking-[0.5em] text-[#E8D5B5] font-black italic mb-2">Narrative Image Pending</p>
+                    <p className="font-body text-xs text-white/20 leading-relaxed max-w-xs mx-auto">Please upload a hallmark brand image from the Admin Panel.</p>
+                  </div>
+                </div>
+              )}
               <div className="absolute inset-0 bg-gradient-to-t from-[#0D0D0D] via-transparent to-transparent opacity-60" />
             </motion.div>
 
