@@ -1,14 +1,15 @@
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
+import trustFlyer from "@/assets/event-wedding.jpg"; // Using this as placeholder until user uploads their flyer
 
 const PhilosophySection = () => {
   return (
     <section className="relative bg-[#FCF9F5] py-24 md:py-40 overflow-hidden text-[#1A0406]">
       <div className="mx-auto max-w-7xl px-6 relative z-10">
-        
+
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
-          
+
           {/* Left Side: Text Content */}
           <div className="flex flex-col">
             <motion.p
@@ -18,7 +19,7 @@ const PhilosophySection = () => {
             >
               Our Philosophy
             </motion.p>
-            
+
             <motion.h2
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -30,15 +31,15 @@ const PhilosophySection = () => {
             </motion.h2>
 
             <div className="space-y-8 mb-16 max-w-xl">
-              <motion.p 
+              <motion.p
                 initial={{ opacity: 0 }}
                 whileInView={{ opacity: 1 }}
                 className="font-body text-base md:text-lg leading-relaxed text-[#1A0406]/70"
               >
                 At Mirasco Events & Catering, we believe that a truly grand occasion is a masterpiece of precision, passion, and professional artistry. Our philosophy is rooted in the pursuit of perfection—where every flavor, every floral arrangement, and every interaction is curated to transcend the ordinary.
               </motion.p>
-              
-              <motion.p 
+
+              <motion.p
                 initial={{ opacity: 0 }}
                 whileInView={{ opacity: 1 }}
                 className="font-body text-base md:text-lg leading-relaxed text-[#1A0406]/70"
@@ -61,14 +62,14 @@ const PhilosophySection = () => {
 
             {/* Bottom Accents */}
             <div className="mt-24 pt-12 border-t border-[#1A0406]/10 flex gap-16">
-               <div className="flex flex-col gap-1">
-                  <p className="font-display text-2xl font-bold uppercase tracking-tighter">Bespoke</p>
-                  <p className="font-body text-[9px] uppercase tracking-widest text-[#D4AF37] font-black">Uniquely Yours</p>
-               </div>
-               <div className="flex flex-col gap-1">
-                  <p className="font-display text-2xl font-bold uppercase tracking-tighter">Exquisite</p>
-                  <p className="font-body text-[9px] uppercase tracking-widest text-[#D4AF37] font-black">Artisan Quality</p>
-               </div>
+              <div className="flex flex-col gap-1">
+                <p className="font-display text-2xl font-bold uppercase tracking-tighter">Bespoke</p>
+                <p className="font-body text-[9px] uppercase tracking-widest text-[#D4AF37] font-black">Uniquely Yours</p>
+              </div>
+              <div className="flex flex-col gap-1">
+                <p className="font-display text-2xl font-bold uppercase tracking-tighter">Exquisite</p>
+                <p className="font-body text-[9px] uppercase tracking-widest text-[#D4AF37] font-black">Artisan Quality</p>
+              </div>
             </div>
           </div>
 
@@ -81,11 +82,9 @@ const PhilosophySection = () => {
             {/* Elegant Frame */}
             <div className="absolute inset-0 border border-[#D4AF37]/30 translate-x-4 translate-y-4 rounded-sm" />
             <div className="relative aspect-square overflow-hidden shadow-2xl rounded-sm border-4 border-white">
-              <img 
-                src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?q=80&w=2069" 
-                alt="Philosophy Flyer" 
-                loading="lazy"
-                decoding="async"
+              <img
+                src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?q=80&w=2069"
+                alt="Philosophy Flyer"
                 className="w-full h-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#1A0406]/20 to-transparent" />

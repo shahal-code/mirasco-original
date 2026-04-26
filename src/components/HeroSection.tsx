@@ -25,7 +25,7 @@ const HeroSection = () => {
 
   return (
     <section className="relative w-full overflow-hidden bg-[#0D0D0D] flex items-center justify-center" style={{ height: '100dvh' }}>
-      
+
       {/* Mobile-only logo — top left, scrolls away with the hero */}
       <Link to="/" className="absolute top-5 left-5 z-40 md:hidden">
         <img
@@ -37,13 +37,13 @@ const HeroSection = () => {
 
       {/* Cinemascopic Letterbox Reveal — Desktop (shrinks to 8%) */}
       <div className="absolute inset-0 z-50 pointer-events-none hidden md:block">
-        <motion.div 
+        <motion.div
           initial={{ height: "50%" }}
           animate={{ height: isLoaded ? "8%" : "50%" }}
           transition={{ duration: 2, ease: [0.76, 0, 0.24, 1], delay: 0.5 }}
           className="absolute top-0 left-0 w-full bg-[#0D0D0D]"
         />
-        <motion.div 
+        <motion.div
           initial={{ height: "50%" }}
           animate={{ height: isLoaded ? "8%" : "50%" }}
           transition={{ duration: 2, ease: [0.76, 0, 0.24, 1], delay: 0.5 }}
@@ -53,13 +53,13 @@ const HeroSection = () => {
 
       {/* Cinemascopic Letterbox Reveal — Mobile (shrinks to 0% to save space) */}
       <div className="absolute inset-0 z-50 pointer-events-none block md:hidden">
-        <motion.div 
+        <motion.div
           initial={{ height: "50%" }}
           animate={{ height: isLoaded ? "0%" : "50%" }}
           transition={{ duration: 2, ease: [0.76, 0, 0.24, 1], delay: 0.5 }}
           className="absolute top-0 left-0 w-full bg-[#0D0D0D]"
         />
-        <motion.div 
+        <motion.div
           initial={{ height: "50%" }}
           animate={{ height: isLoaded ? "0%" : "50%" }}
           transition={{ duration: 2, ease: [0.76, 0, 0.24, 1], delay: 0.5 }}
@@ -67,47 +67,32 @@ const HeroSection = () => {
         />
       </div>
 
-      {/* Background Media Container */}
-      <div className="absolute inset-0 z-0">
+      {/* Full-Screen Edge-to-Edge Video */}
+      <div className="absolute inset-0 z-0 overflow-hidden">
         <div className="absolute inset-0 bg-black/40 z-10" />
-        <motion.div
-          initial={{ scale: 1.1 }}
-          animate={{ scale: 1 }}
-          transition={{ duration: 1.5, ease: "easeOut" }}
-          className="w-full h-full"
+        <video
+          key={videoSrc + videoRotation}
+          autoPlay
+          muted
+          loop
+          playsInline
+          className="absolute inset-0 w-full h-full object-cover opacity-80"
+          style={{
+            objectFit: 'cover',
+            transform: `rotate(${videoRotation}deg)`,
+            ...(videoRotation === 90 || videoRotation === 270
+              ? { width: '100vh', height: '100vw', top: '50%', left: '50%', translate: '-50% -50%', position: 'absolute' }
+              : {})
+          }}
         >
-          {videoSrc ? (
-            <video
-              src={videoSrc}
-              autoPlay
-              muted
-              loop
-              playsInline
-              preload="auto"
-              poster="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?q=80&w=2069"
-              className="w-full h-full object-cover opacity-60"
-              style={{ 
-                transform: `rotate(${videoRotation}deg)`,
-                ...(videoRotation === 90 || videoRotation === 270
-                  ? { width: '100vh', height: '100vw', top: '50%', left: '50%', transform: `translate(-50%, -50%) rotate(${videoRotation}deg)`, position: 'absolute' }
-                  : {})
-              }}
-            />
-          ) : (
-            <img
-              src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?q=80&w=2069"
-              alt="Mirasco Luxury Background"
-              fetchPriority="high"
-              className="w-full h-full object-cover opacity-60"
-            />
-          )}
-        </motion.div>
+          <source src={videoSrc} type="video/mp4" />
+        </video>
       </div>
 
       {/* Central Floating Branding */}
       <div className="relative z-20 container mx-auto px-6">
         <div className="flex flex-col items-center text-center">
-          
+
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
@@ -129,14 +114,14 @@ const HeroSection = () => {
             </p>
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-8 pt-8">
-              <Link 
-                to="/book" 
+              <Link
+                to="/book"
                 className="group relative flex items-center gap-4 text-[#E8D5B5] font-body text-xs uppercase tracking-[0.4em] font-black"
               >
                 Reserve Your Event
                 <div className="w-12 h-px bg-[#E8D5B5] transition-all group-hover:w-20" />
               </Link>
-              
+
               <Link to="/stages" className="flex items-center gap-3 text-white/40 hover:text-white transition-colors">
                 <div className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center">
                   <ArrowUpRight size={14} />

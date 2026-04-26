@@ -19,7 +19,7 @@ const AboutSection = () => {
   ]);
 
   const getIcon = (type: string) => {
-    switch(type) {
+    switch (type) {
       case 'vision': return <Target className="w-6 h-6" />;
       case 'hospitality': return <Sparkles className="w-6 h-6" />;
       case 'production': return <Award className="w-6 h-6" />;
@@ -85,8 +85,6 @@ const AboutSection = () => {
                 <img
                   src={image}
                   alt="Mirasco Production"
-                  loading="lazy"
-                  decoding="async"
                   className="w-full h-full object-cover"
                 />
               ) : (

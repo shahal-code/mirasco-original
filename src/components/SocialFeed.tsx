@@ -7,7 +7,6 @@ interface ReelData {
   _id: string;
   title: string;
   videoUrl: string;
-  thumbnail?: string;
 }
 
 const SocialFeed = () => {
@@ -106,24 +105,14 @@ const SocialFeed = () => {
               key={reel._id}
               className="flex-none w-[300px] md:w-[380px] flex flex-col items-center snap-center"
             >
-              <div className="w-full bg-[#1A1A1A] rounded-sm shadow-2xl overflow-hidden min-h-[500px] border border-white/5 relative group">
-                {reel.thumbnail ? (
-                  <img
-                    src={reel.thumbnail}
-                    alt={reel.title}
-                    loading="lazy"
-                    decoding="async"
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                  />
-                ) : (
-                  <blockquote
-                    className="instagram-media"
-                    data-instgrm-permalink={reel.videoUrl}
-                    data-instgrm-version="14"
-                    style={{ background: 'transparent', border: '0', margin: '0', padding: '0', width: '100%' }}
-                  >
-                  </blockquote>
-                )}
+              <div className="w-full bg-[#1A1A1A] rounded-sm shadow-2xl overflow-hidden min-h-[500px] border border-white/5">
+                <blockquote
+                  className="instagram-media"
+                  data-instgrm-permalink={reel.videoUrl}
+                  data-instgrm-version="14"
+                  style={{ background: 'transparent', border: '0', margin: '0', padding: '0', width: '100%' }}
+                >
+                </blockquote>
               </div>
 
               <div className="mt-10 text-center space-y-4">

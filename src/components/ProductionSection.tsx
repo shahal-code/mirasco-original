@@ -5,7 +5,7 @@ import { useState, useEffect } from "react";
 import api from "../lib/api";
 
 const ProductionSection = () => {
-   const [headline, setHeadline] = useState("The Art of Light & Fireworks");
+  const [headline, setHeadline] = useState("The Art of Light & Fireworks");
   const [description, setDescription] = useState("Transforming the night sky into a cinematic masterpiece through intelligent light design and breathtaking pyrotechnics.");
   const [image, setImage] = useState("");
   const [featuresData, setFeaturesData] = useState([
@@ -16,7 +16,7 @@ const ProductionSection = () => {
   ]);
 
   const getIcon = (type: string) => {
-    switch(type) {
+    switch (type) {
       case 'fire': return <Flame size={36} strokeWidth={1} />;
       case 'light': return <Zap size={36} strokeWidth={1} />;
       case 'sfx': return <Sparkles size={36} strokeWidth={1} />;
@@ -33,7 +33,7 @@ const ProductionSection = () => {
         const descItem = response.data.find((item: any) => item.key === 'production_description');
         const imageItem = response.data.find((item: any) => item.key === 'production_main_image');
         const featuresItem = response.data.find((item: any) => item.key === 'production_features');
-        
+
         if (headlineItem) setHeadline(headlineItem.value);
         if (descItem) setDescription(descItem.value);
         if (imageItem) setImage(imageItem.value);
@@ -44,7 +44,7 @@ const ProductionSection = () => {
     };
     fetchProduction();
   }, []);
-  
+
   const isVideoUrl = (url: string) => {
     return url?.match(/\.(mp4|webm|mov|ogg)$/i) || url?.includes('video/upload');
   };
@@ -65,9 +65,9 @@ const ProductionSection = () => {
             >
               {image ? (
                 isVideoUrl(image) ? (
-                  <video src={image} autoPlay muted loop playsInline preload="none" className="w-full h-full object-cover" />
+                  <video src={image} autoPlay muted loop playsInline className="w-full h-full object-cover" />
                 ) : (
-                  <img src={image} alt="Technical Mastery" loading="lazy" decoding="async" className="w-full h-full object-cover" />
+                  <img src={image} alt="Technical Mastery" className="w-full h-full object-cover" />
                 )
               ) : (
                 <div className="w-full h-full flex flex-col items-center justify-center p-12 text-center space-y-6">
