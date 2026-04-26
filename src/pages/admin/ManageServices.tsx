@@ -1,8 +1,5 @@
-"use client";
-
 import { useState, useEffect } from 'react';
 import api from '../../lib/api';
-import { uploadMedia } from '../../lib/upload';
 import { toast } from 'sonner';
 import { 
   Plus, Search, Edit2, Trash2, Save, X, Loader2, 
@@ -107,7 +104,7 @@ export default function ManageServices() {
 
     try {
       setSaving(true);
-      const response = await uploadMedia(file);
+      const response = await api.post('/media/upload', data);
       setFormData({ 
         ...formData, 
         image: { url: response.data.url, public_id: response.data.public_id } 
@@ -124,7 +121,13 @@ export default function ManageServices() {
     s.title.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
-
+  if (loading) {
+    return (
+      <div className="flex items-center justify-center min-h-[400px]">
+        <Loader2 className="animate-spin text-primary" size={40} />
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-10 animate-in fade-in slide-in-from-bottom-4">

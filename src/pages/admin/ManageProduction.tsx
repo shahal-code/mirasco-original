@@ -1,9 +1,6 @@
-"use client";
-
 import React, { useState, useEffect, useCallback } from 'react';
 import { useDropzone } from 'react-dropzone';
 import api from '../../lib/api';
-import { uploadMedia } from '../../lib/upload';
 import { toast } from 'sonner';
 import { Save, Loader2, Info, Image as ImageIcon, Zap, Flame, Sparkles, Mic2, UploadCloud } from 'lucide-react';
 
@@ -67,8 +64,10 @@ export default function ManageProduction() {
   const onMediaDrop = useCallback(async (acceptedFiles: File[]) => {
     if (acceptedFiles.length === 0) return;
     setUploadingImage(true);
+    const formData = new FormData();
+    formData.append('file', acceptedFiles[0]);
     try {
-      const res = await uploadMedia(acceptedFiles[0]);
+      const res = await api.post('/media/upload', formData);
       setMainImage(res.data.url);
       toast.success('Media uploaded!');
     } catch {
@@ -91,7 +90,13 @@ export default function ManageProduction() {
     return url?.match(/\.(mp4|webm|mov|ogg)$/i) || url?.includes('video/upload');
   };
 
-
+  if (loading) {
+    return (
+      <div className="flex items-center justify-center min-h-[400px]">
+        <Loader2 className="animate-spin text-primary" size={40} />
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-10 max-w-5xl animate-in fade-in slide-in-from-bottom-4">

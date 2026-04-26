@@ -1,8 +1,9 @@
 import axios from 'axios';
 
-// In production (Vercel), use the Express backend URL from env var.
+// In production (Vercel), use the Render backend URL.
 // In development, use the local Vite proxy (/api → localhost:5000).
 const BASE_URL = import.meta.env.VITE_API_URL || '/api';
+console.log('📡 API Base URL:', BASE_URL);
 
 const api = axios.create({
   baseURL: BASE_URL,
@@ -13,19 +14,23 @@ api.interceptors.request.use(
   (config) => {
     const userInfo = localStorage.getItem('adminInfo');
     if (userInfo) {
-      try {
-        const { token } = JSON.parse(userInfo);
-        if (token) config.headers.Authorization = `Bearer ${token}`;
-      } catch (e) {}
+      const { token } = JSON.parse(userInfo);
+      if (token) {
+        config.headers.Authorization = `Bearer ${token}`;
+      }
     }
     return config;
   },
-  (error) => Promise.reject(error)
+  (error) => {
+    return Promise.reject(error);
+  }
 );
 
 // Response interceptor to handle token expiry
 api.interceptors.response.use(
-  (response) => response,
+  (response) => {
+    return response;
+  },
   (error) => {
     if (error.response && error.response.status === 401) {
       localStorage.removeItem('adminInfo');

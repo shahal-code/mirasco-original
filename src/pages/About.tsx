@@ -1,5 +1,3 @@
-"use client";
-
 import MainLayout from "../layouts/MainLayout";
 import AboutSection from "../components/AboutSection";
 import StatsSection from "../components/StatsSection";

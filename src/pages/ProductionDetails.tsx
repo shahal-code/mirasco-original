@@ -1,9 +1,6 @@
-"use client";
-
 import { motion } from "framer-motion";
 import MainLayout from "@/layouts/MainLayout";
-import { Sliders, Waves, Radio } from "lucide-react";
-
+import { Mic2, Sparkles, Sliders, Zap, CheckCircle2, Waves, Radio, Music } from "lucide-react";
 
 const ProductionDetails = () => {
   return (
@@ -19,9 +16,9 @@ const ProductionDetails = () => {
             className="absolute inset-0 z-0"
           >
             <img 
-              src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?q=80&w=2070" 
-              alt="Professional Audio Setup"
-              className="object-cover opacity-50 grayscale"
+              src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?q=80&w=2070&auto=format&fit=crop" 
+              alt="Professional Audio Setup" 
+              className="w-full h-full object-cover opacity-50 grayscale"
             />
           </motion.div>
           <div className="absolute inset-0 bg-gradient-to-t from-[#1A0406] via-transparent to-transparent z-10" />
@@ -75,12 +72,12 @@ const ProductionDetails = () => {
               </motion.div>
 
               <motion.div
-                className="relative rounded-3xl overflow-hidden border border-white/10 shadow-2xl aspect-square"
+                className="relative rounded-3xl overflow-hidden border border-white/10 shadow-2xl"
               >
                 <img 
-                  src="https://images.unsplash.com/photo-1590602847861-f357a9332bbc?q=80&w=2070" 
-                  alt="Mixing Console"
-                  className="object-cover"
+                  src="https://images.unsplash.com/photo-1590602847861-f357a9332bbc?q=80&w=2070&auto=format&fit=crop" 
+                  alt="Mixing Console" 
+                  className="w-full aspect-square object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
               </motion.div>
@@ -98,17 +95,17 @@ const ProductionDetails = () => {
             
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
               {[
-                { title: "Cold Pyrotechnics", desc: "Stunning sparkular shows that are 100% indoor safe and heat-free.", img: "https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?q=80&w=2070" },
-                { title: "Atmospheric CO2", desc: "High-pressure fog cannons for high-energy dance floors and grand entries.", img: "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?q=80&w=2070" },
-                { title: "Intelligent Lasers", desc: "Precision-programmed laser architecture designed to fit your theme.", img: "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?q=80&w=2070" },
-                { title: "Professional Lighting", desc: "Concert-grade moving heads and architectural washes to set the mood.", img: "https://images.unsplash.com/photo-1514525253344-99a42999aa2e?q=80&w=2070" }
+                { title: "Cold Pyrotechnics", desc: "Stunning sparkular shows that are 100% indoor safe and heat-free.", img: "https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?q=80&w=2070&auto=format&fit=crop" },
+                { title: "Atmospheric CO2", desc: "High-pressure fog cannons for high-energy dance floors and grand entries.", img: "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?q=80&w=2070&auto=format&fit=crop" },
+                { title: "Intelligent Lasers", desc: "Precision-programmed laser architecture designed to fit your theme.", img: "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?q=80&w=2070&auto=format&fit=crop" },
+                { title: "Professional Lighting", desc: "Concert-grade moving heads and architectural washes to set the mood.", img: "https://images.unsplash.com/photo-1514525253344-99a42999aa2e?q=80&w=2070&auto=format&fit=crop" }
               ].map((sfx, i) => (
                 <motion.div
                   key={i}
                   className="bg-white/5 rounded-2xl overflow-hidden border border-white/5 group hover:border-[#D4af37]/30 transition-all"
                 >
-                  <div className="h-48 overflow-hidden relative">
-                    <img src={sfx.img} alt={sfx.title} className="object-cover group-hover:scale-110 transition-transform duration-700" />
+                  <div className="h-48 overflow-hidden">
+                    <img src={sfx.img} alt={sfx.title} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
                   </div>
                   <div className="p-8">
                     <h3 className="font-display text-xl font-bold mb-4">{sfx.title}</h3>

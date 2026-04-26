@@ -1,13 +1,9 @@
-"use client";
-
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { Link } from 'react-router-dom';
+import { Link } from "react-router-dom";
 import MainLayout from "@/layouts/MainLayout";
 import { ArrowUpRight, Loader2 } from "lucide-react";
 import api from "@/lib/api";
-
-
 
 const Stages = () => {
   const [loading, setLoading] = useState(true);
@@ -41,7 +37,13 @@ const Stages = () => {
     fetchContent();
   }, []);
 
-
+  if (loading) {
+    return (
+      <div className="h-screen w-full flex items-center justify-center bg-black">
+        <Loader2 className="animate-spin text-primary" size={40} />
+      </div>
+    );
+  }
 
   return (
     <MainLayout>
@@ -56,10 +58,11 @@ const Stages = () => {
             className="absolute inset-0 z-0 will-change-transform"
           >
             {heroImage ? (
-              <img 
+              <img
                 src={heroImage}
                 alt="Mirasco Stage Hero"
-                className="object-cover opacity-70"
+                className="w-full h-full object-cover opacity-70"
+                decoding="async"
               />
             ) : (
               <div className="w-full h-full bg-black flex items-center justify-center border-b border-white/5">
@@ -121,8 +124,8 @@ const Stages = () => {
                   >
                     <img 
                       src={item.url} 
-                      alt={item.title}
-                      className="object-cover transition-all duration-1000 scale-[1.01] group-hover:scale-110" 
+                      alt={item.title} 
+                      className="w-full h-full object-cover transition-all duration-1000 scale-[1.01] group-hover:scale-110" 
                     />
                     
                     {/* Cinematic Hover Gradients */}
@@ -156,7 +159,7 @@ const Stages = () => {
             Build your <span className="text-primary font-bold not-italic">Dream Stage.</span>
           </h2>
           <Link
-            href="/contact"
+            to="/contact"
             className="inline-flex items-center gap-4 bg-primary text-black hover:bg-white transition-all px-12 py-5 rounded-full font-body text-xs uppercase tracking-widest font-bold"
           >
             Start Designing <ArrowUpRight size={18} />

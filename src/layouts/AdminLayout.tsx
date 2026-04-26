@@ -1,18 +1,15 @@
-"use client";
-
 import { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
-import { usePathname, useRouter } from 'next/navigation';
+import { Link, Outlet, useLocation, Navigate } from 'react-router-dom';
 import { LayoutDashboard, Calendar, Image as ImageIcon, Settings, LogOut, Grid, Menu, X, Sun, Moon, ShieldCheck, User, Zap } from 'lucide-react';
 import { useAdminAuth } from '../hooks/useAdminAuth';
 import { motion, AnimatePresence } from 'framer-motion';
 import logo from '@/assets/mirasco-client-logo.png';
-
 import React, { memo } from 'react';
 import { useTheme } from '../context/ThemeContext';
 
 // Only allow access from admin.mirasco.in or localhost (for dev)
 const ALLOWED_HOSTS = ['adminpanel.mirasco.in', 'localhost', '127.0.0.1'];
+const isAllowedHost = ALLOWED_HOSTS.some(h => window.location.hostname === h || window.location.hostname.startsWith('localhost'));
 
 const SidebarContent = memo(({ navItems, pathname, logout }: { navItems: any[], pathname: string, logout: () => void }) => (
   <div
@@ -20,9 +17,9 @@ const SidebarContent = memo(({ navItems, pathname, logout }: { navItems: any[], 
     style={{ transform: 'translateZ(0)' }}
   >
     <div className="p-8 pb-4">
-      <Link href="/" className="flex items-center space-x-4 group">
+      <Link to="/" className="flex items-center space-x-4 group">
         <div className="w-12 h-12 rounded-full border border-primary/20 p-0.5 overflow-hidden transition-transform group-hover:scale-105">
-          <img src={logo} alt="Logo" width={48} height={48} className="w-full h-full object-cover rounded-full" />
+          <img src={logo} alt="Logo" className="w-full h-full object-cover rounded-full" />
         </div>
         <div className="flex flex-col">
           <span className="font-display text-lg font-bold tracking-tighter text-black dark:text-white group-hover:text-primary transition-colors">MIRASCO</span>
@@ -38,7 +35,7 @@ const SidebarContent = memo(({ navItems, pathname, logout }: { navItems: any[], 
         return (
           <div key={item.name}>
             <Link
-              href={item.path}
+              to={item.path}
               className={`flex items-center space-x-4 px-4 py-3.5 rounded-xl transition-all duration-300 group
                 ${isActive
                   ? 'bg-primary/10 text-primary border border-primary/20 shadow-[0_0_20px_rgba(212,175,55,0.05)]'
@@ -73,42 +70,24 @@ const SidebarContent = memo(({ navItems, pathname, logout }: { navItems: any[], 
 
 SidebarContent.displayName = 'SidebarContent';
 
-export default function AdminLayout({ children }: { children: React.ReactNode }) {
+export default function AdminLayout() {
   const { isAdmin, loading, logout } = useAdminAuth();
   const { theme, toggleTheme } = useTheme();
-  const { pathname } = useLocation();
-  const router = useRouter();
+  const location = useLocation();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isProfileOpen, setIsProfileOpen] = useState(false);
 
-  const [isAllowedHost, setIsAllowedHost] = useState(true);
-
-  // If on the login page, skip the auth guard entirely — just render the page
-  const isLoginPage = pathname === '/admin/login';
-
-  useEffect(() => {
-    const host = window.location.hostname;
-    const allowed = ALLOWED_HOSTS.some(h => host === h || host.startsWith('localhost'));
-    setIsAllowedHost(allowed);
-    if (!allowed) {
-      window.location.replace('/');
-    }
-  }, []);
+  // Block access if not on the admin subdomain
+  if (!isAllowedHost) {
+    window.location.replace('/');
+    return null;
+  }
 
   // Close menus on navigation
   useEffect(() => {
     setIsMobileMenuOpen(false);
     setIsProfileOpen(false);
-  }, [pathname]);
-
-  if (!isAllowedHost) {
-    return null;
-  }
-
-  // Bypass layout shell for the login page
-  if (isLoginPage) {
-    return <>{children}</>;
-  }
+  }, [location.pathname]);
 
   if (loading) {
     return (
@@ -123,8 +102,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   }
 
   if (!isAdmin) {
-    router.replace('/admin/login');
-    return null;
+    return <Navigate to="/admin/login" replace />;
   }
 
   const navItems = [
@@ -151,7 +129,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     <div className="min-h-screen bg-background text-black dark:text-white flex font-body overflow-hidden selection:bg-primary/20 selection:text-primary">
       {/* Desktop Sidebar */}
       <div className="hidden lg:flex w-72 h-screen sticky top-0 flex-col transition-all duration-300 shrink-0">
-        <SidebarContent navItems={navItems} pathname={pathname} logout={logout} />
+        <SidebarContent navItems={navItems} pathname={location.pathname} logout={logout} />
       </div>
 
       {/* Cinematic Mobile Full-Screen Menu */}
@@ -178,7 +156,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
               </div>
 
               {navItems.map((item, i) => {
-                const isActive = pathname === item.path;
+                const isActive = location.pathname === item.path;
                 const Icon = item.icon;
                 return (
                   <motion.div
@@ -188,9 +166,9 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                     transition={{ delay: i * 0.05 }}
                   >
                     <Link
-                      href={item.path}
+                      to={item.path}
                       className={`flex items-center space-x-6 px-4 py-4 rounded-2xl transition-all
-                        ${pathname === item.path ? 'text-primary bg-primary/5' : 'text-black/90 dark:text-white/40'}
+                        ${isActive ? 'text-primary bg-primary/5' : 'text-black/90 dark:text-white/40'}
                       `}
                     >
                       <Icon size={20} />
@@ -222,7 +200,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           <div className="flex items-center gap-6">
             <div>
               <h1 className="font-display text-2xl font-light italic text-black/90 dark:text-white/90">
-                {navItems.find((i) => i.path === pathname)?.name || 'Management'}
+                {navItems.find((i) => i.path === location.pathname)?.name || 'Management'}
               </h1>
             </div>
           </div>
@@ -249,7 +227,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                 className="h-10 w-10 rounded-full bg-gradient-to-tr from-[#D4af37]/20 to-[#D4af37]/40 p-[1px] transition-transform hover:scale-105 active:scale-95 overflow-hidden"
               >
                 <div className="h-full w-full rounded-full bg-background flex items-center justify-center border border-primary/20 overflow-hidden">
-                  <img src={logo} alt="M" width={40} height={40} className="w-full h-full object-cover rounded-full" />
+                  <img src={logo} alt="M" className="w-full h-full object-cover rounded-full" />
                 </div>
               </button>
 
@@ -275,7 +253,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
                       <div className="p-3 space-y-1">
                         <Link
-                          href="/admin/security"
+                          to="/admin/security"
                           className="flex items-center space-x-3 p-4 rounded-xl text-black dark:text-white/60 hover:text-primary hover:bg-primary/5 transition-all group"
                         >
                           <ShieldCheck size={18} className="group-hover:scale-110 transition-transform" />
@@ -302,7 +280,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           <div className="absolute top-0 right-0 w-96 h-96 bg-[#D4af37]/5 blur-[120px] pointer-events-none rounded-full -translate-y-1/2 translate-x-1/2" />
 
           <div className="relative z-10 max-w-7xl mx-auto">
-            {children}
+            <Outlet />
           </div>
         </main>
       </div>
@@ -314,14 +292,14 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           style={{ transform: 'translateZ(0)' }}
         >
           {primaryMobileItems.map((item) => {
-            const isActive = pathname === item.path;
+            const isActive = location.pathname === item.path;
             const Icon = item.icon;
             return (
               <Link
                 key={item.name}
-                href={item.path}
+                to={item.path}
                 className={`relative p-4 rounded-2xl transition-all duration-500
-                  ${pathname === item.path ? 'text-primary' : 'text-black/90 dark:text-white/20 hover:text-black/90 dark:text-white/40'}
+                  ${isActive ? 'text-primary' : 'text-black/90 dark:text-white/20 hover:text-black/90 dark:text-white/40'}
                 `}
               >
                 <Icon size={20} />
@@ -339,7 +317,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             onClick={() => setIsMobileMenuOpen(true)}
             className="relative w-14 h-14 bg-primary text-black rounded-2xl flex items-center justify-center shadow-xl shadow-primary/20 transition-transform active:scale-90 overflow-hidden p-0.5"
           >
-            <img src={logo} alt="M" width={56} height={56} className="w-full h-full object-cover rounded-2xl" />
+            <img src={logo} alt="M" className="w-full h-full object-cover rounded-2xl" />
           </button>
         </div>
       </div>

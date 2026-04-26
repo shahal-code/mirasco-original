@@ -1,7 +1,4 @@
-"use client";
-
 import { motion, AnimatePresence } from "framer-motion";
-
 import logo from "@/assets/mirasco-logo-transparent.png";
 
 interface LoadingScreenProps {
@@ -28,20 +25,16 @@ const LoadingScreen = ({ visible }: LoadingScreenProps) => {
           />
 
           {/* Logo */}
-          <motion.div
+          <motion.img
+            src={logo}
+            alt="Mirasco Events"
+            width={140}
+            height={140}
+            className="relative z-10 object-contain"
             initial={{ opacity: 0, scale: 0.7 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1, ease: [0.25, 0.46, 0.45, 0.94] }}
-            className="relative z-10"
-          >
-            <img 
-              src={logo}
-              alt="Mirasco Events"
-              width={140}
-              height={140}
-              className="object-contain"
-            />
-          </motion.div>
+          />
 
           <motion.span
             className="relative z-10 mt-6 font-body text-xs uppercase tracking-[0.4em] font-medium text-white/70 ml-2"

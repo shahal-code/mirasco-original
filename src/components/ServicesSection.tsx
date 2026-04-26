@@ -1,5 +1,3 @@
-"use client";
-
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { useState, useEffect } from "react";
@@ -7,19 +5,19 @@ import api from "../lib/api";
 
 const defaultServices = [
   {
-    image: "https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=2070&auhref=format&fit=crop",
+    image: "https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=2070&auto=format&fit=crop",
     title: "Cinematic Stages",
     desc: "Bespoke stage architecture designed to transform your vows into a cinematic masterpiece. From grand royale to minimalist chic.",
     tag: "Architecture"
   },
   {
-    image: "https://images.unsplash.com/photo-1590602847861-f357a9332bbc?q=80&w=2070&auhref=format&fit=crop",
+    image: "https://images.unsplash.com/photo-1590602847861-f357a9332bbc?q=80&w=2070&auto=format&fit=crop",
     title: "Acoustic Excellence",
     desc: "Precision audio engineering using concert-grade line arrays and digital soundscapes for crystal-clear fidelity.",
     tag: "Sound"
   },
   {
-    image: "https://images.unsplash.com/photo-1514525253344-99a42999aa2e?q=80&w=2070&auhref=format&fit=crop",
+    image: "https://images.unsplash.com/photo-1514525253344-99a42999aa2e?q=80&w=2070&auto=format&fit=crop",
     title: "Luminescent Artistry",
     desc: "Multi-layered lighting production and cinematic SFX that paint your celebration with emotional depth.",
     tag: "Illumination"

@@ -3,40 +3,40 @@ import { BrowserRouter, Route, Routes, Navigate } from "react-router-dom";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import Index from "@/views/Index";
-import About from "@/views/About";
-import Stages from "@/views/Stages";
-import Sound from "@/views/Sound";
-import Lights from "@/views/Lights";
-import Contact from "@/views/Contact";
-import ProductionDetails from "@/views/ProductionDetails";
-import Maintenance from "@/views/Maintenance";
-import BookingPage from "@/views/BookingPage";
-import NotFound from "@/views/NotFound";
-import ScrollToTop from "@/components/ScrollToTop";
-import ProtectedRoute from "@/components/ProtectedRoute";
+import Index from "./pages/Index";
+import About from "./pages/About";
+import Stages from "./pages/Stages";
+import Sound from "./pages/Sound";
+import Lights from "./pages/Lights";
+import Contact from "./pages/Contact";
+import ProductionDetails from "./pages/ProductionDetails";
+import Maintenance from "./pages/Maintenance";
+import BookingPage from "./pages/BookingPage";
+import NotFound from "./pages/NotFound.tsx";
+import ScrollToTop from "./components/ScrollToTop";
+import ProtectedRoute from "./components/ProtectedRoute";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/react";
 
-import AdminLayout from "@/layouts/AdminLayout";
-import Login from "@/views/admin/Login";
-import Dashboard from "@/views/admin/Dashboard";
-import Bookings from "@/views/admin/Bookings";
-import Settings from "@/views/admin/Settings";
-import ManageHome from "@/views/admin/ManageHome";
-import ManageServices from "@/views/admin/ManageServices";
-import ManageTestimonials from "@/views/admin/ManageTestimonials";
-import ManageReels from "@/views/admin/ManageReels";
-import ManageAbout from "@/views/admin/ManageAbout";
-import ManageProduction from "@/views/admin/ManageProduction";
-import ManageStages from "@/views/admin/ManageStages";
-import Security from "@/views/admin/Security";
+import AdminLayout from "./layouts/AdminLayout";
+import Login from "./pages/admin/Login";
+import Dashboard from "./pages/admin/Dashboard";
+import Bookings from "./pages/admin/Bookings";
+import Settings from "./pages/admin/Settings";
+import ManageHome from "./pages/admin/ManageHome.tsx";
+import ManageServices from "./pages/admin/ManageServices.tsx";
+import ManageTestimonials from "./pages/admin/ManageTestimonials.tsx";
+import ManageReels from "./pages/admin/ManageReels.tsx";
+import ManageAbout from "./pages/admin/ManageAbout.tsx";
+import ManageProduction from "./pages/admin/ManageProduction.tsx";
+import ManageStages from "./pages/admin/ManageStages.tsx";
+import Security from "./pages/admin/Security.tsx";
 
-import { ThemeProvider } from "@/context/ThemeContext";
+import { ThemeProvider } from "./context/ThemeContext";
 
 const queryClient = new QueryClient();
 
-const isAdminSubdomain = typeof window !== 'undefined' && window.location.hostname === 'adminpanel.mirasco.in';
+const isAdminSubdomain = window.location.hostname === 'adminpanel.mirasco.in';
 
 const App = () => (
   <QueryClientProvider client={queryClient}>

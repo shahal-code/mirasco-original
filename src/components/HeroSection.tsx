@@ -1,19 +1,18 @@
-"use client";
-
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, Play, Volume2, ArrowUpRight } from "lucide-react";
-import { Link } from 'react-router-dom';
+import { Link } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { useSettings } from "../hooks/useSettings";
 import { useContent } from "../hooks/useContent";
-
 import mirascoLogo from "../assets/mirasco-logo-transparent.png";
+
+const FALLBACK_VIDEO = "https://assets.mixkit.co/videos/preview/mixkit-grand-ballroom-with-chandeliers-and-tables-42790-large.mp4";
 
 const HeroSection = () => {
   const [isLoaded, setIsLoaded] = useState(false);
   const { settings } = useSettings();
   const { getContentValue } = useContent();
-  const videoSrc = settings?.heroVideoUrl || "https://assets.mixkit.co/videos/preview/mixkit-grand-ballroom-with-chandeliers-and-tables-42790-large.mp4";
+  const videoSrc = settings?.heroVideoUrl || FALLBACK_VIDEO;
   const videoRotation = settings?.heroVideoRotation ?? 0;
 
   useEffect(() => {
@@ -28,12 +27,10 @@ const HeroSection = () => {
     <section className="relative w-full overflow-hidden bg-[#0D0D0D] flex items-center justify-center" style={{ height: '100dvh' }}>
 
       {/* Mobile-only logo — top left, scrolls away with the hero */}
-      <Link href="/" className="absolute top-5 left-5 z-40 md:hidden">
-        <img 
+      <Link to="/" className="absolute top-5 left-5 z-40 md:hidden">
+        <img
           src={mirascoLogo}
           alt="Mirasco"
-          width={120}
-          height={60}
           className="h-16 w-auto object-contain drop-shadow-[0_2px_12px_rgba(0,0,0,0.6)]"
         />
       </Link>
@@ -74,13 +71,11 @@ const HeroSection = () => {
       <div className="absolute inset-0 z-0 overflow-hidden">
         <div className="absolute inset-0 bg-black/40 z-10" />
         <video
+          key={videoSrc + videoRotation}
           autoPlay
           muted
           loop
           playsInline
-          preload="auto"
-          poster={videoSrc ? videoSrc.replace(/\.mp4$/i, '.jpg') : undefined}
-          src={videoSrc}
           className="absolute inset-0 w-full h-full object-cover opacity-80"
           style={{
             objectFit: 'cover',
@@ -89,7 +84,9 @@ const HeroSection = () => {
               ? { width: '100vh', height: '100vw', top: '50%', left: '50%', translate: '-50% -50%', position: 'absolute' }
               : {})
           }}
-        />
+        >
+          <source src={videoSrc} type="video/mp4" />
+        </video>
       </div>
 
       {/* Central Floating Branding */}
@@ -118,14 +115,14 @@ const HeroSection = () => {
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-8 pt-8">
               <Link
-                href="/book"
+                to="/book"
                 className="group relative flex items-center gap-4 text-[#E8D5B5] font-body text-xs uppercase tracking-[0.4em] font-black"
               >
                 Reserve Your Event
                 <div className="w-12 h-px bg-[#E8D5B5] transition-all group-hover:w-20" />
               </Link>
 
-              <Link href="/stages" className="flex items-center gap-3 text-white/40 hover:text-white transition-colors">
+              <Link to="/stages" className="flex items-center gap-3 text-white/40 hover:text-white transition-colors">
                 <div className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center">
                   <ArrowUpRight size={14} />
                 </div>

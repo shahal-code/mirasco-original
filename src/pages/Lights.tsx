@@ -1,10 +1,8 @@
-"use client";
-
 import { motion } from "framer-motion";
 import MainLayout from "@/layouts/MainLayout";
-import { Mic2, Radio, Music, Waves, Sliders, Volume2, Activity, Headphones } from "lucide-react";
+import { Zap, Sun, Sparkles, Eye, Palette, Layers, Box, Maximize2 } from "lucide-react";
 
-const Sound = () => {
+const Lights = () => {
   return (
     <MainLayout>
       <div className="bg-[#1A0406] text-white min-h-screen pt-20 overflow-hidden">
@@ -18,8 +16,8 @@ const Sound = () => {
             className="absolute inset-0 z-0"
           >
             <img 
-              src="https://images.unsplash.com/photo-1590602847861-f357a9332bbc?q=80&w=2070&auhref=format&fit=crop" 
-              alt="Professional Audio Engineering" 
+              src="https://images.unsplash.com/photo-1514525253344-99a42999aa2e?q=80&w=2070&auto=format&fit=crop" 
+              alt="Elite Lighting Production" 
               className="w-full h-full object-cover opacity-50 grayscale"
             />
           </motion.div>
@@ -31,15 +29,15 @@ const Sound = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1 }}
             >
-              <p className="font-body text-xs uppercase tracking-[0.5em] text-[#D4af37] mb-6">Acoustic Excellence</p>
+              <p className="font-body text-xs uppercase tracking-[0.5em] text-[#D4af37] mb-6">Luminescent Illumination</p>
               <h1 className="font-display text-5xl md:text-8xl font-light italic leading-tight">
-                Elite <span className="text-[#D4af37] font-bold not-italic">Sound</span>
+                Elite <span className="text-[#D4af37] font-bold not-italic">Lights</span>
               </h1>
             </motion.div>
           </div>
         </section>
 
-        {/* --- AUDIO STACK SECTION --- */}
+        {/* --- LIGHTING ARCHITECTURE --- */}
         <section className="py-24 md:py-40">
           <div className="mx-auto max-w-7xl px-6">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
@@ -47,18 +45,18 @@ const Sound = () => {
               >
                 <div className="flex items-center gap-4 mb-6">
                   <div className="h-px w-12 bg-[#D4af37]" />
-                  <p className="font-body text-xs uppercase tracking-[0.5em] text-[#D4af37]">Precision Engineering</p>
+                  <p className="font-body text-xs uppercase tracking-[0.5em] text-[#D4af37]">Visual Mastery</p>
                 </div>
-                <h2 className="font-display text-4xl md:text-6xl font-bold mb-8">The Audio <span className="text-white/20">Experience.</span></h2>
+                <h2 className="font-display text-4xl md:text-6xl font-bold mb-8">Painting With <span className="text-white/20">Light.</span></h2>
                 <p className="font-body text-white/60 text-lg leading-relaxed mb-12">
-                  At Mirasco, we don't just amplify sound; we sculpt it. Our proprietary audio stack ensures every whisper of a vow and every beat of the celebration is experienced with crystal-clear fidelity.
+                  Lighting is the emotional heartbeat of an event. We design multi-layered luminescent environments that transform venues from static spaces into living, breathing cinematic experiences.
                 </p>
                 
                 <div className="space-y-8">
                   {[
-                    { icon: Waves, title: "Line Array Precision", desc: "Symmetrically balanced line-arrays that ensure uniform sound pressure from the first row to the last." },
-                    { icon: Sliders, title: "Digital Sculpting", desc: "Live-mixing by veteran engineers using Allen & Heath digital ecosystems for surgical frequency control." },
-                    { icon: Radio, title: "RF Integrity", desc: "Advanced radio-frequency management for zero-latency, interference-free wireless microphone performance." }
+                    { icon: Palette, title: "Dynamic Themes", desc: "Programmable LED ecosystems that transition from elegant sunset washes to high-energy party vibes." },
+                    { icon: Layers, title: "Atmospheric Layers", desc: "Coordinating moving heads, architectural washes, and pin-spotting for perfect depth and focus." },
+                    { icon: Sparkles, title: "Cinematic SFX", desc: "Cold pyrotechnics, intelligent lasers, and atmospheric haze designed to amplify visual drama." }
                   ].map((feature, i) => (
                     <div key={i} className="flex gap-6 group">
                       <div className="shrink-0 text-[#D4af37] group-hover:scale-110 transition-transform">
@@ -77,30 +75,30 @@ const Sound = () => {
                 className="relative rounded-3xl overflow-hidden border border-white/10 shadow-2xl"
               >
                 <img 
-                  src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?q=80&w=2070&auhref=format&fit=crop" 
-                  alt="Sound Engineering Unit" 
-                  className="w-full aspect-square object-cover"
+                  src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?q=80&w=2070&auto=format&fit=crop" 
+                  alt="Lighting Rig Setup" 
+                  className="w-full aspect-[4/5] object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
               </motion.div>
             </div>
           </div>
         </section>
 
-        {/* --- SYSTEM CAPABILITIES --- */}
+        {/* --- FIXTURES GALLERY --- */}
         <section className="py-24 md:py-40 bg-[#25080A]">
           <div className="mx-auto max-w-7xl px-6">
             <div className="text-center mb-20">
-              <p className="font-body text-xs uppercase tracking-[0.4em] text-[#D4af37] mb-4">The Rig</p>
-              <h2 className="font-display text-4xl md:text-7xl font-light italic">Sonic <span className="font-bold not-italic">Superiority</span></h2>
+              <p className="font-body text-xs uppercase tracking-[0.4em] text-[#D4af37] mb-4">The Armory</p>
+              <h2 className="font-display text-4xl md:text-7xl font-light italic">Luminous <span className="font-bold not-italic">Engineering</span></h2>
             </div>
             
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
               {[
-                { title: "Point Source", desc: "High-definition point source systems for intimate garden weddings.", icon: Volume2 },
-                { icon: Music, title: "Concert Arrays", desc: "Massive scale line-arrays for fests and stadium-level ceremonies.", },
-                { icon: Activity, title: "Tuned Subs", desc: "Physically-felt low frequency management for high-energy dance floors.", },
-                { icon: Headphones, title: "Silent Disco", desc: "Creative wireless headphone solutions for after-parties and noise-sensitive zones." }
+                { title: "Intelligent Moving Heads", desc: "DMX-controlled beam, spot, and wash fixtures for dynamic motion graphics.", icon: Maximize2 },
+                { icon: Sun, title: "Architectural Uplighting", desc: "High-power wireless LED pars for painting venue facades and trees in light.", },
+                { icon: Zap, title: "Cold Pyrotechnics", desc: "Indoor-safe sparkular machines for grand entrances and stage highlights.", },
+                { icon: Eye, title: "Precision Lasers", desc: "Full-color laser architecture for high-tech fests and grand galas." }
               ].map((item, i) => (
                 <motion.div
                   key={i}
@@ -120,13 +118,13 @@ const Sound = () => {
         {/* --- TECHNICAL SPECS --- */}
         <section className="py-24 md:py-40 px-6">
           <div className="mx-auto max-w-4xl bg-white/5 border border-white/10 rounded-3xl p-8 md:p-16">
-            <h3 className="font-display text-3xl font-bold mb-12 text-center">Audio Standards</h3>
+            <h3 className="font-display text-3xl font-bold mb-12 text-center">Lighting Standards</h3>
             <div className="space-y-6">
               {[
-                { label: "Hardware Ecosystem", value: "JBL Professional / RCF / Yamaha" },
-                { label: "Guest Capacity", value: "Up to 5000+ per setup" },
-                { label: "Mixing Protocol", value: "Dante Digital Audio Network" },
-                { label: "Processing", value: "Real-time Acoustic Analytics" }
+                { label: "Control Protocol", value: "MA Lighting (GrandMA) / DMX512" },
+                { label: "Fixture Count", value: "Scalable from 20 to 500+ Fixtures" },
+                { label: "Power Efficiency", value: "100% LED Low-Thermal Impact" },
+                { label: "Live Visuals", value: "Resolume Arena Media Integration" }
               ].map((spec, i) => (
                 <div key={i} className="flex justify-between items-center py-4 border-b border-white/10">
                   <span className="font-body text-sm text-white/60">{spec.label}</span>
@@ -140,13 +138,13 @@ const Sound = () => {
         {/* --- FINAL CTA --- */}
         <section className="py-24 text-center">
           <h2 className="font-display text-3xl md:text-5xl font-light italic mb-12">
-            Hear the <span className="text-[#D4af37] font-bold not-italic">Difference.</span>
+            Visualize the <span className="text-[#D4af37] font-bold not-italic">Immersion.</span>
           </h2>
           <a
             href="/contact"
             className="bg-[#D4af37] text-black hover:bg-white transition-all px-12 py-5 rounded-full font-body text-xs uppercase tracking-widest font-bold"
           >
-            Request Audio Consultation
+            Light Up Your Event
           </a>
         </section>
 
@@ -155,4 +153,4 @@ const Sound = () => {
   );
 };
 
-export default Sound;
+export default Lights;

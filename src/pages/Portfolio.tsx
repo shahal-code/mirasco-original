@@ -1,5 +1,3 @@
-"use client";
-
 import MainLayout from "../layouts/MainLayout";
 import WorksShowcase from "../components/WorksShowcase";
 

@@ -1,5 +1,3 @@
-"use client";
-
 import { useEffect, useState } from 'react';
 import api from '../../lib/api';
 import { Calendar, Inbox, Activity, Loader2 } from 'lucide-react';

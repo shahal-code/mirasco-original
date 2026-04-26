@@ -24,11 +24,13 @@ export const useSettings = () => {
         setLoading(false);
       }
     };
+
     fetchSettings();
   }, []);
 
   const getFullWhatsAppNumber = () => {
     if (!settings) return '';
+    // Strip everything except digits
     const cleanCC = settings.whatsappCountryCode.replace(/\D/g, '');
     const cleanNum = settings.whatsappNumber.replace(/\D/g, '');
     return `${cleanCC}${cleanNum}`;

@@ -1,17 +1,13 @@
-"use client";
-
 import { useState, useEffect } from "react";
-import { Link } from 'react-router-dom';
-import { useLocation } from 'react-router-dom';
+import { Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, MessageSquare, Calendar, Home, Phone } from "lucide-react";
-
 import clientLogo from "@/assets/mirasco-logo-transparent.png";
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const { pathname } = useLocation();
+  const location = useLocation();
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 50);
@@ -27,7 +23,7 @@ const Navbar = () => {
     { name: "Contact", href: "/contact" },
   ];
 
-  const isActive = (path: string) => pathname === path;
+  const isActive = (path: string) => location.pathname === path;
 
   return (
     <>
@@ -37,14 +33,8 @@ const Navbar = () => {
           }`}
       >
         <div className="mx-auto max-w-7xl px-8 flex items-center justify-between">
-          <Link href="/" className="relative z-[110]">
-            <img 
-              src={clientLogo} 
-              alt="Mirasco" 
-              width={160}
-              height={40}
-              className="h-10 w-auto object-contain" 
-            />
+          <Link to="/" className="relative z-[110]">
+            <img src={clientLogo} alt="Mirasco" className="h-10 w-auto object-contain" />
           </Link>
 
           <div className={`flex items-center gap-12 px-10 py-4 rounded-full transition-all duration-500 ${isScrolled ? "bg-white/5 backdrop-blur-2xl border border-white/10 shadow-2xl" : "bg-transparent"
@@ -52,7 +42,7 @@ const Navbar = () => {
             {navLinks.map((link) => (
               <Link
                 key={link.name}
-                href={link.href}
+                to={link.href}
                 className={`font-body text-[10px] uppercase tracking-[0.3em] font-bold transition-colors ${isActive(link.href) ? "text-[#E8D5B5]" : "text-white/60 hover:text-white"
                   }`}
               >
@@ -62,7 +52,7 @@ const Navbar = () => {
           </div>
 
           <Link
-            href="/book"
+            to="/book"
             className="bg-[#E8D5B5] text-[#0D0D0D] px-8 py-3 rounded-full font-body text-[10px] uppercase tracking-[0.2em] font-black hover:scale-105 transition-transform"
           >
             Reserve Event
@@ -75,7 +65,7 @@ const Navbar = () => {
       {/* Mobile Bottom-Docked Action Bar */}
       <nav className="fixed bottom-6 left-6 right-6 z-[100] md:hidden">
         <div className="bg-[#0D0D0D]/80 backdrop-blur-2xl border border-white/10 rounded-3xl p-3 flex items-center justify-between shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
-          <Link href="/" className={`p-4 rounded-2xl flex flex-col items-center gap-1 ${isActive('/') ? 'text-[#E8D5B5]' : 'text-white/40'}`}>
+          <Link to="/" className={`p-4 rounded-2xl flex flex-col items-center gap-1 ${isActive('/') ? 'text-[#E8D5B5]' : 'text-white/40'}`}>
             <Home size={20} />
             <span className="text-[8px] uppercase tracking-widest font-bold">Home</span>
           </Link>
@@ -85,7 +75,7 @@ const Navbar = () => {
             <span className="text-[8px] uppercase tracking-widest font-bold">WhatsApp</span>
           </a>
 
-          <Link href="/book" className="bg-[#E8D5B5] text-[#0D0D0D] p-4 rounded-2xl flex flex-col items-center gap-1 shadow-lg">
+          <Link to="/book" className="bg-[#E8D5B5] text-[#0D0D0D] p-4 rounded-2xl flex flex-col items-center gap-1 shadow-lg">
             <Calendar size={20} />
             <span className="text-[8px] uppercase tracking-widest font-black">Book</span>
           </Link>
@@ -111,13 +101,7 @@ const Navbar = () => {
             className="fixed inset-0 z-[120] bg-[#0D0D0D] flex flex-col p-10 md:hidden"
           >
             <div className="flex justify-between items-center mb-20">
-              <img 
-                src={clientLogo} 
-                alt="Mirasco" 
-                width={120}
-                height={32}
-                className="h-8 w-auto" 
-              />
+              <img src={clientLogo} alt="Mirasco" className="h-8 w-auto" />
               <button onClick={() => setMobileMenuOpen(false)} className="p-4 rounded-full bg-white/5 text-white">
                 <X size={24} />
               </button>
@@ -133,7 +117,7 @@ const Navbar = () => {
                   transition={{ delay: i * 0.1 }}
                 >
                   <Link
-                    href={link.href}
+                    to={link.href}
                     onClick={() => setMobileMenuOpen(false)}
                     className="font-display text-5xl font-light italic text-white hover:text-[#E8D5B5] transition-colors"
                   >

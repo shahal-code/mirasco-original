@@ -1,7 +1,5 @@
-"use client";
-
 import { motion } from "framer-motion";
-import { Link } from 'react-router-dom';
+import { Link } from "react-router-dom";
 import { Instagram, Mail, MessageCircle, MapPin, ArrowRight } from "lucide-react";
 import { useSettings } from "../hooks/useSettings";
 
@@ -98,7 +96,7 @@ const ContactSection = ({ onBookClick }: ContactSectionProps) => {
             </div>
             
             <Link
-              href="/book"
+              to="/book"
               className="bg-primary text-black px-16 py-6 rounded-full font-body text-xs uppercase tracking-[0.3em] font-bold shadow-[0_20px_50px_rgba(212,175,55,0.3)] hover:bg-white transition-all flex items-center gap-4 group"
             >
               Start a Bespoke Project

@@ -1,11 +1,11 @@
 import { useState, useEffect } from 'react';
-import { useRouter } from 'next/navigation';
+import { useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
 
 export const useAdminAuth = () => {
   const [isAdmin, setIsAdmin] = useState(false);
   const [loading, setLoading] = useState(true);
-  const router = useRouter();
+  const navigate = useNavigate();
 
   useEffect(() => {
     const checkAuth = () => {
@@ -34,7 +34,7 @@ export const useAdminAuth = () => {
     const handleUnauthorized = () => {
       setIsAdmin(false);
       toast.error('Session expired. Please log in again.');
-      router.push('/admin/login');
+      navigate('/admin/login');
     };
 
     window.addEventListener('auth-unauthorized', handleUnauthorized);
@@ -42,12 +42,12 @@ export const useAdminAuth = () => {
     return () => {
       window.removeEventListener('auth-unauthorized', handleUnauthorized);
     };
-  }, [router]);
+  }, [navigate]);
 
   const logout = () => {
     localStorage.removeItem('adminInfo');
     setIsAdmin(false);
-    router.push('/admin/login');
+    navigate('/admin/login');
     toast.success('Logged out successfully');
   };
 

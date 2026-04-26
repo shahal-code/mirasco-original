@@ -1,11 +1,8 @@
-"use client";
-
 import { motion } from "framer-motion";
-import { Link } from 'react-router-dom';
+import { Link } from "react-router-dom";
 import { Mic2, Sparkles, Zap, Flame } from "lucide-react";
 import { useState, useEffect } from "react";
 import api from "../lib/api";
-
 
 const ProductionSection = () => {
   const [headline, setHeadline] = useState("The Art of Light & Fireworks");
@@ -70,7 +67,7 @@ const ProductionSection = () => {
                 isVideoUrl(image) ? (
                   <video src={image} autoPlay muted loop playsInline className="w-full h-full object-cover" />
                 ) : (
-                  <img src={image} alt="Technical Mastery" className="object-cover" />
+                  <img src={image} alt="Technical Mastery" className="w-full h-full object-cover" />
                 )
               ) : (
                 <div className="w-full h-full flex flex-col items-center justify-center p-12 text-center space-y-6">
@@ -116,7 +113,7 @@ const ProductionSection = () => {
               </p>
 
               <Link
-                href="/lights"
+                to="/lights"
                 className="inline-flex items-center gap-3 bg-primary text-black hover:bg-white transition-all px-10 py-5 rounded-full font-body text-[10px] uppercase tracking-[0.3em] font-bold shadow-2xl"
               >
                 Experience the Spectacle

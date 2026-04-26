@@ -1,9 +1,6 @@
-"use client";
-
 import React, { useState, useEffect, useCallback } from 'react';
 import { useDropzone } from 'react-dropzone';
 import api from '../../lib/api';
-import { uploadMedia } from '../../lib/upload';
 import { toast } from 'sonner';
 import { Save, Loader2, Layout, Type, Info, BarChart3, Video, UploadCloud, Link2, Trash2, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -104,7 +101,7 @@ export default function ManageHome() {
     const formData = new FormData();
     formData.append('file', file);
     try {
-      const res = await uploadMedia(file);
+      const res = await api.post('/media/upload', formData);
       setVideoUrlInput(res.data.url);
       setSettings(prev => ({ ...prev, heroVideoUrl: res.data.url }));
       toast.success('Video uploaded! Click Save to apply.');
@@ -149,7 +146,13 @@ export default function ManageHome() {
     }
   };
 
-
+  if (loading) {
+    return (
+      <div className="flex items-center justify-center min-h-[400px]">
+        <Loader2 className="animate-spin text-primary" size={40} />
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-10 max-w-5xl animate-in fade-in slide-in-from-bottom-4">

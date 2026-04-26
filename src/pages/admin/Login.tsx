@@ -1,50 +1,40 @@
-"use client";
-
-import { useState, useEffect } from 'react';
-import { useRouter } from 'next/navigation';
+import { useState } from 'react';
+import { useNavigate, Navigate } from 'react-router-dom';
 import api from '../../lib/api';
 import { toast } from 'sonner';
 import { KeyRound, Mail, Loader2 } from 'lucide-react';
 import { motion } from 'framer-motion';
-
 import logo from '@/assets/mirasco-client-logo.png';
 
 // Only allow access from admin.mirasco.in or localhost (for dev)
 const ALLOWED_HOSTS = ['adminpanel.mirasco.in', 'localhost', '127.0.0.1'];
+const isAllowedHost = ALLOWED_HOSTS.some(h => window.location.hostname === h || window.location.hostname.startsWith('localhost'));
 
 export default function Login() {
-  const [isAllowedHost, setIsAllowedHost] = useState(true);
-  const router = useRouter();
-
-  useEffect(() => {
-    const host = window.location.hostname;
-    const allowed = ALLOWED_HOSTS.some(h => host === h || host.startsWith('localhost'));
-    setIsAllowedHost(allowed);
-    if (!allowed) {
-      window.location.replace('/');
-    }
-  }, []);
+  // If the user is on mirasco.in/admin, quietly redirect them home
+  if (!isAllowedHost) {
+    window.location.replace('/');
+    return null;
+  }
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [errors, setErrors] = useState({ email: '', password: '' });
   const [isLoading, setIsLoading] = useState(false);
+  const navigate = useNavigate();
 
-  useEffect(() => {
-    const userInfoStr = localStorage.getItem('adminInfo');
-    if (userInfoStr) {
-      try {
-        const userInfo = JSON.parse(userInfoStr);
-        if (userInfo && userInfo.token) {
-          router.replace('/admin/dashboard');
-        }
-      } catch (e) {
-        // ignore
+  // If already logged in, skip the login page rendering completely
+  const userInfoStr = localStorage.getItem('adminInfo');
+  if (userInfoStr) {
+    try {
+      const userInfo = JSON.parse(userInfoStr);
+      if (userInfo && userInfo.token) {
+        return <Navigate to="/admin/dashboard" replace />;
       }
+    } catch (e) {
+      // invalid JSON, ignore
     }
-  }, [router]);
-
-  if (!isAllowedHost) return null;
+  }
 
   const validate = () => {
     let isValid = true;
@@ -79,8 +69,7 @@ export default function Login() {
       const response = await api.post('/auth/login', { email, password });
       localStorage.setItem('adminInfo', JSON.stringify(response.data));
       toast.success('Logged in successfully');
-      // Use a hard redirect so the auth hook re-initializes fresh with the new token
-      window.location.href = '/admin/dashboard';
+      navigate('/admin/dashboard', { replace: true });
     } catch (error: any) {
       toast.error(error.response?.data?.message || 'Login failed');
     } finally {
@@ -103,7 +92,7 @@ export default function Login() {
       >
         <div className="text-center mb-10">
           <div className="w-20 h-20 mx-auto mb-6 flex items-center justify-center p-1 bg-gradient-to-tr from-[#D4af37]/20 to-[#D4af37]/40 rounded-full border border-[#D4af37]/30 shadow-[0_0_30px_rgba(212,175,55,0.1)] overflow-hidden">
-             <img src={logo} alt="Logo" width={80} height={80} className="w-full h-full object-cover rounded-full" />
+             <img src={logo} alt="Logo" className="w-full h-full object-cover rounded-full" />
           </div>
           <h2 className="font-display text-4xl font-bold text-black dark:text-white mb-2 tracking-tight">Mirasco <span className="text-[#D4af37] italic">Admin</span></h2>
           <p className="font-body text-[10px] uppercase tracking-[0.4em] text-black/90 dark:text-white/40">Secure Executive Access</p>

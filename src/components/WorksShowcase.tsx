@@ -1,10 +1,7 @@
-"use client";
-
 import { motion, AnimatePresence } from "framer-motion";
 import { useState, useEffect } from "react";
 import { X } from "lucide-react";
 import api from "@/lib/api";
-
 
 // No fallback images — force user to upload their own work
 const dynamicFallbackWorks: any[] = [];
@@ -84,10 +81,10 @@ const WorksShowcase = () => {
                   className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
                 />
               ) : (
-                <img 
+                <img
                   src={work.src}
                   alt={work.title}
-                  className="object-cover transition-all duration-1000 group-hover:scale-110"
+                  className="h-full w-full object-cover transition-all duration-1000 group-hover:scale-110"
                 />
               )}
               <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent opacity-80" />
@@ -123,15 +120,11 @@ const WorksShowcase = () => {
               </button>
 
               <div className="grid grid-cols-1 md:grid-cols-2">
-                <div className="h-96 md:h-full relative min-h-[400px]">
+                <div className="h-96 md:h-full">
                   {works[selected].isVideo ? (
                     <video src={works[selected].src} controls autoPlay className="h-full w-full object-cover" />
                   ) : (
-                    <img 
-                      src={works[selected].src} 
-                      alt={works[selected].title}
-                      className="object-cover" 
-                    />
+                    <img src={works[selected].src} alt={works[selected].title} className="h-full w-full object-cover" />
                   )}
                 </div>
                 <div className="p-12 flex flex-col justify-center space-y-6">

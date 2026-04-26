@@ -1,5 +1,3 @@
-"use client";
-
 import { Dialog, DialogContent, DialogTrigger, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import BookingSection from "./BookingSection";
 import { ReactNode } from "react";
