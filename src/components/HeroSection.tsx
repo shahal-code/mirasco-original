@@ -118,16 +118,16 @@ const HeroSection = () => {
                 to="/book" 
                 className="group relative flex items-center gap-4 text-[#E8D5B5] font-body text-xs uppercase tracking-[0.4em] font-black"
               >
-                Request Access
+                Reserve Your Event
                 <div className="w-12 h-px bg-[#E8D5B5] transition-all group-hover:w-20" />
               </Link>
               
-              <button className="flex items-center gap-3 text-white/40 hover:text-white transition-colors">
+              <Link to="/stages" className="flex items-center gap-3 text-white/40 hover:text-white transition-colors">
                 <div className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center">
                   <Play size={12} className="fill-current" />
                 </div>
-                <span className="font-body text-[10px] uppercase tracking-widest font-bold">Watch Trailer</span>
-              </button>
+                <span className="font-body text-[10px] uppercase tracking-widest font-bold">View Our Work</span>
+              </Link>
             </div>
           </motion.div>
         </div>
