@@ -74,9 +74,11 @@ export async function POST(request: Request) {
         `,
       };
 
-      transporter
-        .sendMail(mailOptions)
-        .catch((err) => console.error("Email error:", err));
+      try {
+        await transporter.sendMail(mailOptions);
+      } catch (err) {
+        console.error("Email error:", err);
+      }
     }
 
     return NextResponse.json(createdBooking, { status: 201 });
