@@ -52,14 +52,53 @@ export const createBooking = async (req, res) => {
         to: process.env.ADMIN_EMAIL || process.env.EMAIL_USER,
         subject: `New Mirasco Booking: ${eventType} by ${name}`,
         html: `
-          <h3>New Bespoke Reservation</h3>
-          <p><strong>Name:</strong> ${name}</p>
-          <p><strong>Phone:</strong> ${phone}</p>
-          <p><strong>Event Type:</strong> ${eventType}</p>
-          <p><strong>Date:</strong> ${new Date(date).toLocaleDateString()}</p>
-          <p><strong>Message:</strong> ${message || 'N/A'}</p>
-          <br/>
-          <p>Please respond to the client promptly.</p>
+          <div style="background-color: #0D0D0D; padding: 40px 20px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #ffffff; text-align: center;">
+            <!-- Logo Container -->
+            <div style="margin-bottom: 40px;">
+              <img src="https://www.mirasco.in/assets/mirasco-logo-transparent-BInaH6r2.png" alt="Mirasco" style="height: 60px; width: auto;" />
+            </div>
+
+            <!-- Main Content Card -->
+            <div style="max-width: 600px; margin: 0 auto; background-color: #1A1A1A; border: 1px solid #333; border-radius: 20px; padding: 40px; text-align: left; box-shadow: 0 20px 40px rgba(0,0,0,0.5);">
+              <h2 style="color: #E8D5B5; font-size: 24px; font-weight: 300; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 30px; border-bottom: 1px solid #333; padding-bottom: 20px;">
+                New Bespoke Reservation
+              </h2>
+
+              <div style="margin-bottom: 25px;">
+                <p style="color: #888; font-size: 10px; text-transform: uppercase; tracking: 2px; margin: 0 0 5px 0;">Client Name</p>
+                <p style="color: #fff; font-size: 18px; margin: 0;">${name}</p>
+              </div>
+
+              <div style="margin-bottom: 25px;">
+                <p style="color: #888; font-size: 10px; text-transform: uppercase; tracking: 2px; margin: 0 0 5px 0;">Contact Number</p>
+                <p style="color: #fff; font-size: 18px; margin: 0;">${phone}</p>
+              </div>
+
+              <div style="margin-bottom: 25px;">
+                <p style="color: #888; font-size: 10px; text-transform: uppercase; tracking: 2px; margin: 0 0 5px 0;">Event Type</p>
+                <span style="display: inline-block; background-color: #E8D5B5; color: #0D0D0D; padding: 4px 12px; border-radius: 4px; font-size: 12px; font-weight: bold; text-transform: uppercase;">${eventType}</span>
+              </div>
+
+              <div style="margin-bottom: 25px;">
+                <p style="color: #888; font-size: 10px; text-transform: uppercase; tracking: 2px; margin: 0 0 5px 0;">Requested Date</p>
+                <p style="color: #fff; font-size: 18px; margin: 0;">${new Date(date).toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</p>
+              </div>
+
+              <div style="margin-bottom: 30px;">
+                <p style="color: #888; font-size: 10px; text-transform: uppercase; tracking: 2px; margin: 0 0 5px 0;">Personal Message</p>
+                <p style="color: #ccc; font-size: 15px; line-height: 1.6; font-style: italic; background-color: #222; padding: 15px; border-radius: 10px; margin: 5px 0 0 0;">"${message || 'No additional details provided.'}"</p>
+              </div>
+
+              <div style="text-align: center; margin-top: 40px; padding-top: 30px; border-t: 1px solid #333;">
+                <p style="color: #E8D5B5; font-size: 12px; font-weight: bold; letter-spacing: 1px;">Action required: Contact the client promptly.</p>
+              </div>
+            </div>
+
+            <!-- Footer -->
+            <div style="margin-top: 40px; color: #444; font-size: 10px; text-transform: uppercase; letter-spacing: 3px;">
+              Kerala &bull; Dubai &bull; London
+            </div>
+          </div>
         `,
       };
 
