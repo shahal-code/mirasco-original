@@ -60,7 +60,7 @@ const Stages = () => {
             <img
               src={heroImage}
               alt="Mirasco Stage Hero"
-              className="w-full h-full object-cover opacity-50 grayscale"
+              className="w-full h-full object-cover opacity-70"
               decoding="async"
             />
           </motion.div>

@@ -89,7 +89,7 @@ const WorksShowcase = () => {
                   <img
                     src={work.src}
                     alt={work.title}
-                    className="h-full w-full object-cover transition-all duration-1000 grayscale-[0.5] group-hover:grayscale-0 group-hover:scale-110"
+                    className="h-full w-full object-cover transition-all duration-1000 group-hover:scale-110"
                   />
                 )}
                 <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent opacity-80" />
