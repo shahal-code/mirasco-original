@@ -29,7 +29,10 @@ const Bookings = lazy(() => import("./pages/admin/Bookings"));
 const ManageServices = lazy(() => import("./pages/admin/ManageServices"));
 const ManageStages = lazy(() => import("./pages/admin/ManageStages"));
 const ManageAbout = lazy(() => import("./pages/admin/ManageAbout"));
-const ManageCatering = lazy(() => import("./pages/admin/ManageCatering"));
+const ManageHome = lazy(() => import("./pages/admin/ManageHome"));
+const ManageProduction = lazy(() => import("./pages/admin/ManageProduction"));
+const ManageReels = lazy(() => import("./pages/admin/ManageReels"));
+const ManageTestimonials = lazy(() => import("./pages/admin/ManageTestimonials"));
 const Settings = lazy(() => import("./pages/admin/Settings"));
 const Security = lazy(() => import("./pages/admin/Security"));
 const Login = lazy(() => import("./pages/admin/Login"));
@@ -75,7 +78,10 @@ const App = () => {
                   <Route path="services" element={<ManageServices />} />
                   <Route path="stages" element={<ManageStages />} />
                   <Route path="about" element={<ManageAbout />} />
-                  <Route path="catering" element={<ManageCatering />} />
+                  <Route path="home" element={<ManageHome />} />
+                  <Route path="production" element={<ManageProduction />} />
+                  <Route path="reels" element={<ManageReels />} />
+                  <Route path="testimonials" element={<ManageTestimonials />} />
                   <Route path="settings" element={<Settings />} />
                   <Route path="security" element={<Security />} />
                 </Route>
