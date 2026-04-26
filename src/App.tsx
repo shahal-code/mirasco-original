@@ -30,6 +30,7 @@ import ManageHome from "./pages/admin/ManageHome.tsx";
 import ManageServices from "./pages/admin/ManageServices.tsx";
 import ManageTestimonials from "./pages/admin/ManageTestimonials.tsx";
 import ManageReels from "./pages/admin/ManageReels.tsx";
+import ManageAbout from "./pages/admin/ManageAbout.tsx";
 import Security from "./pages/admin/Security.tsx";
 
 import { ThemeProvider } from "./context/ThemeContext";
@@ -72,6 +73,7 @@ const App = () => (
                 <Route path="settings" element={<Settings />} />
                 <Route path="security" element={<Security />} />
                 <Route path="home" element={<ManageHome />} />
+                <Route path="about" element={<ManageAbout />} />
                 <Route path="services" element={<ManageServices />} />
                 <Route path="testimonials" element={<ManageTestimonials />} />
                 <Route path="reels" element={<ManageReels />} />
