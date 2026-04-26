@@ -1,9 +1,13 @@
 import { motion } from "framer-motion";
-import { ArrowRight, Star } from "lucide-react";
+import { Star } from "lucide-react";
 import { Link } from "react-router-dom";
-import clientLogo from "@/assets/mirasco-logo-transparent.png";
+import clientLogo from "../assets/mirasco-logo-transparent.png";
+import { useContent } from "../hooks/useContent";
 
 const PhilosophySection = () => {
+  const { getContentValue } = useContent();
+  const headline = getContentValue('about_headline', 'Directing the Extraordinary.');
+  const description = getContentValue('about_description', 'In the world of Mirasco, every event is a narrative waiting to be told. We view hospitality as an art form and stage design as architecture.');
   return (
     <section className="relative bg-[#0D0D0D] py-24 md:py-40 overflow-hidden text-[#F8F8F8]">
       {/* Cinematic watermarks */}
@@ -34,8 +38,7 @@ const PhilosophySection = () => {
               transition={{ delay: 0.2 }}
               className="font-display text-5xl md:text-8xl leading-[0.9] mb-12 text-white font-light italic"
             >
-              LUXURY CATERING <br />
-              <span className="text-[#E8D5B5] not-italic font-bold tracking-tighter">& EVENTS</span>
+              {headline}
             </motion.h2>
             
             <div className="space-y-8 mb-16 max-w-xl">
@@ -46,7 +49,7 @@ const PhilosophySection = () => {
                 transition={{ delay: 0.3 }}
                 className="font-body text-base md:text-lg leading-relaxed text-white/60"
               >
-                In the world of Mirasco, every event is a narrative waiting to be told. We view hospitality as an art form and stage design as architecture. Our philosophy is simple: we direct the extraordinary so you can live it.
+                {description}
               </motion.p>
             </div>
             
