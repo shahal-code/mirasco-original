@@ -1,5 +1,5 @@
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, Play, Volume2 } from "lucide-react";
+import { ArrowRight, Play, Volume2, ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { useSettings } from "../hooks/useSettings";
@@ -124,7 +124,7 @@ const HeroSection = () => {
               
               <Link to="/stages" className="flex items-center gap-3 text-white/40 hover:text-white transition-colors">
                 <div className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center">
-                  <Play size={12} className="fill-current" />
+                  <ArrowUpRight size={14} />
                 </div>
                 <span className="font-body text-[10px] uppercase tracking-widest font-bold">View Our Work</span>
               </Link>
