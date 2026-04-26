@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { useDropzone } from 'react-dropzone';
 import api from '../../lib/api';
+import { uploadMedia } from '../../lib/upload';
 import { toast } from 'sonner';
 import { Save, Loader2, Info, Image as ImageIcon, Sparkles, Award, Target, UploadCloud, Trash2 } from 'lucide-react';
 import { motion } from 'framer-motion';
@@ -77,10 +78,8 @@ export default function ManageAbout() {
   const onImageDrop = useCallback(async (acceptedFiles: File[]) => {
     if (acceptedFiles.length === 0) return;
     setUploadingImage(true);
-    const formData = new FormData();
-    formData.append('file', acceptedFiles[0]);
     try {
-      const res = await api.post('/media/upload', formData);
+      const res = await uploadMedia(acceptedFiles[0]);
       setAboutImage(res.data.url);
       toast.success('Image uploaded!');
     } catch {

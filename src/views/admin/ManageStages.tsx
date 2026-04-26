@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { useDropzone } from 'react-dropzone';
 import { Save, Loader2, Info, Image as ImageIcon, UploadCloud, Trash2, Plus, Grid } from 'lucide-react';
 import api from '../../lib/api';
+import { uploadMedia } from '../../lib/upload';
 import { toast } from 'sonner';
 
 export default function ManageStages() {
@@ -71,10 +72,8 @@ export default function ManageStages() {
   const onHeroDrop = useCallback(async (acceptedFiles: File[]) => {
     if (acceptedFiles.length === 0) return;
     setUploading(true);
-    const formData = new FormData();
-    formData.append('file', acceptedFiles[0]);
     try {
-      const res = await api.post('/media/upload', formData);
+      const res = await uploadMedia(acceptedFiles[0]);
       setHeroImage(res.data.url);
       toast.success('Hero image uploaded!');
     } catch {
@@ -89,9 +88,7 @@ export default function ManageStages() {
     setUploading(true);
     try {
       for (const file of acceptedFiles) {
-        const formData = new FormData();
-        formData.append('file', file);
-        const res = await api.post('/media/upload', formData);
+        const res = await uploadMedia(file);
         setGallery(prev => [...prev, { url: res.data.url, title: 'New Work' }]);
       }
       toast.success('Gallery updated!');

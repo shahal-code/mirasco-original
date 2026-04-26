@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { useDropzone } from 'react-dropzone';
 import api from '../../lib/api';
+import { uploadMedia } from '../../lib/upload';
 import { toast } from 'sonner';
 import { Save, Loader2, Layout, Type, Info, BarChart3, Video, UploadCloud, Link2, Trash2, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -103,7 +104,7 @@ export default function ManageHome() {
     const formData = new FormData();
     formData.append('file', file);
     try {
-      const res = await api.post('/media/upload', formData);
+      const res = await uploadMedia(file);
       setVideoUrlInput(res.data.url);
       setSettings(prev => ({ ...prev, heroVideoUrl: res.data.url }));
       toast.success('Video uploaded! Click Save to apply.');

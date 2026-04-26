@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import api from '../../lib/api';
+import { uploadMedia } from '../../lib/upload';
 import { toast } from 'sonner';
 import { 
   Plus, Search, Edit2, Trash2, Save, X, Loader2, 
@@ -106,7 +107,7 @@ export default function ManageServices() {
 
     try {
       setSaving(true);
-      const response = await api.post('/media/upload', data);
+      const response = await uploadMedia(file);
       setFormData({ 
         ...formData, 
         image: { url: response.data.url, public_id: response.data.public_id } 
