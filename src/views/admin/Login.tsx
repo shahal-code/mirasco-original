@@ -6,7 +6,7 @@ import api from '../../lib/api';
 import { toast } from 'sonner';
 import { KeyRound, Mail, Loader2 } from 'lucide-react';
 import { motion } from 'framer-motion';
-import Image from 'next/image';
+
 import logo from '@/assets/mirasco-client-logo.png';
 
 // Only allow access from admin.mirasco.in or localhost (for dev)
@@ -103,7 +103,7 @@ export default function Login() {
       >
         <div className="text-center mb-10">
           <div className="w-20 h-20 mx-auto mb-6 flex items-center justify-center p-1 bg-gradient-to-tr from-[#D4af37]/20 to-[#D4af37]/40 rounded-full border border-[#D4af37]/30 shadow-[0_0_30px_rgba(212,175,55,0.1)] overflow-hidden">
-             <Image src={logo} alt="Logo" width={80} height={80} className="w-full h-full object-cover rounded-full" />
+             <img src={logo} alt="Logo" width={80} height={80} className="w-full h-full object-cover rounded-full" />
           </div>
           <h2 className="font-display text-4xl font-bold text-black dark:text-white mb-2 tracking-tight">Mirasco <span className="text-[#D4af37] italic">Admin</span></h2>
           <p className="font-body text-[10px] uppercase tracking-[0.4em] text-black/90 dark:text-white/40">Secure Executive Access</p>

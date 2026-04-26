@@ -1,22 +1,19 @@
 import { useState, useEffect } from 'react';
 import api from '../lib/api';
-import { useDataContext, Settings } from '../context/DataContext';
 
-export type { Settings };
+export interface Settings {
+  whatsappNumber: string;
+  whatsappCountryCode: string;
+  whatsappMessageTemplate: string;
+  heroVideoUrl: string;
+  heroVideoRotation: 0 | 90 | 180 | 270;
+}
 
 export const useSettings = () => {
-  const { settings: serverSettings } = useDataContext();
-  const [settings, setSettings] = useState<Settings | null>(serverSettings);
-  const [loading, setLoading] = useState(!serverSettings);
+  const [settings, setSettings] = useState<Settings | null>(null);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    // If we already have server-rendered data, skip the fetch entirely
-    if (serverSettings) {
-      setSettings(serverSettings);
-      setLoading(false);
-      return;
-    }
-    // Fallback for pages without SSR (e.g. admin)
     const fetchSettings = async () => {
       try {
         const res = await api.get('/settings');
@@ -28,7 +25,7 @@ export const useSettings = () => {
       }
     };
     fetchSettings();
-  }, [serverSettings]);
+  }, []);
 
   const getFullWhatsAppNumber = () => {
     if (!settings) return '';

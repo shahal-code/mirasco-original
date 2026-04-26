@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import MainLayout from "@/layouts/MainLayout";
 import { Sliders, Waves, Radio } from "lucide-react";
-import Image from "next/image";
+
 
 const ProductionDetails = () => {
   return (
@@ -18,11 +18,9 @@ const ProductionDetails = () => {
             transition={{ duration: 5, ease: "linear" }}
             className="absolute inset-0 z-0"
           >
-            <Image 
+            <img 
               src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?q=80&w=2070" 
-              alt="Professional Audio Setup" 
-              fill
-              priority
+              alt="Professional Audio Setup"
               className="object-cover opacity-50 grayscale"
             />
           </motion.div>
@@ -79,10 +77,9 @@ const ProductionDetails = () => {
               <motion.div
                 className="relative rounded-3xl overflow-hidden border border-white/10 shadow-2xl aspect-square"
               >
-                <Image 
+                <img 
                   src="https://images.unsplash.com/photo-1590602847861-f357a9332bbc?q=80&w=2070" 
-                  alt="Mixing Console" 
-                  fill
+                  alt="Mixing Console"
                   className="object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
@@ -111,7 +108,7 @@ const ProductionDetails = () => {
                   className="bg-white/5 rounded-2xl overflow-hidden border border-white/5 group hover:border-[#D4af37]/30 transition-all"
                 >
                   <div className="h-48 overflow-hidden relative">
-                    <Image src={sfx.img} alt={sfx.title} fill className="object-cover group-hover:scale-110 transition-transform duration-700" />
+                    <img src={sfx.img} alt={sfx.title} className="object-cover group-hover:scale-110 transition-transform duration-700" />
                   </div>
                   <div className="p-8">
                     <h3 className="font-display text-xl font-bold mb-4">{sfx.title}</h3>

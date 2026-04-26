@@ -2,11 +2,11 @@
 
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, Play, Volume2, ArrowUpRight } from "lucide-react";
-import Link from "next/link";
+import { Link } from 'react-router-dom';
 import { useState, useEffect } from "react";
 import { useSettings } from "../hooks/useSettings";
 import { useContent } from "../hooks/useContent";
-import Image from "next/image";
+
 import mirascoLogo from "../assets/mirasco-logo-transparent.png";
 
 const HeroSection = () => {
@@ -29,13 +29,12 @@ const HeroSection = () => {
 
       {/* Mobile-only logo — top left, scrolls away with the hero */}
       <Link href="/" className="absolute top-5 left-5 z-40 md:hidden">
-        <Image
+        <img 
           src={mirascoLogo}
           alt="Mirasco"
           width={120}
           height={60}
           className="h-16 w-auto object-contain drop-shadow-[0_2px_12px_rgba(0,0,0,0.6)]"
-          priority
         />
       </Link>
 

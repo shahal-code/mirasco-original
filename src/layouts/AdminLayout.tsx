@@ -1,13 +1,13 @@
 "use client";
 
 import { useState, useEffect } from 'react';
-import Link from 'next/link';
+import { Link } from 'react-router-dom';
 import { usePathname, useRouter } from 'next/navigation';
 import { LayoutDashboard, Calendar, Image as ImageIcon, Settings, LogOut, Grid, Menu, X, Sun, Moon, ShieldCheck, User, Zap } from 'lucide-react';
 import { useAdminAuth } from '../hooks/useAdminAuth';
 import { motion, AnimatePresence } from 'framer-motion';
 import logo from '@/assets/mirasco-client-logo.png';
-import Image from 'next/image';
+
 import React, { memo } from 'react';
 import { useTheme } from '../context/ThemeContext';
 
@@ -22,7 +22,7 @@ const SidebarContent = memo(({ navItems, pathname, logout }: { navItems: any[], 
     <div className="p-8 pb-4">
       <Link href="/" className="flex items-center space-x-4 group">
         <div className="w-12 h-12 rounded-full border border-primary/20 p-0.5 overflow-hidden transition-transform group-hover:scale-105">
-          <Image src={logo} alt="Logo" width={48} height={48} className="w-full h-full object-cover rounded-full" />
+          <img src={logo} alt="Logo" width={48} height={48} className="w-full h-full object-cover rounded-full" />
         </div>
         <div className="flex flex-col">
           <span className="font-display text-lg font-bold tracking-tighter text-black dark:text-white group-hover:text-primary transition-colors">MIRASCO</span>
@@ -76,7 +76,7 @@ SidebarContent.displayName = 'SidebarContent';
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   const { isAdmin, loading, logout } = useAdminAuth();
   const { theme, toggleTheme } = useTheme();
-  const pathname = usePathname();
+  const { pathname } = useLocation();
   const router = useRouter();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isProfileOpen, setIsProfileOpen] = useState(false);
@@ -249,7 +249,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                 className="h-10 w-10 rounded-full bg-gradient-to-tr from-[#D4af37]/20 to-[#D4af37]/40 p-[1px] transition-transform hover:scale-105 active:scale-95 overflow-hidden"
               >
                 <div className="h-full w-full rounded-full bg-background flex items-center justify-center border border-primary/20 overflow-hidden">
-                  <Image src={logo} alt="M" width={40} height={40} className="w-full h-full object-cover rounded-full" />
+                  <img src={logo} alt="M" width={40} height={40} className="w-full h-full object-cover rounded-full" />
                 </div>
               </button>
 
@@ -339,7 +339,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             onClick={() => setIsMobileMenuOpen(true)}
             className="relative w-14 h-14 bg-primary text-black rounded-2xl flex items-center justify-center shadow-xl shadow-primary/20 transition-transform active:scale-90 overflow-hidden p-0.5"
           >
-            <Image src={logo} alt="M" width={56} height={56} className="w-full h-full object-cover rounded-2xl" />
+            <img src={logo} alt="M" width={56} height={56} className="w-full h-full object-cover rounded-2xl" />
           </button>
         </div>
       </div>

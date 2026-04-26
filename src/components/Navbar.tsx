@@ -1,17 +1,17 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { Link } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, MessageSquare, Calendar, Home, Phone } from "lucide-react";
-import Image from "next/image";
+
 import clientLogo from "@/assets/mirasco-logo-transparent.png";
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const pathname = usePathname();
+  const { pathname } = useLocation();
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 50);
@@ -38,7 +38,7 @@ const Navbar = () => {
       >
         <div className="mx-auto max-w-7xl px-8 flex items-center justify-between">
           <Link href="/" className="relative z-[110]">
-            <Image 
+            <img 
               src={clientLogo} 
               alt="Mirasco" 
               width={160}
@@ -111,7 +111,7 @@ const Navbar = () => {
             className="fixed inset-0 z-[120] bg-[#0D0D0D] flex flex-col p-10 md:hidden"
           >
             <div className="flex justify-between items-center mb-20">
-              <Image 
+              <img 
                 src={clientLogo} 
                 alt="Mirasco" 
                 width={120}

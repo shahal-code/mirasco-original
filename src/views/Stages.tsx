@@ -2,12 +2,12 @@
 
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import Link from "next/link";
+import { Link } from 'react-router-dom';
 import MainLayout from "@/layouts/MainLayout";
 import { ArrowUpRight, Loader2 } from "lucide-react";
 import api from "@/lib/api";
 
-import Image from "next/image";
+
 
 const Stages = () => {
   const [loading, setLoading] = useState(true);
@@ -56,11 +56,9 @@ const Stages = () => {
             className="absolute inset-0 z-0 will-change-transform"
           >
             {heroImage ? (
-              <Image
+              <img 
                 src={heroImage}
                 alt="Mirasco Stage Hero"
-                fill
-                priority
                 className="object-cover opacity-70"
               />
             ) : (
@@ -121,11 +119,9 @@ const Stages = () => {
                     transition={{ duration: 0.8, delay: (i % 3) * 0.2 }}
                     className="group relative aspect-[4/5] overflow-hidden rounded-xl border border-white/5 bg-white/5"
                   >
-                    <Image 
+                    <img 
                       src={item.url} 
-                      alt={item.title} 
-                      fill
-                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                      alt={item.title}
                       className="object-cover transition-all duration-1000 scale-[1.01] group-hover:scale-110" 
                     />
                     

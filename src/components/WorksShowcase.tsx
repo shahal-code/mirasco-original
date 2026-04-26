@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useState, useEffect } from "react";
 import { X } from "lucide-react";
 import api from "@/lib/api";
-import Image from "next/image";
+
 
 // No fallback images — force user to upload their own work
 const dynamicFallbackWorks: any[] = [];
@@ -84,11 +84,9 @@ const WorksShowcase = () => {
                   className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
                 />
               ) : (
-                <Image
+                <img 
                   src={work.src}
                   alt={work.title}
-                  fill
-                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                   className="object-cover transition-all duration-1000 group-hover:scale-110"
                 />
               )}
@@ -129,10 +127,9 @@ const WorksShowcase = () => {
                   {works[selected].isVideo ? (
                     <video src={works[selected].src} controls autoPlay className="h-full w-full object-cover" />
                   ) : (
-                    <Image 
+                    <img 
                       src={works[selected].src} 
-                      alt={works[selected].title} 
-                      fill
+                      alt={works[selected].title}
                       className="object-cover" 
                     />
                   )}

@@ -1,7 +1,7 @@
 "use client";
 
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { Link } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
 import { forwardRef } from "react";
 import { cn } from "@/lib/utils";
 
@@ -14,7 +14,7 @@ interface NavLinkCompatProps {
 
 const NavLink = forwardRef<HTMLAnchorElement, NavLinkCompatProps>(
   ({ className, activeClassName, href, children, ...props }, ref) => {
-    const pathname = usePathname();
+    const { pathname } = useLocation();
     const isActive = pathname === href;
 
     return (

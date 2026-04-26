@@ -2,10 +2,10 @@
 
 import { motion } from "framer-motion";
 import { Star, Target, Sparkles, Award, ArrowRight } from "lucide-react";
-import Link from "next/link";
+import { Link } from 'react-router-dom';
 import { useContent } from "../hooks/useContent";
 
-import Image from "next/image";
+
 
 const AboutSection = () => {
   const { getContentValue } = useContent();
@@ -86,11 +86,9 @@ const AboutSection = () => {
               className="relative aspect-[4/5] overflow-hidden rounded-sm grayscale-[0.5] hover:grayscale-0 transition-all duration-1000"
             >
               {image ? (
-                <Image
+                <img 
                   src={image}
                   alt="Mirasco Production"
-                  fill
-                  sizes="(max-width: 768px) 100vw, 50vw"
                   className="object-cover"
                 />
               ) : (

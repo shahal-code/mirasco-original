@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import Link from "next/link";
+import { Link } from 'react-router-dom';
 import { Instagram, Mail, MessageCircle, MapPin, ArrowRight } from "lucide-react";
 import { useSettings } from "../hooks/useSettings";
 

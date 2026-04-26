@@ -1,11 +1,11 @@
 "use client";
 
 import { motion } from "framer-motion";
-import Link from "next/link";
+import { Link } from 'react-router-dom';
 import { Mic2, Sparkles, Zap, Flame } from "lucide-react";
 import { useState, useEffect } from "react";
 import api from "../lib/api";
-import Image from "next/image";
+
 
 const ProductionSection = () => {
   const [headline, setHeadline] = useState("The Art of Light & Fireworks");
@@ -70,7 +70,7 @@ const ProductionSection = () => {
                 isVideoUrl(image) ? (
                   <video src={image} autoPlay muted loop playsInline className="w-full h-full object-cover" />
                 ) : (
-                  <Image src={image} alt="Technical Mastery" fill className="object-cover" />
+                  <img src={image} alt="Technical Mastery" className="object-cover" />
                 )
               ) : (
                 <div className="w-full h-full flex flex-col items-center justify-center p-12 text-center space-y-6">
