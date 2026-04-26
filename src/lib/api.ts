@@ -1,9 +1,7 @@
 import axios from 'axios';
 
-// In production (Vercel), use the Render backend URL.
-// In development, use the local Vite proxy (/api → localhost:5000).
-const BASE_URL = import.meta.env.VITE_API_URL || '/api';
-console.log('📡 API Base URL:', BASE_URL);
+// For the unified Next.js architecture, the API routes are under /api
+const BASE_URL = process.env.NEXT_PUBLIC_API_URL || '/api';
 
 const api = axios.create({
   baseURL: BASE_URL,
@@ -12,11 +10,17 @@ const api = axios.create({
 // Request interceptor for adding the bearer token
 api.interceptors.request.use(
   (config) => {
-    const userInfo = localStorage.getItem('adminInfo');
-    if (userInfo) {
-      const { token } = JSON.parse(userInfo);
-      if (token) {
-        config.headers.Authorization = `Bearer ${token}`;
+    if (typeof window !== 'undefined') {
+      const userInfo = localStorage.getItem('adminInfo');
+      if (userInfo) {
+        try {
+          const { token } = JSON.parse(userInfo);
+          if (token) {
+            config.headers.Authorization = `Bearer ${token}`;
+          }
+        } catch (e) {
+          // ignore
+        }
       }
     }
     return config;
@@ -32,7 +36,7 @@ api.interceptors.response.use(
     return response;
   },
   (error) => {
-    if (error.response && error.response.status === 401) {
+    if (typeof window !== 'undefined' && error.response && error.response.status === 401) {
       localStorage.removeItem('adminInfo');
       window.dispatchEvent(new Event('auth-unauthorized'));
     }

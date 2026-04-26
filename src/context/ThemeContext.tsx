@@ -1,3 +1,5 @@
+"use client";
+
 import React, { createContext, useContext, useEffect, useState } from 'react';
 
 type Theme = 'dark' | 'light';
@@ -10,10 +12,14 @@ interface ThemeContextType {
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export const ThemeProvider = ({ children }: { children: React.ReactNode }) => {
-  const [theme, setTheme] = useState<Theme>(() => {
+  const [theme, setTheme] = useState<Theme>('dark');
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
     const saved = localStorage.getItem('mirasco-theme');
-    return (saved as Theme) || 'dark';
-  });
+    if (saved) setTheme(saved as Theme);
+    setMounted(true);
+  }, []);
 
   useEffect(() => {
     const root = window.document.documentElement;

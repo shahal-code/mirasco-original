@@ -1,7 +1,11 @@
+"use client";
+
 import { motion } from "framer-motion";
 import { Star, Target, Sparkles, Award, ArrowRight } from "lucide-react";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import { useContent } from "../hooks/useContent";
+
+import Image from "next/image";
 
 const AboutSection = () => {
   const { getContentValue } = useContent();
@@ -66,7 +70,7 @@ const AboutSection = () => {
                 {paragraph}
               </p>
 
-              <Link to="/contact" className="inline-flex items-center gap-4 text-[#E8D5B5] font-body text-[10px] uppercase tracking-[0.4em] font-black group pt-4">
+              <Link href="/contact" className="inline-flex items-center gap-4 text-[#E8D5B5] font-body text-[10px] uppercase tracking-[0.4em] font-black group pt-4">
                 The Heritage <ArrowRight size={14} className="group-hover:translate-x-2 transition-transform" />
               </Link>
             </motion.div>
@@ -82,10 +86,12 @@ const AboutSection = () => {
               className="relative aspect-[4/5] overflow-hidden rounded-sm grayscale-[0.5] hover:grayscale-0 transition-all duration-1000"
             >
               {image ? (
-                <img
+                <Image
                   src={image}
                   alt="Mirasco Production"
-                  className="w-full h-full object-cover"
+                  fill
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  className="object-cover"
                 />
               ) : (
                 <div className="w-full h-full flex flex-col items-center justify-center p-12 text-center space-y-6 bg-white/5">

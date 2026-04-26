@@ -1,3 +1,5 @@
+"use client";
+
 import { motion } from "framer-motion";
 import { Instagram, ArrowRight, ChevronLeft, ChevronRight, PlayCircle } from "lucide-react";
 import { useState, useEffect, useRef } from "react";

@@ -1,5 +1,7 @@
+"use client";
+
 import { motion } from "framer-motion";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import { Instagram, Facebook, Twitter, Youtube, Mail, Phone, MapPin } from "lucide-react";
 
 const Footer = () => {
@@ -62,7 +64,7 @@ const Footer = () => {
             <ul className="flex flex-col gap-5">
               {navLinks.map((link) => (
                 <li key={link.name}>
-                  <Link to={link.href} className="font-body text-xs text-white/40 hover:text-white transition-colors uppercase tracking-widest">
+                  <Link href={link.href} className="font-body text-xs text-white/40 hover:text-white transition-colors uppercase tracking-widest">
                     {link.name}
                   </Link>
                 </li>
@@ -97,7 +99,7 @@ const Footer = () => {
             <p className="font-body text-xs text-white/40 leading-relaxed font-light italic">
               Ready to begin your cinematic journey with us?
             </p>
-            <Link to="/book" className="inline-flex items-center justify-center bg-white/5 border border-white/10 rounded-sm px-8 py-4 font-body text-[10px] uppercase tracking-[0.3em] text-[#E8D5B5] hover:bg-white hover:text-black transition-all font-black">
+            <Link href="/book" className="inline-flex items-center justify-center bg-white/5 border border-white/10 rounded-sm px-8 py-4 font-body text-[10px] uppercase tracking-[0.3em] text-[#E8D5B5] hover:bg-white hover:text-black transition-all font-black">
               Book a Session
             </Link>
           </div>

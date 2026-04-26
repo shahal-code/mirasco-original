@@ -1,6 +1,8 @@
+"use client";
+
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import trustFlyer from "@/assets/event-wedding.jpg"; // Using this as placeholder until user uploads their flyer
 
 const PhilosophySection = () => {
@@ -53,7 +55,7 @@ const PhilosophySection = () => {
               whileInView={{ opacity: 1, y: 0 }}
             >
               <Link
-                to="/contact"
+                href="/contact"
                 className="inline-flex items-center gap-4 bg-[#5C161C] text-white hover:bg-[#1A0406] transition-all px-12 py-6 rounded-sm font-body text-xs uppercase tracking-widest font-bold shadow-xl"
               >
                 Book Catering Services <ArrowRight size={18} />
