@@ -105,7 +105,7 @@ const HeroSection = () => {
             </h1>
 
             <p className="font-body text-sm md:text-xl text-white/60 max-w-2xl mx-auto leading-relaxed font-light italic">
-              "We don't just manage events; we direct masterpieces of hospitality and design."
+              "We don't just manage premium catering and events; we direct masterpieces of hospitality and bespoke design."
             </p>
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-8 pt-8">

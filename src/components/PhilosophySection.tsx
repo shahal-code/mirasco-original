@@ -34,8 +34,8 @@ const PhilosophySection = () => {
               transition={{ delay: 0.2 }}
               className="font-display text-5xl md:text-8xl leading-[0.9] mb-12 text-white font-light italic"
             >
-              CRAFTING <br />
-              <span className="text-[#E8D5B5] not-italic font-bold tracking-tighter">TIMELESS STORIES</span>
+              LUXURY CATERING <br />
+              <span className="text-[#E8D5B5] not-italic font-bold tracking-tighter">& EVENTS</span>
             </motion.h2>
             
             <div className="space-y-8 mb-16 max-w-xl">
