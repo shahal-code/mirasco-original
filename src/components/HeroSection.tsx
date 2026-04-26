@@ -3,6 +3,7 @@ import { ArrowRight, Play, Volume2 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { useSettings } from "../hooks/useSettings";
+import { useContent } from "../hooks/useContent";
 import mirascoLogo from "../assets/mirasco-logo-transparent.png";
 
 const FALLBACK_VIDEO = "https://assets.mixkit.co/videos/preview/mixkit-grand-ballroom-with-chandeliers-and-tables-42790-large.mp4";
@@ -10,12 +11,17 @@ const FALLBACK_VIDEO = "https://assets.mixkit.co/videos/preview/mixkit-grand-bal
 const HeroSection = () => {
   const [isLoaded, setIsLoaded] = useState(false);
   const { settings } = useSettings();
+  const { getContentValue } = useContent();
   const videoSrc = settings?.heroVideoUrl || FALLBACK_VIDEO;
   const videoRotation = settings?.heroVideoRotation ?? 0;
 
   useEffect(() => {
     setIsLoaded(true);
   }, []);
+
+  // Get dynamic content from admin
+  const headline = getContentValue('hero_headline', 'Cinematic Experiences.');
+  const subheadline = getContentValue('hero_subheadline', "We don't just manage premium catering and events; we direct masterpieces of hospitality and bespoke design.");
 
   return (
     <section className="relative w-full overflow-hidden bg-[#0D0D0D] flex items-center justify-center" style={{ height: '100dvh' }}>
@@ -99,13 +105,12 @@ const HeroSection = () => {
               <div className="h-px w-12 bg-[#E8D5B5]/30" />
             </div>
 
-            <h1 className="font-display text-6xl md:text-9xl font-light italic leading-none text-white tracking-tighter">
-              {settings?.heroTitle || "Cinematic"} <br /> 
-              <span className="font-bold not-italic text-[#E8D5B5]">{settings?.heroSubtitle || "Experiences."}</span>
+            <h1 className="font-display text-5xl md:text-8xl font-light italic leading-none text-white tracking-tighter max-w-4xl">
+              {headline}
             </h1>
 
             <p className="font-body text-sm md:text-xl text-white/60 max-w-2xl mx-auto leading-relaxed font-light italic">
-              {settings?.heroDescription || "\"We don't just manage premium catering and events; we direct masterpieces of hospitality and bespoke design.\""}
+              {subheadline}
             </p>
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-8 pt-8">
