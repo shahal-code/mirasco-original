@@ -1,231 +1,204 @@
-import { motion } from "framer-motion";
+import { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import MainLayout from "@/layouts/MainLayout";
-import { Layers, Palette, PenTool, ArrowUpRight } from "lucide-react";
-import { Link } from "react-router-dom";
+import { ArrowUpRight, Loader2 } from "lucide-react";
+import api from "@/lib/api";
 
 const Stages = () => {
+  const [loading, setLoading] = useState(true);
+  const [headline, setHeadline] = useState('Stage Architecture');
+  const [description, setDescription] = useState('Directing the space between fantasy and reality.');
+  const [heroImage, setHeroImage] = useState('https://images.unsplash.com/photo-1511795409834-ef04bbd61622?q=80&w=2069');
+  const [gallery, setGallery] = useState<{ url: string; title: string }[]>([]);
+
+  useEffect(() => {
+    const fetchContent = async () => {
+      try {
+        const { data } = await api.get('/content');
+        data.forEach((item: any) => {
+          if (item.key === 'stages_headline') setHeadline(item.value);
+          if (item.key === 'stages_description') setDescription(item.value);
+          if (item.key === 'stages_hero_image') setHeroImage(item.value);
+          if (item.key === 'stages_gallery') {
+            try {
+              setGallery(JSON.parse(item.value));
+            } catch {
+              setGallery([]);
+            }
+          }
+        });
+      } catch (err) {
+        console.error('Failed to load stages content');
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchContent();
+  }, []);
+
+  if (loading) {
+    return (
+      <div className="h-screen w-full flex items-center justify-center bg-black">
+        <Loader2 className="animate-spin text-primary" size={40} />
+      </div>
+    );
+  }
+
   return (
     <MainLayout>
       <div className="bg-[#050505] text-white min-h-screen overflow-hidden selection:bg-primary/20 selection:text-primary">
 
-        {/* --- CINEMATIC HERO --- */}
-        <section className="relative h-screen flex items-center justify-center overflow-hidden border-b border-white/5">
+        {/* --- DYNAMIC CINEMATIC HERO --- */}
+        <section className="relative h-screen flex items-center justify-center overflow-hidden">
           <motion.div
-            initial={{ scale: 1.2 }}
-            animate={{ scale: 1 }}
-            transition={{ duration: 5, ease: "easeOut" }}
+            initial={{ scale: 1.3, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            transition={{ duration: 2.5, ease: [0.19, 1, 0.22, 1] }}
             className="absolute inset-0 z-0"
           >
             <img
-              src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?q=80&w=2069&auto=format&fit=crop"
-              alt="Grand Wedding Stage Architecture"
-              className="w-full h-full object-cover opacity-40 grayscale-[0.5]"
+              src={heroImage}
+              alt="Mirasco Stage Hero"
+              className="w-full h-full object-cover grayscale-[0.2]"
             />
           </motion.div>
-          <div className="absolute inset-0 bg-gradient-to-b from-black via-transparent to-[#050505] z-10" />
           
+          {/* RICH GRADIENTS OVERLAY */}
+          <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/20 to-[#050505] z-10" />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-transparent to-black/60 z-10" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,rgba(0,0,0,0.4)_100%)] z-10" />
+
           <div className="relative z-20 text-center px-6 max-w-5xl">
             <motion.div
               initial={{ opacity: 0, y: 50 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1.5, ease: "easeOut" }}
+              transition={{ duration: 1.5, delay: 0.5, ease: "easeOut" }}
               className="space-y-8"
             >
-              <div className="flex items-center justify-center gap-4 mb-4">
-                <div className="h-px w-8 bg-primary" />
-                <p className="font-body text-[10px] uppercase tracking-[0.8em] text-primary font-black">Malappuram's Finest</p>
-                <div className="h-px w-8 bg-primary" />
-              </div>
-              <h1 className="font-display text-6xl md:text-9xl font-light italic leading-[0.9] tracking-tighter">
-                Stage <br />
-                <span className="text-primary font-bold not-italic">Architecture.</span>
-              </h1>
-              <p className="font-body text-white/40 text-sm md:text-base max-w-xl mx-auto uppercase tracking-[0.4em] leading-relaxed font-bold">
-                Directing the space between fantasy and reality.
-              </p>
+              <motion.div 
+                initial={{ width: 0 }}
+                animate={{ width: "100%" }}
+                transition={{ duration: 1.5, delay: 0.8 }}
+                className="flex items-center justify-center gap-4 mb-4 overflow-hidden mx-auto max-w-[200px]"
+              >
+                <div className="h-px w-full bg-primary/50" />
+              </motion.div>
               
-              <div className="pt-12">
-                <motion.div
-                  animate={{ y: [0, 10, 0] }}
-                  transition={{ duration: 2, repeat: Infinity }}
-                  className="w-px h-24 bg-gradient-to-b from-primary to-transparent mx-auto opacity-50"
-                />
-              </div>
+              <h1 className="font-display text-7xl md:text-[10rem] font-light italic leading-[0.85] tracking-tighter mix-blend-difference">
+                {headline.split(' ').map((word, i) => (
+                  <motion.span
+                    key={i}
+                    initial={{ opacity: 0, x: -20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: 1 + i * 0.2 }}
+                    className={i === 1 ? "text-primary font-bold not-italic" : ""}
+                  >
+                    {word}{' '}
+                  </motion.span>
+                ))}
+              </h1>
+              
+              <motion.p 
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 1.8 }}
+                className="font-body text-white/60 text-sm md:text-lg max-w-xl mx-auto uppercase tracking-[0.5em] leading-relaxed font-bold italic"
+              >
+                {description}
+              </motion.p>
+              
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 2.2 }}
+                className="pt-16"
+              >
+                <div className="w-px h-24 bg-gradient-to-b from-primary to-transparent mx-auto opacity-30" />
+              </motion.div>
             </motion.div>
           </div>
         </section>
 
-        {/* --- THE PHILOSOPHY --- */}
-        <section className="py-32 md:py-56 relative">
-          <div className="mx-auto max-w-7xl px-6">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-32 items-center">
-              <div className="space-y-12">
-                <motion.div
-                  initial={{ opacity: 0, x: -50 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                >
-                  <span className="font-body text-[10px] uppercase tracking-[0.5em] text-primary font-black mb-6 block font-bold italic">Our Craft</span>
-                  <h2 className="font-display text-5xl md:text-7xl font-bold italic leading-tight mb-8 tracking-tighter">
-                    Cinematic <br />
-                    <span className="text-white/20">Craftsmanship.</span>
-                  </h2>
-                  <p className="font-body text-white/40 text-lg leading-relaxed italic border-l border-primary/30 pl-8 mb-12">
-                    "A stage is not just a platform; it is a movie set where the most important story of your life is told. We build the frame for your memories."
-                  </p>
-                </motion.div>
-
-                <div className="grid grid-cols-1 gap-12">
-                  {[
-                    { icon: PenTool, title: "3D VISUALIZATION", desc: "Every stage starts as a digital blueprint, ensuring mathematical perfection and visual balance." },
-                    { icon: Layers, title: "MULTI-DIMENSIONAL", desc: "We use depth and verticality to create a 360-degree immersive experience for your guests." },
-                    { icon: Palette, title: "LUXURY TEXTURES", desc: "Sourcing premium fabrics and artisanal finishes from around the world to ensure absolute luxury." }
-                  ].map((item, i) => (
-                    <motion.div
-                      key={i}
-                      initial={{ opacity: 0, y: 20 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true }}
-                      transition={{ delay: i * 0.2 }}
-                      className="flex gap-8 group"
-                    >
-                      <div className="shrink-0 p-4 bg-white/5 rounded-sm text-primary group-hover:bg-primary group-hover:text-black transition-all duration-500 self-start border border-white/5 shadow-2xl">
-                        <item.icon size={24} />
-                      </div>
-                      <div>
-                        <h4 className="font-display text-2xl font-bold mb-3 italic tracking-tight">{item.title}</h4>
-                        <p className="font-body text-sm text-white/30 leading-relaxed max-w-md">{item.desc}</p>
-                      </div>
-                    </motion.div>
-                  ))}
-                </div>
-              </div>
-
-              <div className="relative">
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 1.5 }}
-                  className="relative aspect-[4/5] rounded-sm overflow-hidden shadow-3xl border border-white/5"
-                >
-                  <img
-                    src="https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=2070&auto=format&fit=crop"
-                    alt="Stage Detail"
-                    className="w-full h-full object-cover grayscale-[0.3] hover:grayscale-0 transition-all duration-1000"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-80" />
-                </motion.div>
-                
-                {/* Float Card */}
-                <motion.div
-                  initial={{ opacity: 0, x: 50 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: 0.8 }}
-                  className="absolute -bottom-12 -right-12 bg-[#111] p-10 border border-white/5 shadow-4xl max-w-xs"
-                >
-                  <p className="font-display text-5xl font-black text-primary italic mb-4 tracking-tighter">01</p>
-                  <p className="font-body text-[10px] uppercase tracking-[0.3em] text-white/40 font-bold leading-tight">
-                    THE PREMIER CHOICE FOR HIGH-END STAGE ARCHITECTURE IN KOZICHENA.
-                  </p>
-                </motion.div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* --- THE COLLECTION --- */}
-        <section className="py-32 md:py-56 bg-[#080808] border-y border-white/5">
-          <div className="mx-auto max-w-7xl px-6">
-            <div className="flex flex-col md:flex-row md:items-end justify-between mb-24 gap-12">
-              <div className="space-y-4">
-                <span className="font-body text-[10px] uppercase tracking-[0.5em] text-primary font-black block font-bold italic">Signature Portfolios</span>
-                <h2 className="font-display text-5xl md:text-8xl font-light italic tracking-tighter">The <span className="font-bold not-italic">Collection.</span></h2>
-              </div>
-              <p className="font-body text-white/30 text-xs max-w-xs leading-relaxed font-bold uppercase tracking-widest">
-                CURATED ARCHITECTURAL DESIGNS FOR KERALA'S MOST ELITE MILESTONES.
+        {/* --- STAGE WORKS GALLERY --- */}
+        <section className="py-32 md:py-56 bg-[#050505] relative">
+          <div className="absolute top-0 left-0 w-full h-96 bg-gradient-to-b from-black to-transparent" />
+          
+          <div className="mx-auto max-w-[1600px] px-6 relative z-10">
+            <div className="flex flex-col md:flex-row md:items-end justify-between mb-32 gap-12">
+              <motion.div
+                initial={{ opacity: 0, x: -30 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                className="space-y-4"
+              >
+                <span className="font-body text-[10px] uppercase tracking-[0.6em] text-primary font-black block italic">Portfolio</span>
+                <h2 className="font-display text-5xl md:text-8xl font-light italic tracking-tighter">Client <span className="font-bold not-italic">Works.</span></h2>
+              </motion.div>
+              <p className="font-body text-white/30 text-[10px] max-w-[200px] leading-relaxed font-black uppercase tracking-[0.3em]">
+                Authentic structural designs from our most prestigious celebrations.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
-              {[
-                { title: "THE GRAND ROYALE", desc: "A massive multi-tiered architectural statement for venues with 2000+ guest capacity.", img: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?q=80&w=2069" },
-                { title: "MINIMALIST NOIR", desc: "Sleek lines, matte finishes, and dramatic intelligent lighting for modern urban celebrations.", img: "https://images.unsplash.com/photo-1469334031218-e382a71b716b?q=80&w=2070" },
-                { title: "HERITAGE REIMAGINED", desc: "Intricate artisanal details and cultural motifs elevated with cinematic SFX and lighting.", img: "https://images.unsplash.com/photo-1505236858219-8359eb29e329?q=80&w=2062" }
-              ].map((item, i) => (
-                <motion.div
-                  key={i}
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.2 }}
-                  className="group relative"
-                >
-                  <div className="relative aspect-[4/5] overflow-hidden rounded-sm grayscale-[0.8] group-hover:grayscale-0 transition-all duration-1000 border border-white/5 shadow-2xl">
-                    <img src={item.img} alt={item.title} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent opacity-80" />
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-4">
+              {gallery.length > 0 ? (
+                gallery.map((item, i) => (
+                  <motion.div
+                    key={i}
+                    initial={{ opacity: 0, y: 40 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, margin: "-100px" }}
+                    transition={{ duration: 0.8, delay: (i % 3) * 0.2 }}
+                    className="group relative aspect-[4/5] overflow-hidden"
+                  >
+                    <img 
+                      src={item.url} 
+                      alt={item.title} 
+                      className="w-full h-full object-cover transition-all duration-1000 scale-[1.01] group-hover:scale-110 group-hover:rotate-1" 
+                    />
                     
-                    <div className="absolute bottom-0 left-0 p-10 w-full space-y-4">
-                      <h3 className="font-display text-3xl font-bold italic tracking-tight">{item.title}</h3>
-                      <p className="font-body text-[10px] text-white/60 leading-relaxed uppercase tracking-widest font-black line-clamp-2 transition-all group-hover:text-primary">
-                        {item.desc}
-                      </p>
+                    {/* RICH HOVER GRADIENTS */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent opacity-60 group-hover:opacity-90 transition-opacity duration-700" />
+                    <div className="absolute inset-0 border border-white/5 group-hover:border-primary/20 transition-all duration-700 m-4" />
+                    
+                    <div className="absolute bottom-0 left-0 p-12 w-full translate-y-4 group-hover:translate-y-0 transition-all duration-700">
+                      <p className="font-body text-[10px] text-primary mb-2 uppercase tracking-[0.4em] font-black opacity-0 group-hover:opacity-100 transition-all delay-100">Featured Work</p>
+                      <h3 className="font-display text-3xl font-bold italic tracking-tight text-white">{item.title}</h3>
                     </div>
-                    
-                    <Link to="/contact" className="absolute top-8 right-8 w-12 h-12 bg-primary rounded-full flex items-center justify-center text-black opacity-0 group-hover:opacity-100 transition-all scale-75 group-hover:scale-100 duration-500 shadow-2xl">
+
+                    <div className="absolute top-10 right-10 w-12 h-12 bg-white/10 backdrop-blur-md rounded-full flex items-center justify-center text-white opacity-0 group-hover:opacity-100 transition-all scale-75 group-hover:scale-100 duration-500 border border-white/10">
                       <ArrowUpRight size={20} />
-                    </Link>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* --- TECHNICAL SPECS --- */}
-        <section className="py-32 md:py-56 px-6">
-          <div className="mx-auto max-w-4xl">
-            <div className="text-center mb-24">
-              <span className="font-body text-[10px] uppercase tracking-[0.8em] text-primary font-black mb-6 block font-bold italic">Structural Standards</span>
-              <h3 className="font-display text-4xl md:text-6xl font-light italic tracking-tighter">Engineering <span className="font-bold not-italic">Excellence.</span></h3>
-            </div>
-            
-            <div className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-sm p-12 md:p-20 space-y-8 shadow-4xl">
-              {[
-                { label: "Fabrication Method", value: "CNC Precision Engineering" },
-                { label: "Max Design Span", value: "140 Feet Continuous" },
-                { label: "Digital Integration", value: "P2.5 4K LED Mapping" },
-                { label: "Safety Rating", value: "International TUV Certified" },
-                { label: "Load Capacity", value: "5000KG Dynamic Load" }
-              ].map((spec, i) => (
-                <div key={i} className="flex justify-between items-end py-6 border-b border-white/5 group">
-                  <span className="font-body text-[10px] uppercase tracking-[0.4em] text-white/30 group-hover:text-white transition-colors font-bold">{spec.label}</span>
-                  <span className="font-display text-xl font-bold text-primary italic tracking-tight">{spec.value}</span>
+                    </div>
+                  </motion.div>
+                ))
+              ) : (
+                <div className="col-span-full py-40 text-center border border-white/5 rounded-3xl bg-white/5">
+                  <p className="font-body text-[10px] uppercase tracking-widest text-white/20">Please upload your works from the Admin Panel</p>
                 </div>
-              ))}
+              )}
             </div>
           </div>
         </section>
 
-        {/* --- FINAL CTA --- */}
-        <section className="py-40 text-center relative">
-          <div className="absolute inset-0 bg-primary/5 blur-[120px] pointer-events-none rounded-full" />
+        {/* --- FINAL CALL --- */}
+        <section className="py-40 md:py-64 text-center relative overflow-hidden">
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(212,175,55,0.05)_0%,transparent_70%)] pointer-events-none" />
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, scale: 0.95 }}
+            whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
-            className="relative z-10 space-y-12"
+            className="relative z-10 space-y-16 px-6"
           >
-            <h2 className="font-display text-4xl md:text-7xl font-light italic leading-tight tracking-tighter">
-              Build your <span className="text-primary font-bold not-italic">Legacy Stage.</span>
+            <h2 className="font-display text-5xl md:text-[8rem] font-light italic leading-none tracking-tighter">
+              Start Your <br />
+              <span className="text-primary font-bold not-italic">Legacy.</span>
             </h2>
-            <Link
-              to="/contact"
-              className="inline-flex items-center gap-6 bg-primary text-black hover:bg-white transition-all px-16 py-6 rounded-full font-body text-[10px] uppercase tracking-[0.5em] font-black shadow-4xl active:scale-95"
+            <a
+              href="/contact"
+              className="inline-flex items-center gap-8 bg-primary text-black hover:bg-white transition-all px-20 py-8 rounded-full font-body text-[10px] uppercase tracking-[0.5em] font-black shadow-4xl active:scale-95 group"
             >
-              Consult with Architects <ArrowUpRight size={18} />
-            </Link>
+              Consult with Architects 
+              <ArrowUpRight size={20} className="group-hover:translate-x-2 group-hover:-translate-y-2 transition-transform" />
+            </a>
           </motion.div>
         </section>
 
