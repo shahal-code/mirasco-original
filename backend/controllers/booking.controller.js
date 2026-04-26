@@ -55,7 +55,7 @@ export const createBooking = async (req, res) => {
           <div style="background-color: #0D0D0D; padding: 40px 20px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #ffffff; text-align: center;">
             <!-- Logo Container -->
             <div style="margin-bottom: 40px;">
-              <img src="https://mirasco-original.onrender.com/logo.png" alt="Mirasco" style="height: 60px; width: auto;" />
+              <img src="https://www.mirasco.in/logo.png" alt="Mirasco" style="height: 60px; width: auto;" />
             </div>
 
             <!-- Main Content Card -->
