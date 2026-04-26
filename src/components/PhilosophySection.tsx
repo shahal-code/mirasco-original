@@ -1,7 +1,6 @@
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
-import trustFlyer from "@/assets/event-wedding.jpg"; // Using this as placeholder until user uploads their flyer
 
 const PhilosophySection = () => {
   return (
