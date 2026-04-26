@@ -169,7 +169,5 @@ const PhilosophySection = () => {
     </section>
   );
 };
-  );
-};
 
 export default PhilosophySection;
