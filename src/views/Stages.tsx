@@ -41,13 +41,7 @@ const Stages = () => {
     fetchContent();
   }, []);
 
-  if (loading) {
-    return (
-      <div className="h-screen w-full flex items-center justify-center bg-black">
-        <Loader2 className="animate-spin text-primary" size={40} />
-      </div>
-    );
-  }
+
 
   return (
     <MainLayout>

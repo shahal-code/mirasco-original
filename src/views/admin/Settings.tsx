@@ -86,13 +86,7 @@ export default function Settings() {
     c.code.includes(searchTerm)
   );
 
-  if (loading) {
-    return (
-      <div className="flex items-center justify-center min-h-[400px]">
-        <Loader2 className="animate-spin text-primary" size={40} />
-      </div>
-    );
-  }
+
 
   return (
     <div className="max-w-3xl mx-auto space-y-10 animate-in fade-in slide-in-from-bottom-4">
