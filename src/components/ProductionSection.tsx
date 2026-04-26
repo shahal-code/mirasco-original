@@ -65,9 +65,9 @@ const ProductionSection = () => {
             >
               {image ? (
                 isVideoUrl(image) ? (
-                  <video src={image} autoPlay muted loop playsInline className="w-full h-full object-cover" />
+                  <video src={image} autoPlay muted loop playsInline preload="none" className="w-full h-full object-cover" />
                 ) : (
-                  <img src={image} alt="Technical Mastery" className="w-full h-full object-cover" />
+                  <img src={image} alt="Technical Mastery" loading="lazy" decoding="async" className="w-full h-full object-cover" />
                 )
               ) : (
                 <div className="w-full h-full flex flex-col items-center justify-center p-12 text-center space-y-6">

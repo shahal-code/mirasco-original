@@ -67,26 +67,41 @@ const HeroSection = () => {
         />
       </div>
 
-      {/* Full-Screen Edge-to-Edge Video */}
-      <div className="absolute inset-0 z-0 overflow-hidden">
+      {/* Background Media Container */}
+      <div className="absolute inset-0 z-0">
         <div className="absolute inset-0 bg-black/40 z-10" />
-        <video
-          key={videoSrc + videoRotation}
-          autoPlay
-          muted
-          loop
-          playsInline
-          className="absolute inset-0 w-full h-full object-cover opacity-80"
-          style={{
-            objectFit: 'cover',
-            transform: `rotate(${videoRotation}deg)`,
-            ...(videoRotation === 90 || videoRotation === 270
-              ? { width: '100vh', height: '100vw', top: '50%', left: '50%', translate: '-50% -50%', position: 'absolute' }
-              : {})
-          }}
+        <motion.div
+          initial={{ scale: 1.1 }}
+          animate={{ scale: 1 }}
+          transition={{ duration: 1.5, ease: "easeOut" }}
+          className="w-full h-full"
         >
-          <source src={videoSrc} type="video/mp4" />
-        </video>
+          {videoSrc ? (
+            <video
+              src={videoSrc}
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="auto"
+              poster="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?q=80&w=2069"
+              className="w-full h-full object-cover opacity-60"
+              style={{ 
+                transform: `rotate(${videoRotation}deg)`,
+                ...(videoRotation === 90 || videoRotation === 270
+                  ? { width: '100vh', height: '100vw', top: '50%', left: '50%', transform: `translate(-50%, -50%) rotate(${videoRotation}deg)`, position: 'absolute' }
+                  : {})
+              }}
+            />
+          ) : (
+            <img
+              src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?q=80&w=2069"
+              alt="Mirasco Luxury Background"
+              fetchPriority="high"
+              className="w-full h-full object-cover opacity-60"
+            />
+          )}
+        </motion.div>
       </div>
 
       {/* Central Floating Branding */}

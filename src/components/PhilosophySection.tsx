@@ -85,6 +85,8 @@ const PhilosophySection = () => {
               <img 
                 src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?q=80&w=2069" 
                 alt="Philosophy Flyer" 
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#1A0406]/20 to-transparent" />
