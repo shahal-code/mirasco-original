@@ -9,13 +9,11 @@ import { useContent } from "../hooks/useContent";
 import Image from "next/image";
 import mirascoLogo from "../assets/mirasco-logo-transparent.png";
 
-const FALLBACK_VIDEO = "https://assets.mixkit.co/videos/preview/mixkit-grand-ballroom-with-chandeliers-and-tables-42790-large.mp4";
-
 const HeroSection = () => {
   const [isLoaded, setIsLoaded] = useState(false);
   const { settings } = useSettings();
   const { getContentValue } = useContent();
-  const videoSrc = settings?.heroVideoUrl || FALLBACK_VIDEO;
+  const videoSrc = settings?.heroVideoUrl || "https://assets.mixkit.co/videos/preview/mixkit-grand-ballroom-with-chandeliers-and-tables-42790-large.mp4";
   const videoRotation = settings?.heroVideoRotation ?? 0;
 
   useEffect(() => {
@@ -77,13 +75,13 @@ const HeroSection = () => {
       <div className="absolute inset-0 z-0 overflow-hidden">
         <div className="absolute inset-0 bg-black/40 z-10" />
         <video
-          key={videoSrc + videoRotation}
           autoPlay
           muted
           loop
           playsInline
           preload="auto"
-          poster={videoSrc.replace(/\.mp4$/i, '.jpg')}
+          poster={videoSrc ? videoSrc.replace(/\.mp4$/i, '.jpg') : undefined}
+          src={videoSrc}
           className="absolute inset-0 w-full h-full object-cover opacity-80"
           style={{
             objectFit: 'cover',
@@ -92,9 +90,7 @@ const HeroSection = () => {
               ? { width: '100vh', height: '100vw', top: '50%', left: '50%', translate: '-50% -50%', position: 'absolute' }
               : {})
           }}
-        >
-          <source src={videoSrc} type="video/mp4" />
-        </video>
+        />
       </div>
 
       {/* Central Floating Branding */}

@@ -1,8 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
 import HeroSection from "@/components/HeroSection";
-import LoadingScreen from "@/components/LoadingScreen";
 import TrustCore from "@/components/TrustCore";
 import StatsSection from "@/components/StatsSection";
 import AboutSection from "@/components/AboutSection";
@@ -16,17 +14,8 @@ import PhilosophySection from "@/components/PhilosophySection";
 import MainLayout from "@/layouts/MainLayout";
 
 const Index = () => {
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    const timer = setTimeout(() => setLoading(false), 2800);
-    return () => clearTimeout(timer);
-  }, []);
-
   return (
-    <>
-      <LoadingScreen visible={loading} />
-      <MainLayout>
+    <MainLayout>
         <div className="flex flex-col">
           {/* Cinematic Video Hero (Direct Landing) */}
           <HeroSection />
@@ -62,7 +51,6 @@ const Index = () => {
           <ContactSection />
         </div>
       </MainLayout>
-    </>
   );
 };
 

@@ -5,7 +5,7 @@ import { useState } from "react";
 import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
-import { Calendar, PartyPopper, User, ArrowRight, ArrowLeft, MessageCircle, CheckCircle2, Loader2, Sparkles } from "lucide-react";
+import { Calendar, PartyPopper, User, ArrowRight, ArrowLeft, MessageCircle, CheckCircle2, Sparkles } from "lucide-react";
 import { useSettings } from "../hooks/useSettings";
 import { toast } from "sonner";
 import api from "../lib/api";
@@ -316,7 +316,7 @@ const BookingSection = ({ isModal = false }: { isModal?: boolean }) => {
                         className="flex-1 group flex items-center justify-center gap-4 bg-[#25D366] py-6 rounded-sm font-body text-xs uppercase tracking-[0.4em] font-black text-[#0D0D0D] hover:bg-white transition-all disabled:opacity-20"
                       >
                         {isSubmitting ? (
-                          <Loader2 className="animate-spin" size={18} />
+                          <span className="font-body text-xs uppercase tracking-widest font-bold">PROCESSING...</span>
                         ) : (
                           <>CONFIRM & CONNECT <ArrowRight size={16} /></>
                         )}
