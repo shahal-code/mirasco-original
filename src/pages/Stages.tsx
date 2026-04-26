@@ -49,8 +49,8 @@ const Stages = () => {
     <MainLayout>
       <div className="bg-black text-white min-h-screen overflow-hidden selection:bg-primary/20 selection:text-primary">
 
-        {/* --- RESTORED ORIGINAL HERO SECTION (FULL WIDTH - BLACK THEME) --- */}
-        <section className="relative h-[60vh] flex items-center justify-center overflow-hidden">
+        {/* --- RESTORED ORIGINAL HERO SECTION (INCREASED HEIGHT) --- */}
+        <section className="relative h-[85vh] flex items-center justify-center overflow-hidden">
           <motion.div
             initial={{ scale: 1.1 }}
             animate={{ scale: 1 }}
@@ -65,8 +65,8 @@ const Stages = () => {
             />
           </motion.div>
           
-          {/* Black Vignette Gradient */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent z-10" />
+          {/* Black Vignette Gradient (Softer) */}
+          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent z-10" />
           <div className="absolute inset-0 bg-black/40 z-5" />
 
           <div className="relative z-20 text-center px-6">
