@@ -8,11 +8,11 @@ const Sound = () => {
 
   const headline = getContentValue('sound_headline', 'Elite Sound');
   const description = getContentValue('sound_description', 'Acoustic Excellence');
-  const heroImage = getContentValue('sound_hero_image', 'https://images.unsplash.com/photo-1590602847861-f357a9332bbc?q=80&w=2070&auto=format&fit=crop');
+  const heroImage = getContentValue('sound_hero_image', '');
   
   const stackHeadline = getContentValue('sound_stack_headline', 'The Audio Experience.');
   const stackDescription = getContentValue('sound_stack_description', "At Mirasco, we don't just amplify sound; we sculpt it. Our proprietary audio stack ensures every whisper of a vow and every beat of the celebration is experienced with crystal-clear fidelity.");
-  const stackImage = getContentValue('sound_stack_image', 'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?q=80&w=2070&auto=format&fit=crop');
+  const stackImage = getContentValue('sound_stack_image', '');
 
   const features = JSON.parse(getContentValue('sound_features', JSON.stringify([
     { icon: 'Waves', title: "Line Array Precision", desc: "Symmetrically balanced line-arrays that ensure uniform sound pressure from the first row to the last." },
@@ -59,11 +59,17 @@ const Sound = () => {
             transition={{ duration: 5, ease: "linear" }}
             className="absolute inset-0 z-0"
           >
-            <img 
-              src={heroImage} 
-              alt="Professional Audio Engineering" 
-              className="w-full h-full object-cover opacity-50 grayscale"
-            />
+            {heroImage ? (
+              <img 
+                src={heroImage} 
+                alt="Elite Sound Production" 
+                className="w-full h-full object-cover opacity-50 grayscale"
+              />
+            ) : (
+              <div className="w-full h-full flex items-center justify-center bg-black/40 text-white/20 font-display text-sm uppercase tracking-widest">
+                Please Upload Hero Image
+              </div>
+            )}
           </motion.div>
           <div className="absolute inset-0 bg-gradient-to-t from-[#1A0406] via-transparent to-transparent z-10" />
           
@@ -116,14 +122,22 @@ const Sound = () => {
               </motion.div>
 
               <motion.div
-                className="relative rounded-3xl overflow-hidden border border-white/10 shadow-2xl"
+                className="relative rounded-3xl overflow-hidden border border-white/10 shadow-2xl bg-black/20 aspect-square flex items-center justify-center"
               >
-                <img 
-                  src={stackImage} 
-                  alt="Sound Engineering Unit" 
-                  className="w-full aspect-square object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
+                {stackImage ? (
+                  <>
+                    <img 
+                      src={stackImage} 
+                      alt="Sound System Setup" 
+                      className="w-full h-full object-cover"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+                  </>
+                ) : (
+                  <span className="text-white/20 font-display text-xs uppercase tracking-widest text-center px-6">
+                    Please Upload Stack Showcase Image
+                  </span>
+                )}
               </motion.div>
             </div>
           </div>

@@ -16,7 +16,7 @@ const Stages = () => {
   const materialsHeadline = getContentValue('stages_materials_headline', 'The Fabric of Grandeur.');
   const materialsSubheadline = getContentValue('stages_materials_subheadline', 'Material Excellence');
   const materialsDescription = getContentValue('stages_materials_description', 'We believe that the soul of a stage lies in its texture. Our curated collection of premium fabrics is sourced globally to ensure every drape reflects the cinematic vision of your event.');
-  const materialsMainImage = getContentValue('stages_materials_main_image', 'https://images.unsplash.com/photo-1505236858219-8359eb29e329?q=80&w=2070&auto=format&fit=crop');
+  const materialsMainImage = getContentValue('stages_materials_main_image', '');
   const materialsImageLabel = getContentValue('stages_materials_image_label', 'Bespoke Drape Artistry');
   
   // Parse gallery from content
@@ -155,22 +155,26 @@ const Stages = () => {
                 initial={{ opacity: 0, x: 30 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
-                className="relative"
+                className="relative rounded-3xl overflow-hidden aspect-[4/5] bg-white/5 flex items-center justify-center border border-white/10"
               >
-                <div className="aspect-[3/4] rounded-[2rem] overflow-hidden border border-white/10 relative group">
-                  <img 
-                    src={materialsMainImage}
-                    alt="Premium Stage Fabrics" 
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
-                  
-                  {/* Floating Signature Card */}
-                  <div className="absolute bottom-8 left-8 right-8 p-6 bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl">
-                    <p className="font-body text-[8px] uppercase tracking-[0.4em] text-[#D4af37] mb-2 font-black">Mirasco Select</p>
-                    <p className="font-display text-xl text-white italic">{materialsImageLabel}</p>
-                  </div>
-                </div>
+                {materialsMainImage ? (
+                  <>
+                    <img 
+                      src={materialsMainImage} 
+                      alt="Premium Stage Material" 
+                      className="w-full h-full object-cover"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+                    <div className="absolute bottom-8 left-8">
+                      <p className="font-display text-lg font-bold text-white mb-1">{materialsImageLabel}</p>
+                      <p className="font-body text-xs text-primary uppercase tracking-widest">Global Sourcing</p>
+                    </div>
+                  </>
+                ) : (
+                  <span className="text-white/20 font-display text-xs uppercase tracking-widest text-center px-6">
+                    Please Upload Material Showcase Image
+                  </span>
+                )}
               </motion.div>
             </div>
           </div>

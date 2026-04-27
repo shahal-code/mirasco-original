@@ -31,11 +31,11 @@ const ManageSound = () => {
     if (!contentLoading) {
       setHeadline(getContentValue('sound_headline', 'Elite Sound'));
       setDescription(getContentValue('sound_description', 'Acoustic Excellence'));
-      setHeroImage(getContentValue('sound_hero_image', 'https://images.unsplash.com/photo-1590602847861-f357a9332bbc?q=80&w=2070&auto=format&fit=crop'));
+      setHeroImage(getContentValue('sound_hero_image', ''));
       
       setStackHeadline(getContentValue('sound_stack_headline', 'The Audio Experience.'));
       setStackDescription(getContentValue('sound_stack_description', "At Mirasco, we don't just amplify sound; we sculpt it. Our proprietary audio stack ensures every whisper of a vow and every beat of the celebration is experienced with crystal-clear fidelity."));
-      setStackImage(getContentValue('sound_stack_image', 'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?q=80&w=2070&auto=format&fit=crop'));
+      setStackImage(getContentValue('sound_stack_image', ''));
       
       try {
         const featData = getContentValue('sound_features', '[]');

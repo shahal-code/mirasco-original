@@ -8,11 +8,11 @@ const Lights = () => {
 
   const headline = getContentValue('lights_headline', 'Elite Lights');
   const description = getContentValue('lights_description', 'Luminescent Illumination');
-  const heroImage = getContentValue('lights_hero_image', 'https://images.unsplash.com/photo-1514525253344-99a42999aa2e?q=80&w=2070&auto=format&fit=crop');
+  const heroImage = getContentValue('lights_hero_image', '');
   
   const archHeadline = getContentValue('lights_arch_headline', 'Painting With Light.');
   const archDescription = getContentValue('lights_arch_description', "Lighting is the emotional heartbeat of an event. We design multi-layered luminescent environments that transform venues from static spaces into living, breathing cinematic experiences.");
-  const archImage = getContentValue('lights_arch_image', 'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?q=80&w=2070&auto=format&fit=crop');
+  const archImage = getContentValue('lights_arch_image', '');
 
   const features = JSON.parse(getContentValue('lights_features', JSON.stringify([
     { icon: 'Palette', title: "Dynamic Themes", desc: "Programmable LED ecosystems that transition from elegant sunset washes to high-energy party vibes." },
@@ -59,11 +59,17 @@ const Lights = () => {
             transition={{ duration: 5, ease: "linear" }}
             className="absolute inset-0 z-0"
           >
-            <img 
-              src={heroImage} 
-              alt="Elite Lighting Production" 
-              className="w-full h-full object-cover opacity-50 grayscale"
-            />
+            {heroImage ? (
+              <img 
+                src={heroImage} 
+                alt="Elite Lighting Production" 
+                className="w-full h-full object-cover opacity-50 grayscale"
+              />
+            ) : (
+              <div className="w-full h-full flex items-center justify-center bg-black/40 text-white/20 font-display text-sm uppercase tracking-widest">
+                Please Upload Hero Image
+              </div>
+            )}
           </motion.div>
           <div className="absolute inset-0 bg-gradient-to-t from-[#1A0406] via-transparent to-transparent z-10" />
           
@@ -116,14 +122,22 @@ const Lights = () => {
               </motion.div>
 
               <motion.div
-                className="relative rounded-3xl overflow-hidden border border-white/10 shadow-2xl"
+                className="relative rounded-3xl overflow-hidden border border-white/10 shadow-2xl bg-black/20 aspect-[4/5] flex items-center justify-center"
               >
-                <img 
-                  src={archImage} 
-                  alt="Lighting Rig Setup" 
-                  className="w-full aspect-[4/5] object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+                {archImage ? (
+                  <>
+                    <img 
+                      src={archImage} 
+                      alt="Lighting Rig Setup" 
+                      className="w-full h-full object-cover"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+                  </>
+                ) : (
+                  <span className="text-white/20 font-display text-xs uppercase tracking-widest text-center px-6">
+                    Please Upload Architecture Showcase Image
+                  </span>
+                )}
               </motion.div>
             </div>
           </div>

@@ -31,11 +31,11 @@ const ManageLights = () => {
     if (!contentLoading) {
       setHeadline(getContentValue('lights_headline', 'Elite Lights'));
       setDescription(getContentValue('lights_description', 'Luminescent Illumination'));
-      setHeroImage(getContentValue('lights_hero_image', 'https://images.unsplash.com/photo-1514525253344-99a42999aa2e?q=80&w=2070&auto=format&fit=crop'));
+      setHeroImage(getContentValue('lights_hero_image', ''));
       
       setArchHeadline(getContentValue('lights_arch_headline', 'Painting With Light.'));
       setArchDescription(getContentValue('lights_arch_description', "Lighting is the emotional heartbeat of an event. We design multi-layered luminescent environments that transform venues from static spaces into living, breathing cinematic experiences."));
-      setArchImage(getContentValue('lights_arch_image', 'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?q=80&w=2070&auto=format&fit=crop'));
+      setArchImage(getContentValue('lights_arch_image', ''));
       
       try {
         const featData = getContentValue('lights_features', '[]');
