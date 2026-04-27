@@ -1,10 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { useContent } from '@/hooks/useContent';
+import api from '@/lib/api';
 import { Save, Upload, Trash2, Plus, Music, Volume2, Mic2, Settings, Loader2 } from 'lucide-react';
-import axios from 'axios';
 import { toast } from 'sonner';
-
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
 
 const ManageSound = () => {
   const { loading: contentLoading, getContentValue, refreshContent } = useContent();
@@ -66,12 +64,8 @@ const ManageSound = () => {
     formData.append('file', file);
 
     try {
-      const token = localStorage.getItem('token');
-      const res = await axios.post(`${API_URL}/media/upload`, formData, {
-        headers: { 
-          'Content-Type': 'multipart/form-data',
-          Authorization: `Bearer ${token}`
-        }
+      const res = await api.post('/media/upload', formData, {
+        headers: { 'Content-Type': 'multipart/form-data' }
       });
       setter(res.data.url);
       toast.success('Image uploaded successfully');
@@ -98,11 +92,8 @@ const ManageSound = () => {
         { key: 'sound_specs', value: JSON.stringify(specs), section: 'sound' }
       ];
 
-      const token = localStorage.getItem('token');
       for (const update of updates) {
-        await axios.post(`${API_URL}/content`, update, {
-          headers: { Authorization: `Bearer ${token}` }
-        });
+        await api.post('/content', update);
       }
 
       toast.success('Sound page updated successfully');
