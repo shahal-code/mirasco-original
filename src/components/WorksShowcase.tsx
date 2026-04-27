@@ -44,7 +44,7 @@ const WorksShowcase = () => {
   }, []);
 
   return (
-    <section className="relative overflow-hidden py-32 bg-black">
+    <section className="relative overflow-hidden py-32 bg-background transition-colors duration-500">
       <div className="mx-auto max-w-7xl px-6">
         <motion.p
           initial={{ opacity: 0 }}
@@ -57,9 +57,9 @@ const WorksShowcase = () => {
         <motion.h2
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          className="mb-20 text-center font-display text-5xl font-bold md:text-8xl italic tracking-tighter"
+          className="mb-20 text-center font-display text-5xl font-bold md:text-8xl italic tracking-tighter text-foreground"
         >
-          Production <span className="text-white/20">Mastery.</span>
+          Production <span className="text-foreground/20">Mastery.</span>
         </motion.h2>
 
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
@@ -70,7 +70,7 @@ const WorksShowcase = () => {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ delay: i * 0.1 }}
               onClick={() => setSelected(i)}
-              className="group relative cursor-pointer overflow-hidden rounded-2xl border border-white/5 aspect-[4/5]"
+              className="group relative cursor-pointer overflow-hidden rounded-2xl border border-border aspect-[4/5]"
             >
               {work.isVideo ? (
                 <video
@@ -87,10 +87,10 @@ const WorksShowcase = () => {
                   className="h-full w-full object-cover transition-all duration-1000 group-hover:scale-110"
                 />
               )}
-              <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent opacity-80" />
+              <div className="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent opacity-80" />
               <div className="absolute bottom-0 left-0 right-0 p-10 translate-y-4 transition-transform duration-500 group-hover:translate-y-0">
                 <p className="text-[10px] uppercase tracking-[0.3em] text-primary font-black mb-2">{work.category}</p>
-                <h3 className="font-display text-2xl font-bold text-white italic">{work.title}</h3>
+                <h3 className="font-display text-2xl font-bold text-foreground italic">{work.title}</h3>
               </div>
             </motion.div>
           ))}
@@ -103,18 +103,18 @@ const WorksShowcase = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/95 p-6 backdrop-blur-xl"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-background/95 p-6 backdrop-blur-xl"
             onClick={() => setSelected(null)}
           >
             <motion.div
               initial={{ scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
-              className="relative max-h-[90vh] w-full max-w-5xl overflow-hidden rounded-3xl bg-[#111] border border-white/10"
+              className="relative max-h-[90vh] w-full max-w-5xl overflow-hidden rounded-3xl bg-card border border-border"
               onClick={(e) => e.stopPropagation()}
             >
               <button
                 onClick={() => setSelected(null)}
-                className="absolute right-8 top-8 z-10 rounded-full bg-black/50 p-4 text-white hover:bg-primary hover:text-black transition-all"
+                className="absolute right-8 top-8 z-10 rounded-full bg-background/50 p-4 text-foreground hover:bg-primary hover:text-background transition-all"
               >
                 <X size={24} />
               </button>
@@ -127,12 +127,12 @@ const WorksShowcase = () => {
                     <img src={works[selected].src} alt={works[selected].title} className="h-full w-full object-cover" />
                   )}
                 </div>
-                <div className="p-12 flex flex-col justify-center space-y-6">
+                <div className="p-12 flex flex-col justify-center space-y-6 text-foreground">
                   <p className="text-xs uppercase tracking-[0.5em] text-primary font-black italic">{works[selected].category}</p>
-                  <h3 className="font-display text-5xl font-bold text-white italic tracking-tighter leading-none">{works[selected].title}</h3>
-                  <p className="font-body text-lg leading-relaxed text-white/40 italic">{works[selected].desc}</p>
+                  <h3 className="font-display text-5xl font-bold italic tracking-tighter leading-none">{works[selected].title}</h3>
+                  <p className="font-body text-lg leading-relaxed opacity-60 italic">{works[selected].desc}</p>
                   <div className="pt-8">
-                    <button onClick={() => setSelected(null)} className="px-10 py-4 bg-white/5 border border-white/10 rounded-full text-[10px] uppercase tracking-widest font-black hover:bg-primary hover:text-black transition-all">Close Project</button>
+                    <button onClick={() => setSelected(null)} className="px-10 py-4 bg-foreground/5 border border-border rounded-full text-[10px] uppercase tracking-widest font-black hover:bg-primary hover:text-background transition-all">Close Project</button>
                   </div>
                 </div>
               </div>

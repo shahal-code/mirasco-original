@@ -82,7 +82,7 @@ const ServicesSection = () => {
                     className="h-full w-full object-cover transition-transform duration-[2s] group-hover:scale-110"
                   />
                 ) : (
-                  <div className="w-full h-full flex flex-col items-center justify-center p-12 text-center space-y-4 bg-white/5">
+                  <div className="w-full h-full flex flex-col items-center justify-center p-12 text-center space-y-4 bg-foreground/5">
                     <div className="w-12 h-12 rounded-full border border-primary/20 flex items-center justify-center">
                       <ArrowRight className="text-primary/40 -rotate-45" size={20} />
                     </div>
@@ -104,12 +104,12 @@ const ServicesSection = () => {
                 <h3 className="font-display text-3xl font-bold tracking-tight text-foreground md:text-4xl">
                   {service.title}
                 </h3>
-                <p className="max-w-md font-body text-base leading-relaxed text-muted-foreground md:text-lg">
+                <p className="max-w-md font-body text-base leading-relaxed text-foreground/60 md:text-lg italic">
                   {service.desc}
                 </p>
                 <motion.button
                   whileHover={{ x: 10 }}
-                  className="mt-4 flex items-center gap-3 font-body text-xs uppercase tracking-[0.3em] text-primary transition-colors hover:text-white"
+                  className="mt-4 flex items-center gap-3 font-body text-xs uppercase tracking-[0.3em] text-primary transition-colors hover:text-foreground"
                 >
                   Discover the Experience
                   <ArrowRight size={16} />

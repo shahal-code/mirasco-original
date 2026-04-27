@@ -21,7 +21,7 @@ const qualities = [
 
 const TrustCore = () => {
   return (
-    <section className="relative bg-[#0D0D0D] py-24 md:py-40 overflow-hidden border-b border-white/5">
+    <section className="relative bg-background py-24 md:py-40 overflow-hidden border-b border-border transition-colors duration-500">
 
       <div className="mx-auto max-w-7xl px-6 relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-16 md:gap-24 items-start">
@@ -35,18 +35,18 @@ const TrustCore = () => {
               className="flex flex-col items-center text-center group"
             >
               <div className="mb-10 relative">
-                <div className="relative inline-flex rounded-full border border-white/10 p-8 text-[#E8D5B5] group-hover:bg-[#E8D5B5] group-hover:text-[#0D0D0D] transition-all duration-700">
+                <div className="relative inline-flex rounded-full border border-foreground/10 p-8 text-primary group-hover:bg-primary group-hover:text-background transition-all duration-700">
                   <item.icon size={32} strokeWidth={1} />
                 </div>
               </div>
 
-              <h3 className="font-display text-2xl font-bold text-white mb-4 italic uppercase tracking-tighter">
+              <h3 className="font-display text-2xl font-bold text-foreground mb-4 italic uppercase tracking-tighter">
                 {item.title}
               </h3>
 
-              <div className="h-px w-8 bg-[#E8D5B5]/20 mb-6 group-hover:w-16 transition-all duration-700" />
+              <div className="h-px w-8 bg-primary/20 mb-6 group-hover:w-16 transition-all duration-700" />
 
-              <p className="font-body text-xs text-white/40 leading-relaxed max-w-[280px] uppercase tracking-widest font-light">
+              <p className="font-body text-xs text-foreground/40 leading-relaxed max-w-[280px] uppercase tracking-widest font-light">
                 {item.desc}
               </p>
             </motion.div>

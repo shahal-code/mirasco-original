@@ -53,24 +53,24 @@ const SocialFeed = () => {
   };
 
   return (
-    <section id="social" className="relative bg-[#0D0D0D] py-24 md:py-40 overflow-hidden border-t border-white/5">
+    <section id="social" className="relative bg-background py-24 md:py-40 overflow-hidden border-t border-border transition-colors duration-500">
 
       {/* Narrative Watermark */}
       <div className="absolute top-1/2 left-0 w-full opacity-[0.02] pointer-events-none select-none z-0">
-        <p className="font-display text-[25vw] font-black text-center uppercase tracking-tighter">Cinema</p>
+        <p className="font-display text-[25vw] font-black text-center uppercase tracking-tighter text-foreground">Cinema</p>
       </div>
 
       <div className="mx-auto max-w-7xl px-6 relative z-10">
         <div className="mb-24 flex flex-col md:flex-row items-end justify-between gap-8">
           <div className="max-w-2xl">
             <motion.div className="flex items-center gap-4 mb-6">
-              <PlayCircle className="text-[#E8D5B5]" size={16} />
-              <p className="font-body text-[10px] uppercase tracking-[0.5em] text-[#E8D5B5] font-bold">Behind the Lens</p>
+              <PlayCircle className="text-primary" size={16} />
+              <p className="font-body text-[10px] uppercase tracking-[0.5em] text-primary font-bold">Behind the Lens</p>
             </motion.div>
 
-            <motion.h2 className="font-display text-5xl md:text-8xl leading-[0.9] text-white font-light italic">
+            <motion.h2 className="font-display text-5xl md:text-8xl leading-[0.9] text-foreground font-light italic">
               CINEMATIC <br />
-              <span className="text-[#E8D5B5] not-italic font-bold tracking-tighter uppercase">Highlights</span>
+              <span className="text-primary not-italic font-bold tracking-tighter uppercase">Highlights</span>
             </motion.h2>
           </div>
 
@@ -78,13 +78,13 @@ const SocialFeed = () => {
           <div className="flex gap-4">
             <button
               onClick={() => scroll('left')}
-              className="p-4 rounded-full border border-white/10 hover:border-[#E8D5B5] text-white transition-all bg-white/5 backdrop-blur-xl"
+              className="p-4 rounded-full border border-border hover:border-primary text-foreground transition-all bg-foreground/5 backdrop-blur-xl"
             >
               <ChevronLeft size={24} />
             </button>
             <button
               onClick={() => scroll('right')}
-              className="p-4 rounded-full border border-white/10 hover:border-[#E8D5B5] text-white transition-all bg-white/5 backdrop-blur-xl"
+              className="p-4 rounded-full border border-border hover:border-primary text-foreground transition-all bg-foreground/5 backdrop-blur-xl"
             >
               <ChevronRight size={24} />
             </button>
@@ -98,14 +98,14 @@ const SocialFeed = () => {
         >
           {loading ? (
             [1, 2, 3].map(i => (
-              <div key={i} className="flex-none w-[320px] h-[550px] bg-white/5 animate-pulse rounded-sm" />
+              <div key={i} className="flex-none w-[320px] h-[550px] bg-foreground/5 animate-pulse rounded-sm" />
             ))
           ) : reels.map((reel) => (
             <motion.div
               key={reel._id}
               className="flex-none w-[300px] md:w-[380px] flex flex-col items-center snap-center"
             >
-              <div className="w-full bg-[#1A1A1A] rounded-sm shadow-2xl overflow-hidden min-h-[500px] border border-white/5">
+              <div className="w-full bg-card rounded-sm shadow-2xl overflow-hidden min-h-[500px] border border-border">
                 <blockquote
                   className="instagram-media"
                   data-instgrm-permalink={reel.videoUrl}
@@ -116,14 +116,14 @@ const SocialFeed = () => {
               </div>
 
               <div className="mt-10 text-center space-y-4">
-                <h3 className="text-white font-display text-xl uppercase tracking-widest font-bold italic">
+                <h3 className="text-foreground font-display text-xl uppercase tracking-widest font-bold italic">
                   {reel.title || "The Masterpiece"}
                 </h3>
                 <a
                   href={reel.videoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-3 text-[#E8D5B5] font-body text-[10px] uppercase tracking-[0.4em] font-black group transition-all"
+                  className="inline-flex items-center gap-3 text-primary font-body text-[10px] uppercase tracking-[0.4em] font-black group transition-all"
                 >
                   View Scene <ArrowRight size={14} className="group-hover:translate-x-2 transition-transform" />
                 </a>
@@ -138,7 +138,7 @@ const SocialFeed = () => {
             target="_blank"
             rel="noopener noreferrer"
             whileHover={{ scale: 1.05 }}
-            className="inline-flex items-center gap-6 bg-[#E8D5B5] text-[#0D0D0D] px-12 py-6 rounded-sm font-body text-[10px] uppercase tracking-[0.4em] font-black shadow-[0_20px_50px_rgba(0,0,0,0.4)]"
+            className="inline-flex items-center gap-6 bg-primary text-background px-12 py-6 rounded-sm font-body text-[10px] uppercase tracking-[0.4em] font-black shadow-[0_20px_50px_rgba(0,0,0,0.4)]"
           >
             <Instagram size={24} />
             Mirasco Studio
