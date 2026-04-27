@@ -70,16 +70,17 @@ const StatsSection = () => {
           </div>
         </div>
 
-        {/* ── BIG ABOUT US TITLE ───────────────────────── */}
+        {/* ── ELEGANT PORTFOLIO TITLE ───────────────────────── */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          whileInView={{ opacity: 1, scale: 1 }}
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 1.5 }}
-          className="mt-40 text-center select-none"
+          transition={{ duration: 1 }}
+          className="mt-32 text-center"
         >
-          <h2 className="font-display text-[20vw] font-black text-white/[0.03] uppercase tracking-tighter leading-none">
-            ABOUT US
+          <p className="font-body text-[10px] uppercase tracking-[0.6em] text-primary mb-6 font-black">THE PORTFOLIO</p>
+          <h2 className="font-display text-5xl md:text-8xl font-light italic text-white tracking-tighter">
+            Elegance <span className="text-primary font-bold not-italic">Defined.</span>
           </h2>
         </motion.div>
       </div>
