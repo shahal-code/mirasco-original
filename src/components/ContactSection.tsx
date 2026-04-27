@@ -65,7 +65,7 @@ const ContactSection = ({ onBookClick }: ContactSectionProps) => {
             <motion.div
               key={i}
               onClick={method.action}
-              className={`glass-panel border-gradient group relative p-10 md:p-14 rounded-[3rem] cursor-pointer overflow-hidden transition-all duration-700 bg-foreground/5 ${method.color}`}
+              className={`glass-panel group relative p-10 md:p-14 rounded-[3rem] border border-primary/10 cursor-pointer overflow-hidden transition-all duration-700 bg-black/20 ${method.color}`}
             >
               <div className="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
               
@@ -74,11 +74,11 @@ const ContactSection = ({ onBookClick }: ContactSectionProps) => {
               </div>
               
               <div className="flex flex-col gap-2 mb-8">
-                <span className="font-body text-[10px] uppercase tracking-widest text-foreground/40 font-bold">{method.tag}</span>
+                <span className="font-body text-[10px] uppercase tracking-widest text-muted-foreground opacity-60 font-bold">{method.tag}</span>
                 <h3 className="font-display text-2xl font-bold text-foreground">{method.title}</h3>
               </div>
               
-              <p className="font-body text-lg text-foreground/60 group-hover:text-foreground transition-colors break-words italic">
+              <p className="font-body text-lg text-muted-foreground group-hover:text-foreground transition-colors break-words">
                 {method.value}
               </p>
               
@@ -92,12 +92,12 @@ const ContactSection = ({ onBookClick }: ContactSectionProps) => {
           <div className="inline-flex flex-col items-center gap-12">
             <div className="flex flex-col items-center gap-4">
               <MapPin size={24} className="text-primary opacity-40" />
-              <p className="font-body text-sm uppercase tracking-[0.4em] text-foreground/40 font-bold">Kozichena, Kerala, India</p>
+              <p className="font-body text-sm uppercase tracking-[0.4em] text-muted-foreground">Kozichena, Kerala, India</p>
             </div>
             
             <Link
               to="/book"
-              className="bg-primary text-background px-16 py-6 rounded-full font-body text-xs uppercase tracking-[0.3em] font-bold shadow-[0_20px_50px_rgba(212,175,55,0.3)] hover:bg-foreground hover:text-background transition-all flex items-center gap-4 group"
+              className="bg-primary text-black px-16 py-6 rounded-full font-body text-xs uppercase tracking-[0.3em] font-bold shadow-[0_20px_50px_rgba(212,175,55,0.3)] hover:bg-white transition-all flex items-center gap-4 group"
             >
               Start a Bespoke Project
               <ArrowRight size={18} className="group-hover:translate-x-2 transition-transform" />

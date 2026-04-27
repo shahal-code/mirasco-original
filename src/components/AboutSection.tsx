@@ -44,8 +44,11 @@ const AboutSection = () => {
   ];
 
   return (
-    <section id="about" className="relative bg-background overflow-hidden transition-colors duration-500">
-      
+    <section id="about" className="relative bg-[#0D0D0D] overflow-hidden">
+      {/* Corner Accents with Gradients */}
+      <div className="corner-accent top-10 left-10 opacity-40" />
+      <div className="corner-accent corner-accent-tr top-10 right-10 opacity-40" />
+
       {/* ── HERO SECTION (STRUCTURE FROM REFERENCE, CONTENT RESTORED) ───────────────────────── */}
       <div className="mx-auto max-w-7xl px-6 pt-16 md:pt-32">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-start">
@@ -64,7 +67,7 @@ const AboutSection = () => {
                     <img src={image} alt="Mirasco Narrative" className="w-full h-full object-cover grayscale-[10%] group-hover:grayscale-0 transition-all duration-1000" />
                   ) : (
                     <div className="w-full h-full flex items-center justify-center bg-neutral-800">
-                      <Sparkles className="text-foreground/10" size={60} strokeWidth={0.5} />
+                      <Sparkles className="text-white/10" size={60} strokeWidth={0.5} />
                     </div>
                   )}
                   <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
@@ -91,18 +94,18 @@ const AboutSection = () => {
             >
               <div className="flex items-center gap-4">
                 <div className="w-12 h-px bg-primary/40" />
-                <span className="font-body text-[10px] uppercase tracking-[0.6em] text-foreground/60 font-bold leading-none">The Narrative</span>
+                <span className="font-body text-[10px] uppercase tracking-[0.6em] text-white/60 font-bold leading-none">The Narrative</span>
               </div>
               
-              <h2 className="font-display text-5xl md:text-8xl font-light italic leading-[0.9] text-foreground tracking-tighter">
+              <h2 className="font-display text-5xl md:text-8xl font-light italic leading-[0.9] text-white tracking-tighter">
                 {headline}
               </h2>
 
-              <p className="font-display text-xl md:text-2xl text-foreground/80 leading-relaxed italic max-w-2xl border-l-2 border-primary/20 pl-6 py-2">
+              <p className="font-display text-xl md:text-2xl text-white/80 leading-relaxed italic max-w-2xl border-l-2 border-primary/20 pl-6 py-2">
                 "{description}"
               </p>
               
-              <p className="font-body text-sm md:text-base text-foreground/40 leading-relaxed font-light max-w-xl">
+              <p className="font-body text-sm md:text-base text-white/40 leading-relaxed font-light max-w-xl">
                 {paragraph}
               </p>
 
@@ -117,22 +120,22 @@ const AboutSection = () => {
             </motion.div>
 
             {/* Services Grid (Restored Content) */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-12 border-t border-border">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-12 border-t border-white/5">
               {services.map((service, i) => (
                 <div 
                   key={service.title} 
                   onClick={() => navigate(service.link)}
-                  className="space-y-4 p-6 rounded-3xl bg-foreground/[0.02] border-gradient group hover:bg-foreground/[0.04] cursor-pointer transition-all duration-500"
+                  className="space-y-4 p-6 rounded-3xl bg-white/[0.02] border-gradient group hover:bg-white/[0.04] cursor-pointer transition-all duration-500"
                 >
                   <div className="flex justify-between items-start">
                     <div className="text-primary group-hover:scale-110 transition-transform">
                       {service.icon}
                     </div>
-                    <ChevronRight size={14} className="text-foreground/10 group-hover:text-primary group-hover:translate-x-1 transition-all" />
+                    <ChevronRight size={14} className="text-white/10 group-hover:text-primary group-hover:translate-x-1 transition-all" />
                   </div>
                   <div className="space-y-2">
-                    <h4 className="font-display text-lg font-bold text-foreground tracking-tight uppercase italic">{service.title}</h4>
-                    <p className="font-body text-[11px] text-foreground/30 leading-relaxed font-light uppercase tracking-wide">
+                    <h4 className="font-display text-lg font-bold text-white tracking-tight uppercase italic">{service.title}</h4>
+                    <p className="font-body text-[11px] text-white/30 leading-relaxed font-light uppercase tracking-wide">
                       {service.description}
                     </p>
                   </div>
@@ -144,7 +147,7 @@ const AboutSection = () => {
       </div>
 
       {/* ── FOOTER LEGACY ───────────────────────── */}
-      <div className="mx-auto max-w-7xl px-6 py-32 md:py-48 border-t border-border mt-20">
+      <div className="mx-auto max-w-7xl px-6 py-32 md:py-48 border-t border-white/5 mt-20">
         <motion.div
           initial={{ opacity: 0, y: 50 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -153,7 +156,7 @@ const AboutSection = () => {
           className="text-center"
         >
           <div className="w-20 h-px bg-primary/20 mx-auto mb-8" />
-          <h3 className="font-display text-3xl md:text-6xl font-light italic text-foreground tracking-tighter">
+          <h3 className="font-display text-3xl md:text-6xl font-light italic text-white tracking-tighter">
             Legacy of <span className="text-primary font-bold not-italic">Excellence.</span>
           </h3>
         </motion.div>

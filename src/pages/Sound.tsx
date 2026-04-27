@@ -48,7 +48,7 @@ const Sound = () => {
 
   return (
     <MainLayout>
-      <div className="bg-background text-foreground min-h-screen overflow-hidden selection:bg-primary/20 selection:text-primary transition-colors duration-500">
+      <div className="bg-black text-white min-h-screen overflow-hidden selection:bg-primary/20 selection:text-primary">
 
         {/* ── HERO: Centered Overlay ───────────────────────── */}
         <section className="relative h-screen w-full flex items-center justify-center overflow-hidden">
@@ -62,9 +62,9 @@ const Sound = () => {
             {heroImage ? (
               <img src={heroImage} alt="Hero" className="w-full h-full object-cover opacity-60" />
             ) : (
-              <div className="w-full h-full bg-card" />
+              <div className="w-full h-full bg-neutral-900" />
             )}
-            <div className="absolute inset-0 bg-gradient-to-b from-background/80 via-background/20 to-background" />
+            <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/20 to-black" />
           </motion.div>
 
           {/* Centered Text Content */}
@@ -76,7 +76,7 @@ const Sound = () => {
               className="space-y-8"
             >
               <p className="font-body text-[10px] uppercase tracking-[0.8em] text-primary font-bold">{description}</p>
-              <h1 className="font-display font-light italic leading-[1.1] tracking-tighter text-[clamp(2.5rem,8vw,7rem)] text-foreground break-words max-w-full">
+              <h1 className="font-display font-light italic leading-[1.1] tracking-tighter text-[clamp(2.5rem,8vw,7rem)] text-white break-words max-w-full">
                 {(headline || "").split(' ').map((word, i) => (
                   <span key={i} className={`${i === 1 ? 'text-primary font-bold not-italic' : ''} inline-block mr-[0.2em]`}>
                     {word}
@@ -84,41 +84,41 @@ const Sound = () => {
                 ))}
               </h1>
               <div className="mx-auto w-10 h-px bg-primary/50" />
-              <p className="font-body text-foreground/50 text-sm md:text-lg max-w-2xl mx-auto leading-relaxed italic">
+              <p className="font-body text-white/50 text-sm md:text-lg max-w-2xl mx-auto leading-relaxed italic">
                 Acoustics that don't just fill a room — they define an atmosphere.
               </p>
               <div className="pt-4">
-                <Link to="/book" className="inline-flex items-center gap-3 bg-primary text-background px-12 py-5 rounded-full font-body text-[10px] uppercase tracking-widest font-black hover:bg-foreground hover:text-background transition-all shadow-xl">
+                <Link to="/book" className="inline-flex items-center gap-3 bg-primary text-black px-12 py-5 rounded-full font-body text-[10px] uppercase tracking-widest font-black hover:bg-white transition-all">
                   Book Sound Experience <ArrowUpRight size={14} />
                 </Link>
               </div>
             </motion.div>
-            <motion.div animate={{ y: [0, 8, 0] }} transition={{ duration: 2.5, repeat: Infinity }} className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-foreground/20">
+            <motion.div animate={{ y: [0, 8, 0] }} transition={{ duration: 2.5, repeat: Infinity }} className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-white/20">
                <ChevronDown size={18} />
             </motion.div>
           </div>
         </section>
 
         {/* ── MATERIALS: Glass Overlay Style ──────────────── */}
-        <section className="py-24 md:py-40 bg-background relative transition-colors duration-500">
+        <section className="py-24 md:py-40 bg-[#080808] relative">
           <div className="mx-auto max-w-7xl px-6">
-            <div className="relative rounded-[2.5rem] overflow-hidden aspect-video md:aspect-[21/9] group shadow-2xl">
+            <div className="relative rounded-[2.5rem] overflow-hidden aspect-video md:aspect-[21/9] group">
               {stackImage ? (
                 <img src={stackImage} alt="Sound Stack" className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" />
               ) : (
-                <div className="w-full h-full bg-foreground/5" />
+                <div className="w-full h-full bg-white/5" />
               )}
-              <div className="absolute inset-0 bg-background/40 backdrop-blur-[2px]" />
+              <div className="absolute inset-0 bg-black/40 backdrop-blur-[2px]" />
               
               <div className="absolute inset-0 flex items-center justify-center p-8 md:p-20">
                 <motion.div 
                   initial={{ opacity: 0, scale: 0.9 }}
                   whileInView={{ opacity: 1, scale: 1 }}
-                  className="bg-background/40 backdrop-blur-xl border-gradient p-10 md:p-16 rounded-[2rem] max-w-2xl text-center shadow-2xl text-foreground"
+                  className="bg-black/40 backdrop-blur-xl border border-white/10 p-10 md:p-16 rounded-[2rem] max-w-2xl text-center shadow-2xl"
                 >
                   <span className="font-body text-[10px] uppercase tracking-[0.8em] text-primary mb-4 block font-black">Audio Engineering</span>
                   <h2 className="font-display text-4xl md:text-6xl font-light italic tracking-tighter mb-6">{stackHeadline}</h2>
-                  <p className="font-body text-sm opacity-60 leading-relaxed italic mb-10">{stackDescription}</p>
+                  <p className="font-body text-sm text-white/60 leading-relaxed italic mb-10">{stackDescription}</p>
                   
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
                     {features.map((f: any, i: number) => {
@@ -138,13 +138,13 @@ const Sound = () => {
         </section>
 
         {/* ── GALLERY: Asymmetric Bento ───────────────────── */}
-        <section className="py-24 md:py-40 bg-background transition-colors duration-500">
+        <section className="py-24 md:py-40 bg-black">
           <div className="mx-auto max-w-[1600px] px-6">
             <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-8">
-              <h2 className="font-display text-5xl md:text-8xl font-light italic tracking-tighter leading-none text-foreground">
+              <h2 className="font-display text-5xl md:text-8xl font-light italic tracking-tighter leading-none">
                 Sonic <span className="font-bold not-italic">Repertoire.</span>
               </h2>
-              <p className="font-body text-foreground/30 text-[10px] max-w-[200px] leading-relaxed uppercase tracking-[0.3em] font-black">
+              <p className="font-body text-white/30 text-[10px] max-w-[200px] leading-relaxed uppercase tracking-[0.3em] font-black">
                 Capturing the frequency of every celebration.
               </p>
             </div>
@@ -158,13 +158,13 @@ const Sound = () => {
                     return (
                       <motion.div
                         key={i}
-                        className={`group relative overflow-hidden rounded-3xl bg-card border-gradient shadow-2xl transition-all duration-700 hover:-translate-y-2 ${isLarge ? 'col-span-2 row-span-2' : ''}`}
+                        className={`group relative overflow-hidden rounded-3xl bg-neutral-900 ring-1 ring-white/10 shadow-2xl transition-all duration-700 hover:-translate-y-2 ${isLarge ? 'col-span-2 row-span-2' : ''}`}
                       >
                         <img src={item.url} alt={item.title} className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" />
-                        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent" />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent" />
                         <div className="absolute bottom-0 left-0 p-10 w-full translate-y-2 group-hover:translate-y-0 transition-all duration-700">
-                           <p className="font-body text-[9px] text-primary uppercase tracking-[0.4em] font-black mb-1 opacity-0 group-hover:opacity-100 transition-opacity italic">Acoustic Archive</p>
-                           <h3 className={`font-display font-bold italic text-foreground ${isLarge ? 'text-5xl' : 'text-2xl'}`}>{item.title}</h3>
+                           <p className="font-body text-[9px] text-primary uppercase tracking-[0.4em] font-black mb-1 opacity-0 group-hover:opacity-100 transition-opacity">Acoustic Archive</p>
+                           <h3 className={`font-display font-bold italic text-white ${isLarge ? 'text-5xl' : 'text-2xl'}`}>{item.title}</h3>
                         </div>
                       </motion.div>
                     );
@@ -174,32 +174,32 @@ const Sound = () => {
                 {/* Mobile: Horizontal Swipe */}
                 <div className="md:hidden flex gap-5 overflow-x-auto pb-10 snap-x -mx-6 px-6 no-scrollbar">
                   {gallery.map((item, i) => (
-                    <div key={i} className="flex-none w-[85vw] snap-start relative aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl bg-card border-gradient">
+                    <div key={i} className="flex-none w-[85vw] snap-start relative aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl bg-neutral-900 ring-1 ring-white/10">
                        <img src={item.url} alt={item.title} className="w-full h-full object-cover" />
-                       <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent" />
-                       <div className="absolute bottom-8 left-8 text-foreground">
+                       <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent" />
+                       <div className="absolute bottom-8 left-8">
                           <p className="font-body text-[8px] text-primary uppercase tracking-[0.5em] font-black italic mb-1">Acoustic Archive</p>
-                          <h3 className="font-display text-3xl font-bold italic">{item.title}</h3>
+                          <h3 className="font-display text-3xl font-bold italic text-white">{item.title}</h3>
                        </div>
                     </div>
                   ))}
                 </div>
               </>
             ) : (
-              <div className="py-20 text-center border-2 border-dashed border-border rounded-3xl bg-foreground/[0.02]">
-                 <p className="font-body text-[10px] uppercase tracking-widest text-foreground/20 font-black">Sonic Gallery Pending</p>
+              <div className="py-20 text-center border-2 border-dashed border-white/5 rounded-3xl">
+                 <p className="font-body text-[10px] uppercase tracking-widest text-white/20">Sonic Gallery Pending</p>
               </div>
             )}
           </div>
         </section>
 
         {/* ── FINAL CTA ───────────────────────────────────── */}
-        <section className="py-32 md:py-48 bg-background text-center transition-colors duration-500">
+        <section className="py-32 md:py-48 bg-[#0a0a0a] text-center">
            <div className="mx-auto max-w-4xl px-6 space-y-8">
-              <h2 className="font-display text-5xl md:text-8xl italic tracking-tighter leading-none text-foreground">
+              <h2 className="font-display text-5xl md:text-8xl italic tracking-tighter leading-none text-white">
                 Hear the <span className="font-black not-italic text-primary">Difference.</span>
               </h2>
-              <Link to="/contact" className="inline-block bg-primary text-background px-12 py-5 font-body text-[10px] uppercase tracking-[0.5em] font-black hover:bg-foreground hover:text-background transition-all shadow-2xl rounded-full">
+              <Link to="/contact" className="inline-block bg-white text-black px-12 py-5 font-body text-[10px] uppercase tracking-[0.5em] font-black hover:bg-primary transition-all">
                  Request Audio Design
               </Link>
            </div>
