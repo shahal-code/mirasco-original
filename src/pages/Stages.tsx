@@ -103,7 +103,7 @@ const Stages = () => {
         </section>
 
         {/* --- MATERIAL EXCELLENCE SECTION --- */}
-        <section className="py-24 md:py-40 bg-[#0A0A0A] relative overflow-hidden border-t border-white/5">
+        <section className="py-24 md:py-40 bg-[#0A0A0A] relative overflow-hidden border-t border-white/[0.03]">
           <div className="mx-auto max-w-7xl px-6 relative z-10">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-24 items-center">
               
@@ -133,7 +133,7 @@ const Stages = () => {
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true }}
                       transition={{ delay: i * 0.1 }}
-                      className="group p-8 rounded-2xl bg-white/5 border border-white/5 hover:border-[#D4af37]/30 transition-all"
+                      className="group p-8 rounded-3xl bg-white/[0.03] border border-white/[0.05] hover:border-[#D4af37]/30 transition-all"
                     >
                       <div className="w-12 h-12 rounded-full bg-[#D4af37]/10 flex items-center justify-center text-[#D4af37] mb-6 group-hover:scale-110 transition-transform">
                         {/* Handle both Lucide components and string keys from DB */}
@@ -155,7 +155,7 @@ const Stages = () => {
                 initial={{ opacity: 0, x: 30 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
-                className="relative rounded-3xl overflow-hidden aspect-[4/5] bg-white/5 flex items-center justify-center border border-white/10"
+                className="relative rounded-[2.5rem] overflow-hidden aspect-[4/5] bg-white/5 flex items-center justify-center border border-white/[0.08]"
               >
                 {materialsMainImage ? (
                   <>
@@ -184,7 +184,7 @@ const Stages = () => {
         </section>
 
         {/* --- STAGE WORKS GALLERY --- */}
-        <section className="py-24 md:py-40 bg-black relative border-t border-white/5">
+        <section className="py-24 md:py-40 bg-black relative border-t border-white/[0.03]">
           <div className="mx-auto max-w-[1600px] px-6 relative z-10">
             <div className="flex flex-col md:flex-row md:items-end justify-between mb-24 gap-12">
               <motion.div
@@ -210,24 +210,44 @@ const Stages = () => {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.8, delay: (i % 3) * 0.2 }}
-                    className="group relative aspect-[4/5] overflow-hidden rounded-xl border border-white/5 bg-white/5"
+                    className="group flex flex-col gap-6 md:block"
                   >
-                    <img 
-                      src={item.url} 
-                      alt={item.title} 
-                      className="w-full h-full object-cover transition-all duration-1000 scale-[1.01] group-hover:scale-110" 
-                    />
-                    
-                    {/* Cinematic Hover Gradients */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent opacity-80 group-hover:opacity-90 transition-opacity duration-700" />
-                    
-                    <div className="absolute bottom-0 left-0 p-10 w-full translate-y-4 group-hover:translate-y-0 transition-all duration-700">
-                      <p className="font-body text-[10px] text-primary mb-2 uppercase tracking-[0.4em] font-black opacity-0 group-hover:opacity-100 transition-all delay-100 italic">Featured Architecture</p>
-                      <h3 className="font-display text-3xl font-bold italic tracking-tight text-white">{item.title}</h3>
+                    <div className="relative aspect-[4/5] overflow-hidden rounded-3xl bg-white/5 md:aspect-[4/5] ring-1 ring-white/10 ring-inset">
+                      <img 
+                        src={item.url} 
+                        alt={item.title} 
+                        className="w-full h-full object-cover transition-all duration-1000 scale-[1.01] group-hover:scale-110" 
+                      />
+                      
+                      {/* Bottom Gradient for cinematic blend */}
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-60 pointer-events-none" />
+                      
+                      {/* Cinematic Hover Gradients (Desktop Only) */}
+                      <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent opacity-80 group-hover:opacity-90 transition-opacity duration-700 hidden md:block" />
+                      
+                      {/* Desktop Hover Content */}
+                      <div className="absolute bottom-0 left-0 p-10 w-full translate-y-4 group-hover:translate-y-0 transition-all duration-700 hidden md:block">
+                        <p className="font-body text-[10px] text-primary mb-2 uppercase tracking-[0.4em] font-black opacity-0 group-hover:opacity-100 transition-all delay-100 italic">Featured Architecture</p>
+                        <h3 className="font-display text-3xl font-bold italic tracking-tight text-white">{item.title}</h3>
+                      </div>
+
+                      <div className="absolute top-10 right-10 w-12 h-12 bg-white/10 backdrop-blur-md rounded-full flex items-center justify-center text-white opacity-0 group-hover:opacity-100 transition-all scale-75 group-hover:scale-100 duration-500 border border-white/10 hidden md:flex">
+                        <ArrowUpRight size={20} />
+                      </div>
                     </div>
 
-                    <div className="absolute top-10 right-10 w-12 h-12 bg-white/10 backdrop-blur-md rounded-full flex items-center justify-center text-white opacity-0 group-hover:opacity-100 transition-all scale-75 group-hover:scale-100 duration-500 border border-white/10">
-                      <ArrowUpRight size={20} />
+                    {/* Mobile Visible Content (Structured Below) */}
+                    <div className="md:hidden space-y-3 pt-2">
+                      <div className="flex items-center gap-3">
+                        <div className="h-px w-8 bg-primary/40" />
+                        <p className="font-body text-[10px] text-primary uppercase tracking-[0.4em] font-bold italic">Featured Architecture</p>
+                      </div>
+                      <h3 className="font-display text-4xl font-bold italic tracking-tight text-white leading-tight">
+                        {item.title}
+                      </h3>
+                      <button className="flex items-center gap-2 text-white/40 text-[10px] uppercase tracking-widest font-black pt-2">
+                        View Details <ArrowUpRight size={14} className="text-primary" />
+                      </button>
                     </div>
                   </motion.div>
                 ))
