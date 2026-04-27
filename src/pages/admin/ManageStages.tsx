@@ -68,16 +68,16 @@ export default function ManageStages() {
     setSaving(true);
     try {
       const updates = [
-        { key: 'stages_headline', value: headline },
-        { key: 'stages_description', value: description },
-        { key: 'stages_hero_image', value: heroImage },
-        { key: 'stages_gallery', value: JSON.stringify(gallery) },
-        { key: 'stages_materials', value: JSON.stringify(materials) },
-        { key: 'stages_materials_headline', value: materialsHeadline },
-        { key: 'stages_materials_subheadline', value: materialsSubheadline },
-        { key: 'stages_materials_description', value: materialsDescription },
-        { key: 'stages_materials_main_image', value: materialsMainImage },
-        { key: 'stages_materials_image_label', value: materialsImageLabel }
+        { key: 'stages_headline', value: headline, section: 'stages' },
+        { key: 'stages_description', value: description, section: 'stages' },
+        { key: 'stages_hero_image', value: heroImage, section: 'stages' },
+        { key: 'stages_gallery', value: JSON.stringify(gallery), section: 'stages' },
+        { key: 'stages_materials', value: JSON.stringify(materials), section: 'stages' },
+        { key: 'stages_materials_headline', value: materialsHeadline, section: 'stages' },
+        { key: 'stages_materials_subheadline', value: materialsSubheadline, section: 'stages' },
+        { key: 'stages_materials_description', value: materialsDescription, section: 'stages' },
+        { key: 'stages_materials_main_image', value: materialsMainImage, section: 'stages' },
+        { key: 'stages_materials_image_label', value: materialsImageLabel, section: 'stages' }
       ];
 
       for (const update of updates) {

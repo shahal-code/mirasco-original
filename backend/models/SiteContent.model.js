@@ -14,7 +14,7 @@ const siteContentSchema = new mongoose.Schema({
   section: {
     type: String,
     required: true,
-    enum: ['hero', 'about', 'stats', 'social', 'production']
+    enum: ['hero', 'about', 'stats', 'social', 'production', 'stages']
   }
 }, { timestamps: true });
 
