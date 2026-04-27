@@ -4,7 +4,7 @@ import BookingSection from "../components/BookingSection";
 const BookingPage = () => {
   return (
     <MainLayout>
-      <div className="min-h-screen bg-black">
+      <div className="bg-black">
         <BookingSection isModal={false} />
       </div>
     </MainLayout>
