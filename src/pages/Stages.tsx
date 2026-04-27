@@ -103,7 +103,7 @@ const Stages = () => {
         </section>
 
         {/* --- MATERIAL EXCELLENCE SECTION --- */}
-        <section className="py-24 md:py-40 bg-[#0A0A0A] relative overflow-hidden border-t border-white/[0.03]">
+        <section className="py-24 md:py-40 bg-[#0A0A0A] relative overflow-hidden">
           <div className="mx-auto max-w-7xl px-6 relative z-10">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-24 items-center">
               
@@ -184,7 +184,7 @@ const Stages = () => {
         </section>
 
         {/* --- STAGE WORKS GALLERY --- */}
-        <section className="py-24 md:py-40 bg-black relative border-t border-white/[0.03]">
+        <section className="py-24 md:py-40 bg-black relative">
           <div className="mx-auto max-w-[1600px] px-6 relative z-10">
             <div className="flex flex-col md:flex-row md:items-end justify-between mb-24 gap-12">
               <motion.div
@@ -212,15 +212,15 @@ const Stages = () => {
                     transition={{ duration: 0.8, delay: (i % 3) * 0.2 }}
                     className="group flex flex-col gap-6 md:block"
                   >
-                    <div className="relative aspect-[4/5] overflow-hidden rounded-3xl bg-white/5 md:aspect-[4/5]">
+                    <div className="relative aspect-[4/5] overflow-hidden rounded-3xl bg-gradient-to-b from-white/[0.05] to-transparent md:aspect-[4/5]">
                       <img 
                         src={item.url} 
                         alt={item.title} 
                         className="w-full h-full object-cover transition-all duration-1000 scale-[1.01] group-hover:scale-110" 
                       />
                       
-                      {/* Fading Gradient Border Overlay */}
-                      <div className="absolute inset-0 rounded-3xl border border-white/20 [mask-image:linear-gradient(to_bottom,black_60%,transparent_100%)] pointer-events-none" />
+                      {/* Fading Gradient Border Overlay (More aggressive fade) */}
+                      <div className="absolute inset-0 rounded-3xl border-t border-x border-white/10 [mask-image:linear-gradient(to_bottom,black_20%,transparent_90%)] pointer-events-none" />
                       
                       {/* Bottom Gradient for cinematic blend */}
                       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-60 pointer-events-none" />

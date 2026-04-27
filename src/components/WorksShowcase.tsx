@@ -72,9 +72,9 @@ const WorksShowcase = () => {
               onClick={() => setSelected(i)}
               className="group flex flex-col gap-6 md:block cursor-pointer"
             >
-              <div className="relative aspect-[4/5] overflow-hidden rounded-3xl bg-white/5 md:aspect-[4/5]">
-                {/* Fading Gradient Border Overlay */}
-                <div className="absolute inset-0 rounded-3xl border border-white/20 [mask-image:linear-gradient(to_bottom,black_60%,transparent_100%)] pointer-events-none z-10" />
+              <div className="relative aspect-[4/5] overflow-hidden rounded-3xl bg-gradient-to-b from-white/[0.05] to-transparent md:aspect-[4/5]">
+                {/* Fading Gradient Border Overlay (More aggressive fade) */}
+                <div className="absolute inset-0 rounded-3xl border-t border-x border-white/10 [mask-image:linear-gradient(to_bottom,black_20%,transparent_90%)] pointer-events-none z-10" />
                 
                 {work.isVideo ? (
                   <video
