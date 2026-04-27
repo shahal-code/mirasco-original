@@ -39,10 +39,10 @@ const StatsSection = () => {
   }, []);
 
   return (
-    <section className="relative bg-[#0D0D0D] py-24 md:py-32 overflow-hidden border-b border-white/5">
+    <section className="relative bg-background py-24 md:py-32 overflow-hidden border-b border-border transition-colors duration-500">
 
       <div className="mx-auto max-w-7xl px-6 relative z-10">
-        <div className="p-12 lg:p-24 bg-[#1A1A1A] border border-white/5 group hover:border-[#E8D5B5]/30 transition-all duration-700 shadow-2xl rounded-sm">
+        <div className="p-12 lg:p-24 bg-card border border-border group hover:border-[#E8D5B5]/30 transition-all duration-700 shadow-2xl rounded-[2.5rem]">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-24">
             {stats.map((stat, i) => (
               <motion.div
@@ -55,14 +55,14 @@ const StatsSection = () => {
               >
                 <motion.h3
                   whileHover={{ scale: 1.05 }}
-                  className="text-[#E8D5B5] font-display text-5xl lg:text-7xl font-bold italic tracking-tighter"
+                  className="text-primary font-display text-5xl lg:text-7xl font-bold italic tracking-tighter"
                 >
                   {stat.value}
                 </motion.h3>
 
-                <div className="h-px w-12 bg-[#E8D5B5]/20 mb-2" />
+                <div className="h-px w-12 bg-primary/20 mb-2" />
 
-                <p className="font-body text-[10px] uppercase tracking-[0.4em] text-white/40 font-bold leading-tight">
+                <p className="font-body text-[10px] uppercase tracking-[0.4em] text-foreground/40 font-bold leading-tight">
                   {stat.label}
                 </p>
               </motion.div>
@@ -78,7 +78,7 @@ const StatsSection = () => {
           transition={{ duration: 1 }}
           className="mt-32 text-center"
         >
-          <h2 className="font-display text-5xl md:text-8xl font-light italic text-white tracking-tighter">
+          <h2 className="font-display text-5xl md:text-8xl font-light italic text-foreground tracking-tighter">
             About<span className="text-primary font-bold not-italic">Us.</span>
           </h2>
         </motion.div>

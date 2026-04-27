@@ -1,13 +1,14 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, MessageSquare, Calendar, Home, Phone, Instagram } from "lucide-react";
+import { Menu, X, MessageSquare, Calendar, Home, Phone, Instagram, Sun, Moon } from "lucide-react";
 import clientLogo from "@/assets/mirasco-logo-transparent.png";
 import { useSettings } from "../hooks/useSettings";
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [isLightMode, setIsLightMode] = useState(false);
   const location = useLocation();
 
   useEffect(() => {
@@ -15,6 +16,15 @@ const Navbar = () => {
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  // Theme Toggle Logic
+  useEffect(() => {
+    if (isLightMode) {
+      document.documentElement.classList.add('light');
+    } else {
+      document.documentElement.classList.remove('light');
+    }
+  }, [isLightMode]);
 
   const navLinks = [
     { name: "Stages", href: "/stages" },
@@ -45,13 +55,13 @@ const Navbar = () => {
             <img src={clientLogo} alt="Mirasco" className="h-10 w-auto object-contain" />
           </Link>
 
-          <div className={`flex items-center gap-12 px-10 py-4 rounded-full transition-all duration-500 ${isScrolled ? "bg-white/5 backdrop-blur-2xl border border-white/10 shadow-2xl" : "bg-transparent"
+          <div className={`flex items-center gap-12 px-10 py-4 rounded-full transition-all duration-500 ${isScrolled ? "bg-foreground/5 backdrop-blur-2xl border border-foreground/10 shadow-2xl" : "bg-transparent"
             }`}>
             {navLinks.map((link) => (
               <Link
                 key={link.name}
                 to={link.href}
-                className={`font-body text-[10px] uppercase tracking-[0.3em] font-bold transition-colors ${isActive(link.href) ? "text-[#E8D5B5]" : "text-white/60 hover:text-white"
+                className={`font-body text-[10px] uppercase tracking-[0.3em] font-bold transition-colors ${isActive(link.href) ? "text-[#E8D5B5]" : "text-foreground/60 hover:text-foreground"
                   }`}
               >
                 {link.name}
@@ -60,18 +70,25 @@ const Navbar = () => {
           </div>
 
           <div className="flex items-center gap-6">
+            <button
+              onClick={() => setIsLightMode(!isLightMode)}
+              className="p-2.5 rounded-full bg-foreground/5 text-foreground/40 hover:text-foreground hover:bg-foreground/10 transition-all duration-300"
+              title={isLightMode ? "Dark Mode" : "Light Mode"}
+            >
+              {isLightMode ? <Moon size={18} /> : <Sun size={18} />}
+            </button>
             <motion.a
               href="https://www.instagram.com/mirasco_events"
               target="_blank"
               rel="noopener noreferrer"
               whileHover={{ scale: 1.1, color: "#E8D5B5" }}
-              className="text-white/40 transition-colors"
+              className="text-foreground/40 transition-colors"
             >
               <Instagram size={20} />
             </motion.a>
             <Link
               to="/book"
-              className="bg-[#E8D5B5] text-[#0D0D0D] px-8 py-3 rounded-full font-body text-[10px] uppercase tracking-[0.2em] font-black hover:scale-105 transition-transform"
+              className="bg-[#E8D5B5] text-black px-8 py-3 rounded-full font-body text-[10px] uppercase tracking-[0.2em] font-black hover:scale-105 transition-transform"
             >
               Reserve Event
             </Link>
@@ -83,20 +100,20 @@ const Navbar = () => {
 
       {/* Mobile Bottom-Docked Action Bar */}
       <nav className="fixed bottom-6 left-6 right-6 z-[100] md:hidden">
-        <div className="bg-[#0D0D0D]/80 backdrop-blur-2xl border border-white/10 rounded-3xl p-3 flex items-center justify-between shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
+        <div className="bg-background/80 backdrop-blur-2xl border border-foreground/10 rounded-3xl p-3 flex items-center justify-between shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
           <Link
             to="/"
             className={`p-4 rounded-2xl flex flex-col items-center gap-1 transition-all duration-300 ${
               isActive('/')
-                ? 'bg-[#E8D5B5] text-[#0D0D0D] shadow-lg'
-                : 'text-white/40 hover:text-white/60'
+                ? 'bg-[#E8D5B5] text-black shadow-lg'
+                : 'text-foreground/40 hover:text-foreground/60'
             }`}
           >
             <Home size={20} />
             <span className={`text-[8px] uppercase tracking-widest ${isActive('/') ? 'font-black' : 'font-bold'}`}>Home</span>
           </Link>
 
-          <a href={`https://wa.me/${(settings?.whatsappCountryCode || "91")}${(settings?.whatsappNumber || "9000000000")}`} className="p-4 rounded-2xl flex flex-col items-center gap-1 text-white/40">
+          <a href={`https://wa.me/${(settings?.whatsappCountryCode || "91")}${(settings?.whatsappNumber || "9000000000")}`} className="p-4 rounded-2xl flex flex-col items-center gap-1 text-foreground/40">
             <MessageSquare size={20} />
             <span className="text-[8px] uppercase tracking-widest font-bold">WhatsApp</span>
           </a>
@@ -105,8 +122,8 @@ const Navbar = () => {
             to="/book"
             className={`p-4 rounded-2xl flex flex-col items-center gap-1 transition-all duration-300 ${
               isActive('/book')
-                ? 'bg-[#E8D5B5] text-[#0D0D0D] shadow-lg'
-                : 'text-white/40 hover:text-white/60'
+                ? 'bg-[#E8D5B5] text-black shadow-lg'
+                : 'text-foreground/40 hover:text-foreground/60'
             }`}
           >
             <Calendar size={20} />
@@ -115,7 +132,7 @@ const Navbar = () => {
 
           <button
             onClick={() => setMobileMenuOpen(true)}
-            className="p-4 rounded-2xl flex flex-col items-center gap-1 text-white/40"
+            className="p-4 rounded-2xl flex flex-col items-center gap-1 text-foreground/40"
           >
             <Menu size={20} />
             <span className="text-[8px] uppercase tracking-widest font-bold">Menu</span>
@@ -131,17 +148,25 @@ const Navbar = () => {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: "100%" }}
             transition={{ type: "spring", damping: 25, stiffness: 200 }}
-            className="fixed inset-0 z-[120] bg-[#0D0D0D] flex flex-col p-10 md:hidden"
+            className="fixed inset-0 z-[120] bg-background flex flex-col p-10 md:hidden"
           >
             <div className="flex justify-between items-center mb-20">
-              <img src={clientLogo} alt="Mirasco" className="h-8 w-auto" />
-              <button onClick={() => setMobileMenuOpen(false)} className="p-4 rounded-full bg-white/5 text-white">
+              <img src={clientLogo} alt="Mirasco" className="h-8 w-auto invert-0 dark:invert-0 light:invert" />
+              <button onClick={() => setMobileMenuOpen(false)} className="p-4 rounded-full bg-foreground/5 text-foreground">
                 <X size={24} />
               </button>
             </div>
 
             <div className="flex flex-col gap-8">
-              <p className="font-body text-[10px] uppercase tracking-[0.5em] text-[#E8D5B5] mb-4">Master Directory</p>
+              <div className="flex justify-between items-center mb-4">
+                <p className="font-body text-[10px] uppercase tracking-[0.5em] text-[#E8D5B5]">Master Directory</p>
+                <button
+                  onClick={() => setIsLightMode(!isLightMode)}
+                  className="p-3 rounded-full bg-foreground/5 text-foreground/40 hover:text-foreground transition-all"
+                >
+                  {isLightMode ? <Moon size={20} /> : <Sun size={20} />}
+                </button>
+              </div>
               {navLinks.map((link, i) => (
                 <motion.div
                   key={link.name}
@@ -152,7 +177,7 @@ const Navbar = () => {
                   <Link
                     to={link.href}
                     onClick={() => setMobileMenuOpen(false)}
-                    className="font-display text-5xl font-light italic text-white hover:text-[#E8D5B5] transition-colors"
+                    className="font-display text-5xl font-light italic text-foreground hover:text-[#E8D5B5] transition-colors"
                   >
                     {link.name}
                   </Link>
@@ -160,9 +185,9 @@ const Navbar = () => {
               ))}
             </div>
 
-            <div className="mt-auto pt-20 border-t border-white/5 flex flex-col gap-6">
+            <div className="mt-auto pt-20 border-t border-foreground/5 flex flex-col gap-6">
               <div className="flex flex-col gap-4">
-                <div className="flex items-center gap-4 text-white/40">
+                <div className="flex items-center gap-4 text-foreground/40">
                   <Phone size={16} />
                   <span className="font-body text-xs">+{settings?.whatsappCountryCode || "91"} {settings?.whatsappNumber || "9999 999 999"}</span>
                 </div>
@@ -170,7 +195,7 @@ const Navbar = () => {
                   href="https://www.instagram.com/mirasco_events" 
                   target="_blank" 
                   rel="noopener noreferrer"
-                  className="flex items-center gap-4 text-white/40 hover:text-[#E8D5B5] transition-colors"
+                  className="flex items-center gap-4 text-foreground/40 hover:text-[#E8D5B5] transition-colors"
                 >
                   <Instagram size={16} />
                   <span className="font-body text-xs">@mirasco_events</span>
