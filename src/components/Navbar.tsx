@@ -23,7 +23,12 @@ const Navbar = () => {
     { name: "Contact", href: "/contact" },
   ];
 
-  const isActive = (path: string) => location.pathname === path;
+  const isActive = (path: string) => {
+    if (path === '/') {
+      return location.pathname === '/' || location.pathname === '/preview' || location.pathname === '/home';
+    }
+    return location.pathname === path;
+  };
 
   return (
     <>
@@ -65,9 +70,16 @@ const Navbar = () => {
       {/* Mobile Bottom-Docked Action Bar */}
       <nav className="fixed bottom-6 left-6 right-6 z-[100] md:hidden">
         <div className="bg-[#0D0D0D]/80 backdrop-blur-2xl border border-white/10 rounded-3xl p-3 flex items-center justify-between shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
-          <Link to="/" className={`p-4 rounded-2xl flex flex-col items-center gap-1 ${isActive('/') ? 'text-[#E8D5B5]' : 'text-white/40'}`}>
+          <Link
+            to="/"
+            className={`p-4 rounded-2xl flex flex-col items-center gap-1 transition-all duration-300 ${
+              isActive('/')
+                ? 'bg-[#E8D5B5] text-[#0D0D0D] shadow-lg'
+                : 'text-white/40 hover:text-white/60'
+            }`}
+          >
             <Home size={20} />
-            <span className="text-[8px] uppercase tracking-widest font-bold">Home</span>
+            <span className={`text-[8px] uppercase tracking-widest ${isActive('/') ? 'font-black' : 'font-bold'}`}>Home</span>
           </Link>
 
           <a href="https://wa.me/919999999999" className="p-4 rounded-2xl flex flex-col items-center gap-1 text-white/40">
@@ -75,9 +87,16 @@ const Navbar = () => {
             <span className="text-[8px] uppercase tracking-widest font-bold">WhatsApp</span>
           </a>
 
-          <Link to="/book" className="bg-[#E8D5B5] text-[#0D0D0D] p-4 rounded-2xl flex flex-col items-center gap-1 shadow-lg">
+          <Link
+            to="/book"
+            className={`p-4 rounded-2xl flex flex-col items-center gap-1 transition-all duration-300 ${
+              isActive('/book')
+                ? 'bg-[#E8D5B5] text-[#0D0D0D] shadow-lg'
+                : 'text-white/40 hover:text-white/60'
+            }`}
+          >
             <Calendar size={20} />
-            <span className="text-[8px] uppercase tracking-widest font-black">Book</span>
+            <span className={`text-[8px] uppercase tracking-widest ${isActive('/book') ? 'font-black' : 'font-bold'}`}>Book</span>
           </Link>
 
           <button
@@ -137,11 +156,6 @@ const Navbar = () => {
           </motion.div>
         )}
       </AnimatePresence>
-    </>
-  );
-};
-
-export default Navbar;
     </>
   );
 };
