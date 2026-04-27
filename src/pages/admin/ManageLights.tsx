@@ -417,7 +417,6 @@ const ManageLights = () => {
         </div>
 
       </div>
-    </div>
   );
 };
 

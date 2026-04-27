@@ -407,8 +407,6 @@ const ManageSound = () => {
               </div>
             ))}
           </div>
-        </div>
-
       </div>
     </div>
   );
