@@ -1,8 +1,34 @@
 import { motion } from "framer-motion";
 import MainLayout from "@/layouts/MainLayout";
-import { Mic2, Sparkles, Sliders, Zap, CheckCircle2, Waves, Radio, Music } from "lucide-react";
+import { Mic2, Sparkles, Sliders, Zap, CheckCircle2, Waves, Radio, Music, Loader2 } from "lucide-react";
+import { useContent } from "@/hooks/useContent";
+import { useState, useEffect } from "react";
 
 const ProductionDetails = () => {
+  const { getContentValue, loading } = useContent();
+
+  const heroImage = getContentValue('production_hero_image', '');
+  const mainImage = getContentValue('production_main_image', '');
+  
+  const [sfxItems, setSfxItems] = useState([
+    { title: \"Cold Pyrotechnics\", desc: \"Stunning sparkular shows that are 100% indoor safe and heat-free.\", img: \"\" },
+    { title: \"Atmospheric CO2\", desc: \"High-pressure fog cannons for high-energy dance floors and grand entries.\", img: \"\" },
+    { title: \"Intelligent Lasers\", desc: \"Precision-programmed laser architecture designed to fit your theme.\", img: \"\" },
+    { title: \"Professional Lighting\", desc: \"Concert-grade moving heads and architectural washes to set the mood.\", img: \"\" }
+  ]);
+
+  useEffect(() => {
+    try {
+      const savedSfx = getContentValue('production_sfx_items', '[]');
+      const parsed = JSON.parse(savedSfx);
+      if (parsed && parsed.length > 0) setSfxItems(parsed);
+    } catch (e) {
+      // Keep defaults
+    }
+  }, [getContentValue]);
+
+  if (loading) return <div className=\"h-screen bg-[#1A0406] flex items-center justify-center\"><Loader2 className=\"animate-spin text-[#D4af37]\" /></div>;
+
   return (
     <MainLayout>
       <div className="bg-[#1A0406] text-white overflow-hidden min-h-screen pt-20">
@@ -15,11 +41,20 @@ const ProductionDetails = () => {
             transition={{ duration: 5, ease: "linear" }}
             className="absolute inset-0 z-0"
           >
-            <img 
-              src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?q=80&w=2070&auto=format&fit=crop" 
-              alt="Professional Audio Setup" 
-              className="w-full h-full object-cover opacity-50 grayscale"
-            />
+           <div className="aspect-video rounded-[2rem] overflow-hidden border border-white/10 bg-white/5 flex items-center justify-center relative group w-full h-full">
+            {heroImage ? (
+              <img 
+                src={heroImage} 
+                className="w-full h-full object-cover"
+                alt="Production Hero"
+              />
+            ) : (
+              <div className="flex flex-col items-center gap-4 text-white/20">
+                <Sparkles size={40} strokeWidth={1} />
+                <p className="font-body text-[10px] uppercase tracking-widest">Please Upload Hero Media</p>
+              </div>
+            )}
+          </div>
           </motion.div>
           <div className="absolute inset-0 bg-gradient-to-t from-[#1A0406] via-transparent to-transparent z-10" />
           
@@ -74,11 +109,20 @@ const ProductionDetails = () => {
               <motion.div
                 className="relative rounded-3xl overflow-hidden border border-white/10 shadow-2xl"
               >
-                <img 
-                  src="https://images.unsplash.com/photo-1590602847861-f357a9332bbc?q=80&w=2070&auto=format&fit=crop" 
-                  alt="Mixing Console" 
-                  className="w-full aspect-square object-cover"
-                />
+               <div className="aspect-[4/5] rounded-[2rem] overflow-hidden border border-white/10 bg-white/5 flex items-center justify-center relative">
+                {mainImage ? (
+                  <img 
+                    src={mainImage} 
+                    className="w-full h-full object-cover"
+                    alt="Production Architecture"
+                  />
+                ) : (
+                  <div className="flex flex-col items-center gap-4 text-white/20">
+                    <Zap size={40} strokeWidth={1} />
+                    <p className="font-body text-[10px] uppercase tracking-widest">Architecture Media Pending</p>
+                  </div>
+                )}
+              </div>
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
               </motion.div>
             </div>
@@ -94,22 +138,21 @@ const ProductionDetails = () => {
             </div>
             
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-              {[
-                { title: "Cold Pyrotechnics", desc: "Stunning sparkular shows that are 100% indoor safe and heat-free.", img: "https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?q=80&w=2070&auto=format&fit=crop" },
-                { title: "Atmospheric CO2", desc: "High-pressure fog cannons for high-energy dance floors and grand entries.", img: "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?q=80&w=2070&auto=format&fit=crop" },
-                { title: "Intelligent Lasers", desc: "Precision-programmed laser architecture designed to fit your theme.", img: "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?q=80&w=2070&auto=format&fit=crop" },
-                { title: "Professional Lighting", desc: "Concert-grade moving heads and architectural washes to set the mood.", img: "https://images.unsplash.com/photo-1514525253344-99a42999aa2e?q=80&w=2070&auto=format&fit=crop" }
-              ].map((sfx, i) => (
+              {sfxItems.map((item, i) => (
                 <motion.div
                   key={i}
                   className="bg-white/5 rounded-2xl overflow-hidden border border-white/5 group hover:border-[#D4af37]/30 transition-all"
                 >
-                  <div className="h-48 overflow-hidden">
-                    <img src={sfx.img} alt={sfx.title} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
+                  <div className="aspect-[3/2] rounded-2xl overflow-hidden mb-6 bg-white/5 flex items-center justify-center">
+                    {item.img ? (
+                      <img src={item.img} className="w-full h-full object-cover" alt={item.title} />
+                    ) : (
+                      <span className="text-[8px] uppercase tracking-widest text-white/10">Media Needed</span>
+                    )}
                   </div>
                   <div className="p-8">
-                    <h3 className="font-display text-xl font-bold mb-4">{sfx.title}</h3>
-                    <p className="font-body text-sm text-white/40 leading-relaxed">{sfx.desc}</p>
+                    <h3 className="font-display text-xl font-bold mb-4">{item.title}</h3>
+                    <p className="font-body text-sm text-white/40 leading-relaxed">{item.desc}</p>
                   </div>
                 </motion.div>
               ))}

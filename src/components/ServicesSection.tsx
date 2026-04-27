@@ -5,19 +5,19 @@ import api from "../lib/api";
 
 const defaultServices = [
   {
-    image: "https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=2070&auto=format&fit=crop",
+    image: "",
     title: "Cinematic Stages",
     desc: "Bespoke stage architecture designed to transform your vows into a cinematic masterpiece. From grand royale to minimalist chic.",
     tag: "Architecture"
   },
   {
-    image: "https://images.unsplash.com/photo-1590602847861-f357a9332bbc?q=80&w=2070&auto=format&fit=crop",
+    image: "",
     title: "Acoustic Excellence",
     desc: "Precision audio engineering using concert-grade line arrays and digital soundscapes for crystal-clear fidelity.",
     tag: "Sound"
   },
   {
-    image: "https://images.unsplash.com/photo-1514525253344-99a42999aa2e?q=80&w=2070&auto=format&fit=crop",
+    image: "",
     title: "Luminescent Artistry",
     desc: "Multi-layered lighting production and cinematic SFX that paint your celebration with emotional depth.",
     tag: "Illumination"
@@ -33,7 +33,7 @@ const ServicesSection = () => {
         const response = await api.get('/services');
         if (response.data && response.data.length > 0) {
           const mappedServices = response.data.map((s: any) => ({
-            image: s.image?.url || defaultServices[0].image,
+            image: s.image?.url || "",
             title: s.title || "Elite Service",
             desc: s.description || "",
             tag: s.tag || "Experience"
@@ -74,13 +74,21 @@ const ServicesSection = () => {
               className={`group relative flex flex-col will-change-transform ${i % 2 !== 0 ? "md:mt-32" : ""}`}
             >
               <div className="relative mb-8 aspect-[4/5] w-full overflow-hidden rounded-3xl border border-primary/10 shadow-2xl transition-transform duration-700 group-hover:border-primary/30">
-                <motion.img
-                  src={service.image}
-                  alt={service.title}
-
-                  decoding="async"
-                  className="h-full w-full object-cover transition-transform duration-[2s] group-hover:scale-110"
-                />
+                {service.image ? (
+                  <motion.img
+                    src={service.image}
+                    alt={service.title}
+                    decoding="async"
+                    className="h-full w-full object-cover transition-transform duration-[2s] group-hover:scale-110"
+                  />
+                ) : (
+                  <div className="w-full h-full flex flex-col items-center justify-center p-12 text-center space-y-4 bg-white/5">
+                    <div className="w-12 h-12 rounded-full border border-primary/20 flex items-center justify-center">
+                      <ArrowRight className="text-primary/40 -rotate-45" size={20} />
+                    </div>
+                    <p className="font-body text-[8px] uppercase tracking-widest text-primary/60">Media Pending</p>
+                  </div>
+                )}
                 <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-60 transition-opacity group-hover:opacity-40" />
 
                 <div className="absolute left-6 top-6 overflow-hidden md:left-8 md:top-8">

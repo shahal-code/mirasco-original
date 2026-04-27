@@ -1,9 +1,12 @@
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
-import trustFlyer from "@/assets/event-wedding.jpg"; // Using this as placeholder until user uploads their flyer
+import { useContent } from "../hooks/useContent";
 
 const PhilosophySection = () => {
+  const { getContentValue } = useContent();
+  const flyerImage = getContentValue('philosophy_flyer_image', '');
+
   return (
     <section className="relative bg-[#FCF9F5] py-24 md:py-40 overflow-hidden text-[#1A0406]">
       <div className="mx-auto max-w-7xl px-6 relative z-10">
@@ -81,13 +84,21 @@ const PhilosophySection = () => {
           >
             {/* Elegant Frame */}
             <div className="absolute inset-0 border border-[#D4AF37]/30 translate-x-4 translate-y-4 rounded-sm" />
-            <div className="relative aspect-square overflow-hidden shadow-2xl rounded-sm border-4 border-white">
-              <img
-                src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?q=80&w=2069"
-                alt="Philosophy Flyer"
-                className="w-full h-full object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#1A0406]/20 to-transparent" />
+            <div className="relative aspect-square overflow-hidden shadow-2xl rounded-sm border-4 border-white bg-white/5 flex items-center justify-center">
+              {flyerImage ? (
+                <>
+                  <img
+                    src={flyerImage}
+                    alt="Philosophy Flyer"
+                    className="w-full h-full object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#1A0406]/20 to-transparent" />
+                </>
+              ) : (
+                <div className="flex flex-col items-center gap-4 text-[#1A0406]/20">
+                  <p className="font-body text-[10px] uppercase tracking-widest font-black">Flyer Media Pending</p>
+                </div>
+              )}
             </div>
           </motion.div>
 
