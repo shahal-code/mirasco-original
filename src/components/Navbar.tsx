@@ -3,6 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, MessageSquare, Calendar, Home, Phone } from "lucide-react";
 import clientLogo from "@/assets/mirasco-logo-transparent.png";
+import { useSettings } from "../hooks/useSettings";
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -29,6 +30,8 @@ const Navbar = () => {
     }
     return location.pathname === path;
   };
+
+  const { settings } = useSettings();
 
   return (
     <>
@@ -82,7 +85,7 @@ const Navbar = () => {
             <span className={`text-[8px] uppercase tracking-widest ${isActive('/') ? 'font-black' : 'font-bold'}`}>Home</span>
           </Link>
 
-          <a href="https://wa.me/919999999999" className="p-4 rounded-2xl flex flex-col items-center gap-1 text-white/40">
+          <a href={`https://wa.me/${(settings?.whatsappCountryCode || "91")}${(settings?.whatsappNumber || "9000000000")}`} className="p-4 rounded-2xl flex flex-col items-center gap-1 text-white/40">
             <MessageSquare size={20} />
             <span className="text-[8px] uppercase tracking-widest font-bold">WhatsApp</span>
           </a>
@@ -149,9 +152,9 @@ const Navbar = () => {
             <div className="mt-auto pt-20 border-t border-white/5 flex flex-col gap-4">
               <div className="flex items-center gap-4 text-white/40">
                 <Phone size={16} />
-                <span className="font-body text-xs">+91 9999 999 999</span>
+                <span className="font-body text-xs">+{settings?.whatsappCountryCode || "91"} {settings?.whatsappNumber || "9999 999 999"}</span>
               </div>
-              <p className="font-body text-[10px] uppercase tracking-[0.3em] text-[#E8D5B5]">Kerala · Dubai · London</p>
+              <p className="font-body text-[10px] uppercase tracking-[0.3em] text-[#E8D5B5]">Kerala Perummanna</p>
             </div>
           </motion.div>
         )}

@@ -1,8 +1,10 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { Instagram, Facebook, Twitter, Youtube, Mail, Phone, MapPin } from "lucide-react";
+import { useSettings } from "../hooks/useSettings";
 
 const Footer = () => {
+  const { settings } = useSettings();
   const currentYear = new Date().getFullYear();
 
   const navLinks = [
@@ -77,16 +79,16 @@ const Footer = () => {
               <div className="flex items-start gap-4">
                 <MapPin size={16} className="text-[#E8D5B5] mt-0.5 shrink-0" />
                 <p className="font-body text-xs text-white/40 leading-relaxed tracking-wide">
-                  Kozichena, Kerala<br />India · 676508
+                  Kerala Perummanna<br />India
                 </p>
               </div>
               <div className="flex items-center gap-4">
                 <Phone size={16} className="text-[#E8D5B5] shrink-0" />
-                <p className="font-body text-xs text-white/40 tracking-widest">+91 98XXX XXXXX</p>
+                <p className="font-body text-xs text-white/40 tracking-widest">+{settings?.whatsappCountryCode || "91"} {settings?.whatsappNumber || "9999 999 999"}</p>
               </div>
               <div className="flex items-center gap-4">
                 <Mail size={16} className="text-[#E8D5B5] shrink-0" />
-                <p className="font-body text-xs text-white/40 tracking-widest italic">info@mirascoevents.com</p>
+                <p className="font-body text-xs text-white/40 tracking-widest italic">eventsmirasco@gmail.com</p>
               </div>
             </div>
           </div>
