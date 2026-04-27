@@ -77,7 +77,7 @@ const Sound = () => {
             >
               <p className="font-body text-[10px] uppercase tracking-[0.8em] text-primary font-bold">{description}</p>
               <h1 className="font-display font-light italic leading-[1.1] tracking-tighter text-[clamp(2.5rem,8vw,7rem)] text-white break-words max-w-full">
-                {headline.split(' ').map((word, i) => (
+                {(headline || "").split(' ').map((word, i) => (
                   <span key={i} className={`${i === 1 ? 'text-primary font-bold not-italic' : ''} inline-block mr-[0.2em]`}>
                     {word}
                   </span>
