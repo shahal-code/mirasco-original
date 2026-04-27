@@ -72,7 +72,7 @@ const WorksShowcase = () => {
               onClick={() => setSelected(i)}
               className="group flex flex-col gap-6 md:block cursor-pointer"
             >
-              <div className="relative aspect-[4/5] overflow-hidden rounded-3xl bg-black transition-all duration-700 ease-out shadow-[0_25px_60px_rgba(0,0,0,0.85)] group-hover:shadow-[0_40px_90px_rgba(0,0,0,0.95)] group-hover:-translate-y-2 md:aspect-[4/5]">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-3xl bg-black transition-all duration-700 ease-out ring-1 ring-white/[0.12] shadow-[0_0_0_1px_rgba(255,255,255,0.04),0_25px_60px_rgba(0,0,0,0.85)] group-hover:ring-white/[0.22] group-hover:shadow-[0_0_0_1px_rgba(255,255,255,0.08),0_40px_90px_rgba(0,0,0,0.95)] group-hover:-translate-y-2 md:aspect-[4/5]">
                 {work.isVideo ? (
                   <video
                     src={work.src}
