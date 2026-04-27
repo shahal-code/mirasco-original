@@ -65,7 +65,7 @@ const ContactSection = ({ onBookClick }: ContactSectionProps) => {
             <motion.div
               key={i}
               onClick={method.action}
-              className={`glass-panel group relative p-10 md:p-14 rounded-[3rem] border border-border cursor-pointer overflow-hidden transition-all duration-700 bg-foreground/5 ${method.color}`}
+              className={`glass-panel border-gradient group relative p-10 md:p-14 rounded-[3rem] cursor-pointer overflow-hidden transition-all duration-700 bg-foreground/5 ${method.color}`}
             >
               <div className="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
               

@@ -128,7 +128,7 @@ const ProductionSection = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.1 }}
-                  className="bg-card p-8 rounded-2xl border border-border hover:bg-foreground/5 transition-all group shadow-sm"
+                  className="bg-card p-8 rounded-2xl border-gradient hover:bg-foreground/5 transition-all group shadow-sm"
                 >
                   <div className="mb-6 text-primary group-hover:scale-110 transition-transform duration-500">
                     {getIcon(item.icon)}

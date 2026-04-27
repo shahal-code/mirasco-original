@@ -222,6 +222,14 @@
     animation: reveal 0.8s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
+  .border-gradient {
+    border: 1px solid transparent;
+    background-image: linear-gradient(hsl(var(--background)), hsl(var(--background))), 
+                      linear-gradient(135deg, hsla(var(--primary), 0.4), transparent, hsla(var(--primary), 0.1));
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+  }
+
   @keyframes reveal {
     from {
       opacity: 0;

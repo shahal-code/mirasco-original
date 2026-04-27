@@ -122,7 +122,7 @@ const AboutSection = () => {
                 <div 
                   key={service.title} 
                   onClick={() => navigate(service.link)}
-                  className="space-y-4 p-6 rounded-3xl bg-foreground/[0.02] border border-border group hover:bg-foreground/[0.04] cursor-pointer transition-all duration-500"
+                  className="space-y-4 p-6 rounded-3xl bg-foreground/[0.02] border-gradient group hover:bg-foreground/[0.04] cursor-pointer transition-all duration-500"
                 >
                   <div className="flex justify-between items-start">
                     <div className="text-primary group-hover:scale-110 transition-transform">

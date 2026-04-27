@@ -70,7 +70,7 @@ const WorksShowcase = () => {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ delay: i * 0.1 }}
               onClick={() => setSelected(i)}
-              className="group relative cursor-pointer overflow-hidden rounded-2xl border border-border aspect-[4/5]"
+              className="group relative cursor-pointer overflow-hidden rounded-2xl border-gradient aspect-[4/5]"
             >
               {work.isVideo ? (
                 <video

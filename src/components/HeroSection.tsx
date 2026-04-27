@@ -149,11 +149,23 @@ const HeroSection = () => {
         </div>
       </div>
 
-      {/* Corner Accents */}
-      <div className="absolute top-20 left-20 w-8 h-8 border-t border-l border-primary/20 z-30" />
-      <div className="absolute top-20 right-20 w-8 h-8 border-t border-r border-primary/20 z-30" />
-      <div className="absolute bottom-20 left-20 w-8 h-8 border-b border-l border-primary/20 z-30" />
-      <div className="absolute bottom-20 right-20 w-8 h-8 border-b border-r border-primary/20 z-30" />
+      {/* Corner Accents - Gradient Lines */}
+      <div className="absolute top-10 left-10 w-16 h-16 z-30 pointer-events-none">
+        <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-primary/40 to-transparent" />
+        <div className="absolute top-0 left-0 h-full w-px bg-gradient-to-b from-primary/40 to-transparent" />
+      </div>
+      <div className="absolute top-10 right-10 w-16 h-16 z-30 pointer-events-none">
+        <div className="absolute top-0 right-0 w-full h-px bg-gradient-to-l from-primary/40 to-transparent" />
+        <div className="absolute top-0 right-0 h-full w-px bg-gradient-to-b from-primary/40 to-transparent" />
+      </div>
+      <div className="absolute bottom-10 left-10 w-16 h-16 z-30 pointer-events-none">
+        <div className="absolute bottom-0 left-0 w-full h-px bg-gradient-to-r from-primary/40 to-transparent" />
+        <div className="absolute bottom-0 left-0 h-full w-px bg-gradient-to-t from-primary/40 to-transparent" />
+      </div>
+      <div className="absolute bottom-10 right-10 w-16 h-16 z-30 pointer-events-none">
+        <div className="absolute bottom-0 right-0 w-full h-px bg-gradient-to-l from-primary/40 to-transparent" />
+        <div className="absolute bottom-0 right-0 h-full w-px bg-gradient-to-t from-primary/40 to-transparent" />
+      </div>
 
       {/* Bottom gradient fade into next section */}
       <div

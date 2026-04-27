@@ -42,7 +42,7 @@ const StatsSection = () => {
     <section className="relative bg-background py-24 md:py-32 overflow-hidden border-b border-border transition-colors duration-500">
 
       <div className="mx-auto max-w-7xl px-6 relative z-10">
-        <div className="p-12 lg:p-24 bg-card border border-border group hover:border-[#E8D5B5]/30 transition-all duration-700 shadow-2xl rounded-[2.5rem]">
+        <div className="p-12 lg:p-24 bg-card border-gradient group transition-all duration-700 shadow-2xl rounded-[2.5rem]">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-24">
             {stats.map((stat, i) => (
               <motion.div

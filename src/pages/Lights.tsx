@@ -112,7 +112,7 @@ const Lights = () => {
                 <motion.div 
                   initial={{ opacity: 0, scale: 0.9 }}
                   whileInView={{ opacity: 1, scale: 1 }}
-                  className="bg-background/40 backdrop-blur-xl border border-border p-10 md:p-16 rounded-[2rem] max-w-2xl text-center shadow-2xl text-foreground"
+                  className="bg-background/40 backdrop-blur-xl border-gradient p-10 md:p-16 rounded-[2rem] max-w-2xl text-center shadow-2xl text-foreground"
                 >
                   <span className="font-body text-[10px] uppercase tracking-[0.8em] text-primary mb-4 block font-black">Visual Engineering</span>
                   <h2 className="font-display text-4xl md:text-6xl font-light italic tracking-tighter mb-6">{archHeadline}</h2>
@@ -156,7 +156,7 @@ const Lights = () => {
                     return (
                       <motion.div
                         key={i}
-                        className={`group relative overflow-hidden rounded-3xl bg-card ring-1 ring-border shadow-2xl transition-all duration-700 hover:-translate-y-2 ${isLarge ? 'col-span-2 row-span-2' : ''}`}
+                        className={`group relative overflow-hidden rounded-3xl bg-card border-gradient shadow-2xl transition-all duration-700 hover:-translate-y-2 ${isLarge ? 'col-span-2 row-span-2' : ''}`}
                       >
                         <img src={item.url} alt={item.title} className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" />
                         <div className="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent" />
@@ -172,7 +172,7 @@ const Lights = () => {
                 {/* Mobile: Horizontal Swipe */}
                 <div className="md:hidden flex gap-5 overflow-x-auto pb-10 snap-x -mx-6 px-6 no-scrollbar">
                   {gallery.map((item, i) => (
-                    <div key={i} className="flex-none w-[85vw] snap-start relative aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl bg-card ring-1 ring-border">
+                    <div key={i} className="flex-none w-[85vw] snap-start relative aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl bg-card border-gradient">
                        <img src={item.url} alt={item.title} className="w-full h-full object-cover" />
                        <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent" />
                        <div className="absolute bottom-8 left-8 text-foreground">

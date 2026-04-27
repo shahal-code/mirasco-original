@@ -173,7 +173,7 @@ const Stages = () => {
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                className="relative rounded-3xl overflow-hidden aspect-[4/5] bg-card ring-1 ring-border shadow-2xl"
+                className="relative rounded-3xl overflow-hidden aspect-[4/5] bg-card border-gradient shadow-2xl"
               >
                 {materialsMainImage ? (
                   <>
@@ -200,7 +200,7 @@ const Stages = () => {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ delay: i * 0.1 }}
-                    className="group p-7 rounded-3xl bg-card border border-border hover:border-primary/30 hover:bg-foreground/5 transition-all duration-500 shadow-sm"
+                    className="group p-7 rounded-3xl bg-card border-gradient hover:bg-foreground/5 transition-all duration-500 shadow-sm"
                   >
                     <div className="w-10 h-10 rounded-2xl bg-primary/10 flex items-center justify-center text-primary mb-5 group-hover:scale-110 group-hover:bg-primary/20 transition-all">
                       {typeof item.icon === 'string' ? (
@@ -249,9 +249,8 @@ const Stages = () => {
                         viewport={{ once: true }}
                         transition={{ duration: 0.8, delay: (i % 3) * 0.15 }}
                         className={`group relative overflow-hidden rounded-3xl bg-card
-                          ring-1 ring-border
+                          border-gradient
                           shadow-2xl
-                          hover:ring-primary/30
                           hover:-translate-y-2
                           transition-all duration-700 ease-out cursor-pointer
                           ${isFeatured ? 'row-span-2' : ''}
