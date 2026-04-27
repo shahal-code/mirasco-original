@@ -116,11 +116,9 @@ const ManageLights = () => {
 
   if (contentLoading) {
     return (
-      <AdminLayout>
-        <div className="flex items-center justify-center h-64">
-          <Loader2 className="animate-spin text-burgundy" />
-        </div>
-      </AdminLayout>
+      <div className="flex items-center justify-center h-64">
+        <Loader2 className="animate-spin text-burgundy" />
+      </div>
     );
   }
 
