@@ -14,30 +14,30 @@ const AboutSection = () => {
 
   const services = [
     {
-      title: "COLD SPARK CINEMATICS",
-      id: "TECHNICAL EXCELLENCE",
-      description: "Architectural grandeur that frames your story with high-density CO2 jets and premium machines.",
+      title: "WE DECORATE STAGES",
+      id: "PRODUCTION",
+      description: "Architectural grandeur that frames your story with high-end stage design and decor.",
       icon: <Layers size={24} />,
       link: "/stages",
     },
     {
-      title: "INTELLIGENT LUMINOUS DESIGN",
-      id: "ATMOSPHERIC DESIGN",
-      description: "Directing the visual narrative through light and laser arrays that follow every beat.",
+      title: "WE DESIGN LIGHTS",
+      id: "ATMOSPHERE",
+      description: "Atmospheric illumination that directs the mood and narrative through light.",
       icon: <Zap size={24} />,
       link: "/lights",
     },
     {
-      title: "SENSORY IMMERSION",
-      id: "ACOUSTIC ART",
-      description: "Immersive acoustics and low-fog effects that resonate with deep emotion.",
+      title: "WE ORCHESTRATE SOUND",
+      id: "ACOUSTICS",
+      description: "Immersive acoustics that resonate with deep emotion and sonic precision.",
       icon: <Music size={24} />,
       link: "/sound",
     },
     {
-      title: "AERIAL MASTERPIECES",
-      id: "FX ENGINEERING",
-      description: "World-class aerial fireworks choreographed to the millisecond to paint the sky.",
+      title: "WE ENGINEER FX",
+      id: "MOMENTS",
+      description: "Special effects and technical magic that bring the magic to life in unforgettable moments.",
       icon: <Wind size={24} />,
       link: "/contact",
     }
@@ -46,7 +46,7 @@ const AboutSection = () => {
   return (
     <section id="about" className="relative bg-[#0D0D0D] overflow-hidden">
       
-      {/* ── HERO SECTION (INSPIRED BY REFERENCE) ───────────────────────── */}
+      {/* ── HERO SECTION (STRUCTURE FROM REFERENCE, CONTENT RESTORED) ───────────────────────── */}
       <div className="mx-auto max-w-7xl px-6 pt-16 md:pt-32">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-start">
           
@@ -73,8 +73,8 @@ const AboutSection = () => {
                 {/* Floating Tag Card */}
                 <div className="absolute bottom-8 left-1/2 -translate-x-1/2 w-[85%]">
                   <div className="bg-[#D9C8B5] p-5 md:p-6 rounded-2xl shadow-2xl text-center">
-                    <h4 className="font-display text-lg md:text-xl font-bold text-black tracking-tight leading-none uppercase italic">The Mirasco Way</h4>
-                    <p className="font-body text-[8px] md:text-[10px] text-black/60 uppercase tracking-[0.3em] mt-2 font-black">Cinematic Event Design</p>
+                    <h4 className="font-display text-lg md:text-xl font-bold text-black tracking-tight leading-none uppercase italic">The Mirasco Narrative</h4>
+                    <p className="font-body text-[8px] md:text-[10px] text-black/60 uppercase tracking-[0.3em] mt-2 font-black">Legacy of Excellence</p>
                   </div>
                 </div>
               </div>
@@ -116,12 +116,19 @@ const AboutSection = () => {
               </div>
             </motion.div>
 
-            {/* Services Grid (Two-Column like the reference) */}
+            {/* Services Grid (Restored Content) */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-12 border-t border-white/5">
               {services.map((service, i) => (
-                <div key={service.title} className="space-y-4 p-6 rounded-3xl bg-white/[0.02] border border-white/5 group hover:bg-white/[0.04] transition-all duration-500">
-                  <div className="text-primary group-hover:scale-110 transition-transform">
-                    {service.icon}
+                <div 
+                  key={service.title} 
+                  onClick={() => navigate(service.link)}
+                  className="space-y-4 p-6 rounded-3xl bg-white/[0.02] border border-white/5 group hover:bg-white/[0.04] cursor-pointer transition-all duration-500"
+                >
+                  <div className="flex justify-between items-start">
+                    <div className="text-primary group-hover:scale-110 transition-transform">
+                      {service.icon}
+                    </div>
+                    <ChevronRight size={14} className="text-white/10 group-hover:text-primary group-hover:translate-x-1 transition-all" />
                   </div>
                   <div className="space-y-2">
                     <h4 className="font-display text-lg font-bold text-white tracking-tight uppercase italic">{service.title}</h4>
@@ -136,8 +143,8 @@ const AboutSection = () => {
         </div>
       </div>
 
-      {/* ── LEGACY TITLE ───────────────────────── */}
-      <div className="mx-auto max-w-7xl px-6 py-32 md:py-48">
+      {/* ── FOOTER LEGACY ───────────────────────── */}
+      <div className="mx-auto max-w-7xl px-6 py-32 md:py-48 border-t border-white/5 mt-20">
         <motion.div
           initial={{ opacity: 0, y: 50 }}
           whileInView={{ opacity: 1, y: 0 }}
