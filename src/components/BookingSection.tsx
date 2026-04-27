@@ -239,7 +239,7 @@ const BookingSection = ({ isModal = false }: { isModal?: boolean }) => {
                         <ArrowLeft size={16} /> Rewind
                       </button>
                       <button
-                        onClick={handleNextStep(3)}
+                        onClick={() => handleNextStep(3)}
                         disabled={!date}
                         className="flex-1 flex items-center justify-center gap-4 bg-primary py-5 md:py-6 rounded-2xl font-body text-[10px] md:text-xs uppercase tracking-[0.4em] font-black text-black transition-all hover:bg-white disabled:opacity-20 shadow-[0_15px_30px_rgba(212,175,55,0.2)]"
                       >
