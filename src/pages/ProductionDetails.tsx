@@ -11,10 +11,10 @@ const ProductionDetails = () => {
   const mainImage = getContentValue('production_main_image', '');
   
   const [sfxItems, setSfxItems] = useState([
-    { title: \"Cold Pyrotechnics\", desc: \"Stunning sparkular shows that are 100% indoor safe and heat-free.\", img: \"\" },
-    { title: \"Atmospheric CO2\", desc: \"High-pressure fog cannons for high-energy dance floors and grand entries.\", img: \"\" },
-    { title: \"Intelligent Lasers\", desc: \"Precision-programmed laser architecture designed to fit your theme.\", img: \"\" },
-    { title: \"Professional Lighting\", desc: \"Concert-grade moving heads and architectural washes to set the mood.\", img: \"\" }
+    { title: "Cold Pyrotechnics", desc: "Stunning sparkular shows that are 100% indoor safe and heat-free.", img: "" },
+    { title: "Atmospheric CO2", desc: "High-pressure fog cannons for high-energy dance floors and grand entries.", img: "" },
+    { title: "Intelligent Lasers", desc: "Precision-programmed laser architecture designed to fit your theme.", img: "" },
+    { title: "Professional Lighting", desc: "Concert-grade moving heads and architectural washes to set the mood.", img: "" }
   ]);
 
   useEffect(() => {
@@ -27,7 +27,7 @@ const ProductionDetails = () => {
     }
   }, [getContentValue]);
 
-  if (loading) return <div className=\"h-screen bg-[#1A0406] flex items-center justify-center\"><Loader2 className=\"animate-spin text-[#D4af37]\" /></div>;
+  if (loading) return <div className="h-screen bg-[#1A0406] flex items-center justify-center"><Loader2 className="animate-spin text-[#D4af37]" /></div>;
 
   return (
     <MainLayout>
