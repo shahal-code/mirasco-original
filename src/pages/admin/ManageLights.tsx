@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react';
-import AdminLayout from '@/layouts/AdminLayout';
 import { useContent } from '@/hooks/useContent';
 import { Save, Upload, Trash2, Plus, Zap, Sun, Sparkles, Settings, Loader2, Palette, Layers, Box, Maximize2 } from 'lucide-react';
 import axios from 'axios';
@@ -135,8 +134,7 @@ const ManageLights = () => {
   ];
 
   return (
-    <AdminLayout title="Manage Lighting">
-      <div className="max-w-6xl mx-auto space-y-12 pb-20">
+    <div className="max-w-6xl mx-auto space-y-12 pb-20">
         
         {/* Header Section */}
         <div className="flex justify-between items-center bg-zinc-900/50 p-6 rounded-2xl border border-zinc-800 sticky top-4 z-50 backdrop-blur-md">
@@ -421,7 +419,7 @@ const ManageLights = () => {
         </div>
 
       </div>
-    </AdminLayout>
+    </div>
   );
 };
 

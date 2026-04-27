@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react';
-import AdminLayout from '@/layouts/AdminLayout';
 import { useContent } from '@/hooks/useContent';
 import { Save, Upload, Trash2, Plus, Music, Volume2, Mic2, Settings, Loader2 } from 'lucide-react';
 import axios from 'axios';
@@ -126,8 +125,7 @@ const ManageSound = () => {
   }
 
   return (
-    <AdminLayout title="Manage Sound">
-      <div className="max-w-6xl mx-auto space-y-12 pb-20">
+    <div className="max-w-6xl mx-auto space-y-12 pb-20">
         
         {/* Header Section */}
         <div className="flex justify-between items-center bg-zinc-900/50 p-6 rounded-2xl border border-zinc-800 sticky top-4 z-50 backdrop-blur-md">
@@ -414,7 +412,7 @@ const ManageSound = () => {
         </div>
 
       </div>
-    </AdminLayout>
+    </div>
   );
 };
 
