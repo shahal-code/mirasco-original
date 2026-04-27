@@ -93,7 +93,7 @@ const BookingSection = ({ isModal = false }: { isModal?: boolean }) => {
     }
   };
 
-  const containerClass = isModal ? "p-0" : "relative bg-[#0D0D0D] py-32 md:py-48 px-6 overflow-hidden border-t border-white/5";
+  const containerClass = isModal ? "p-0" : "relative bg-[#0D0D0D] pt-12 pb-32 md:pt-24 md:pb-48 px-6 overflow-hidden";
 
   return (
     <section className={containerClass}>
