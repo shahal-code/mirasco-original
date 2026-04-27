@@ -85,9 +85,9 @@ const Stages = () => {
             >
               <p className="font-body text-[10px] uppercase tracking-[0.8em] text-primary font-bold">{description}</p>
 
-              <h1 className="font-display font-light italic leading-[0.9] tracking-tighter text-[clamp(4rem,10vw,8rem)] text-white">
-                {words.map((word, i) => (
-                  <span key={i} className={`${i === 1 ? 'text-primary font-bold not-italic' : ''} ${i > 0 ? 'inline-block ml-4' : 'block'}`}>
+              <h1 className="font-display font-light italic leading-[1.1] tracking-tighter text-[clamp(2.5rem,8vw,7rem)] text-white break-words max-w-full">
+                {headline.split(' ').map((word, i) => (
+                  <span key={i} className={`${i === 1 ? 'text-primary font-bold not-italic' : ''} inline-block mr-[0.2em]`}>
                     {word}
                   </span>
                 ))}
