@@ -181,24 +181,19 @@ const AboutSection = () => {
         ))}
       </div>
 
-      {/* ── BIG LEGACY TITLE ───────────────────────── */}
+      {/* ── LEGACY TITLE ───────────────────────── */}
       <div className="mx-auto max-w-7xl px-6 py-40 md:py-64">
         <motion.div
-          initial={{ opacity: 0, y: 100 }}
+          initial={{ opacity: 0, y: 50 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 1.5 }}
+          transition={{ duration: 1.2 }}
           className="text-center border-t border-white/5 pt-32"
         >
           <p className="font-body text-[10px] uppercase tracking-[1em] text-primary/40 mb-8 font-bold">The Final Word</p>
-          <h2 className="font-display text-[15vw] font-black text-white/5 uppercase tracking-tighter leading-none select-none">
-            THE MIRASCO LEGACY
-          </h2>
-          <div className="-translate-y-12 md:-translate-y-20">
-            <h3 className="font-display text-4xl md:text-7xl font-light italic text-white tracking-tighter">
-              Legacy of <span className="text-primary font-bold not-italic">Excellence.</span>
-            </h3>
-          </div>
+          <h3 className="font-display text-4xl md:text-8xl font-light italic text-white tracking-tighter">
+            Legacy of <span className="text-primary font-bold not-italic">Excellence.</span>
+          </h3>
         </motion.div>
       </div>
 
