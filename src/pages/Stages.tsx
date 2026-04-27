@@ -212,21 +212,18 @@ const Stages = () => {
                     transition={{ duration: 0.8, delay: (i % 3) * 0.2 }}
                     className="group flex flex-col gap-6 md:block"
                   >
-                    <div className="relative aspect-[4/5] overflow-hidden rounded-3xl bg-gradient-to-b from-white/[0.05] to-transparent md:aspect-[4/5]">
+                    <div className="relative aspect-[4/5] overflow-hidden rounded-3xl bg-black transition-all duration-700 ease-out shadow-[0_25px_60px_rgba(0,0,0,0.85)] group-hover:shadow-[0_40px_90px_rgba(0,0,0,0.95)] group-hover:-translate-y-2 md:aspect-[4/5]">
                       <img 
                         src={item.url} 
                         alt={item.title} 
                         className="w-full h-full object-cover transition-all duration-1000 scale-[1.01] group-hover:scale-110" 
                       />
                       
-                      {/* Fading Gradient Border Overlay (More aggressive fade) */}
-                      <div className="absolute inset-0 rounded-3xl border-t border-x border-white/10 [mask-image:linear-gradient(to_bottom,black_20%,transparent_90%)] pointer-events-none" />
-                      
                       {/* Bottom Gradient for cinematic blend */}
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-60 pointer-events-none" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/10 to-transparent pointer-events-none" />
                       
                       {/* Cinematic Hover Gradients (Desktop Only) */}
-                      <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent opacity-80 group-hover:opacity-90 transition-opacity duration-700 hidden md:block" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent opacity-70 group-hover:opacity-90 transition-opacity duration-700 hidden md:block" />
                       
                       {/* Desktop Hover Content */}
                       <div className="absolute bottom-0 left-0 p-10 w-full translate-y-4 group-hover:translate-y-0 transition-all duration-700 hidden md:block">
