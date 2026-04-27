@@ -1,60 +1,59 @@
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion } from "framer-motion";
 import { Star, Target, Sparkles, Award, ArrowRight, Music, Zap, Layers, Wind, ChevronRight } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
-import { useRef } from "react";
 import { useContent } from "../hooks/useContent";
 
-const ParallaxStrip = ({ service, index, navigate }: any) => {
-  const ref = useRef(null);
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start end", "end start"]
-  });
-
-  const y = useTransform(scrollYProgress, [0, 1], ["-20%", "20%"]);
-
+const EditorialCard = ({ service, index, navigate }: any) => {
   return (
-    <div 
-      ref={ref}
+    <motion.div
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ delay: index * 0.1, duration: 0.8 }}
       onClick={() => navigate(service.link)}
-      className="relative w-full h-[40vh] md:h-[60vh] overflow-hidden cursor-pointer group border-b border-white/5 last:border-none"
+      className={`relative group cursor-pointer overflow-hidden rounded-3xl md:rounded-[2.5rem] border border-white/5 ${service.className}`}
     >
-      {/* Background Image with Parallax */}
-      <motion.div style={{ y }} className="absolute inset-0 w-full h-[140%] -top-[20%]">
+      {/* Background Image */}
+      <div className="absolute inset-0">
         <img 
           src={service.image} 
           alt={service.title} 
-          className="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-1000"
+          className="w-full h-full object-cover grayscale-[30%] group-hover:grayscale-0 group-hover:scale-110 transition-all duration-1000 ease-out"
         />
-        <div className="absolute inset-0 bg-black/60 group-hover:bg-black/40 transition-colors duration-700" />
-      </motion.div>
+        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent group-hover:from-black/90 transition-all duration-700" />
+      </div>
 
-      {/* Content Overlay */}
-      <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="space-y-4"
-        >
-          <span className="font-body text-[10px] md:text-xs uppercase tracking-[0.8em] text-primary/80 font-black">
-            0{index + 1} // {service.id}
-          </span>
-          <h3 className="font-display text-4xl md:text-8xl font-black italic text-white tracking-tighter uppercase leading-none group-hover:scale-105 transition-transform duration-700">
+      {/* Elegant Tag (Top Left) */}
+      <div className="absolute top-6 left-6 z-20">
+        <div className="px-4 py-1.5 rounded-full bg-black/40 backdrop-blur-md border border-white/10 flex items-center gap-3">
+          <span className="font-display text-[10px] text-primary font-bold">0{index + 1}</span>
+          <div className="w-px h-3 bg-white/20" />
+          <span className="font-body text-[9px] uppercase tracking-[0.3em] text-white/60 font-black">{service.id}</span>
+        </div>
+      </div>
+
+      {/* Content Overlay (Bottom) */}
+      <div className="absolute inset-x-0 bottom-0 p-8 md:p-10 z-20">
+        <div className="space-y-4">
+          <h3 className="font-display text-2xl md:text-4xl font-light italic text-white tracking-tighter leading-tight">
             {service.title}
           </h3>
-          <p className="font-body text-[10px] md:text-xs text-white/40 uppercase tracking-[0.4em] font-medium max-w-md mx-auto opacity-0 group-hover:opacity-100 transition-all duration-500 translate-y-4 group-hover:translate-y-0">
-            {service.description}
-          </p>
-        </motion.div>
+          
+          <div className="overflow-hidden transition-all duration-700 max-h-0 group-hover:max-h-20 opacity-0 group-hover:opacity-100">
+            <p className="font-body text-[10px] md:text-xs text-white/50 uppercase tracking-[0.2em] leading-relaxed max-w-xs">
+              {service.description}
+            </p>
+            <div className="mt-6 flex items-center gap-3 text-primary group/link">
+              <span className="font-body text-[9px] uppercase tracking-[0.4em] font-black">Explore Production</span>
+              <ArrowRight size={12} className="group-hover/link:translate-x-2 transition-transform" />
+            </div>
+          </div>
+        </div>
       </div>
 
-      {/* Bottom Corner Reveal */}
-      <div className="absolute bottom-10 right-10 z-20 hidden md:flex items-center gap-4 opacity-0 group-hover:opacity-100 transition-all duration-500 translate-x-4 group-hover:translate-x-0">
-        <span className="font-body text-[9px] uppercase tracking-[0.4em] text-primary font-black italic">View Production</span>
-        <div className="w-12 h-px bg-primary" />
-      </div>
-    </div>
+      {/* Decorative Corner Glow */}
+      <div className="absolute -right-20 -bottom-20 w-60 h-60 bg-primary/10 blur-[100px] opacity-0 group-hover:opacity-100 transition-opacity duration-1000" />
+    </motion.div>
   );
 };
 
@@ -69,32 +68,36 @@ const AboutSection = () => {
 
   const services = [
     {
-      id: "PRODUCTION",
+      id: "ARCHITECTURE",
       title: "WE DECORATE STAGES",
-      description: "Architectural grandeur that frames your story.",
+      description: "Creating architectural masterpieces that define the event space.",
       link: "/stages",
-      image: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&q=80"
+      image: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&q=80",
+      className: "md:col-span-2 md:row-span-2 aspect-square md:aspect-auto"
     },
     {
       id: "ATMOSPHERE",
       title: "WE DESIGN LIGHTS",
-      description: "Atmospheric illumination that directs the mood.",
+      description: "Directing the visual narrative through light.",
       link: "/lights",
-      image: "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&q=80"
+      image: "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&q=80",
+      className: "md:col-span-1 md:row-span-1 aspect-square md:aspect-auto md:-mt-12"
     },
     {
       id: "ACOUSTICS",
       title: "WE ORCHESTRATE SOUND",
-      description: "Immersive acoustics that resonate with emotion.",
+      description: "Sonic precision that moves the audience.",
       link: "/sound",
-      image: "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&q=80"
+      image: "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&q=80",
+      className: "md:col-span-1 md:row-span-1 aspect-square md:aspect-auto md:mt-4"
     },
     {
-      id: "MOMENTS",
+      id: "ENGINEERING",
       title: "WE ENGINEER FX",
-      description: "Special effects that bring the magic to life.",
+      description: "Technical magic that creates unforgettable moments.",
       link: "/contact",
-      image: "https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&q=80"
+      image: "https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&q=80",
+      className: "md:col-span-3 md:row-span-1 aspect-[21/9] md:aspect-auto md:-mt-8"
     }
   ];
 
@@ -169,16 +172,23 @@ const AboutSection = () => {
         </div>
       </div>
 
-      {/* ── OPTION 2: PARALLAX IMAGE STRIPS ───────────────────────── */}
-      <div className="relative w-full flex flex-col">
-        {services.map((service, i) => (
-          <ParallaxStrip 
-            key={service.title} 
-            service={service} 
-            index={i} 
-            navigate={navigate} 
-          />
-        ))}
+      {/* ── OPTION 3: EDITORIAL ASYMMETRIC GRID ───────────────────────── */}
+      <div className="mx-auto max-w-7xl px-6 pb-48">
+        <div className="flex flex-col gap-3 mb-16 md:mb-24 text-center">
+          <p className="font-body text-[10px] uppercase tracking-[0.6em] text-primary/60 font-bold">Production Suite</p>
+          <h3 className="font-display text-4xl md:text-6xl font-bold text-white italic tracking-tighter uppercase">What we do.</h3>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 md:auto-rows-[300px]">
+          {services.map((service, i) => (
+            <EditorialCard 
+              key={service.title} 
+              service={service} 
+              index={i} 
+              navigate={navigate} 
+            />
+          ))}
+        </div>
       </div>
 
       {/* ── LEGACY TITLE ───────────────────────── */}
