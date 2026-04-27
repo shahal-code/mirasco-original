@@ -51,11 +51,11 @@ const AboutSection = () => {
     <section id="about" className="relative bg-[#0D0D0D] overflow-hidden">
       
       {/* ── HERO IMAGE TOP ───────────────────────── */}
-      <div className="relative w-full px-4 pt-4 md:px-0 md:pt-0">
-        <div className="relative w-full h-[60vh] md:h-[85vh] overflow-hidden rounded-[2rem] md:rounded-none group">
-          {/* Advanced Gradient Border (Mobile Only) */}
-          <div className="absolute inset-0 z-10 pointer-events-none rounded-[2rem] md:rounded-none border-[1.5px] border-white/5 md:border-none" />
-          <div className="absolute -inset-[2px] z-0 pointer-events-none rounded-[2rem] md:rounded-none opacity-50 bg-gradient-to-br from-primary/30 via-transparent to-primary/10 md:hidden" />
+      <div className="mx-auto max-w-7xl px-4 pt-4 md:px-6 md:pt-10">
+        <div className="relative w-full h-[50vh] md:h-[70vh] overflow-hidden rounded-[2rem] md:rounded-[3rem] group">
+          {/* Advanced Gradient Border */}
+          <div className="absolute inset-0 z-10 pointer-events-none rounded-[2rem] md:rounded-[3rem] border-[1.5px] border-white/5" />
+          <div className="absolute -inset-[2px] z-0 pointer-events-none rounded-[2rem] md:rounded-[3rem] opacity-50 bg-gradient-to-br from-primary/30 via-transparent to-primary/10" />
           
           <motion.div
             initial={{ scale: 1.1, opacity: 0 }}
@@ -75,19 +75,19 @@ const AboutSection = () => {
             <div className="absolute inset-0 bg-gradient-to-r from-black/40 via-transparent to-black/40" />
           </motion.div>
 
-          <div className="absolute inset-0 flex flex-col items-center justify-end pb-16 md:pb-24 px-6 text-center z-20">
+          <div className="absolute inset-0 flex flex-col items-center justify-end pb-12 md:pb-20 px-6 text-center z-20">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 1 }}
-              className="space-y-6"
+              className="space-y-4 md:space-y-6"
             >
               <div className="flex items-center justify-center gap-4">
                 <div className="w-8 h-px bg-primary/40" />
-                <span className="font-body text-[10px] uppercase tracking-[1em] text-primary font-bold">The Narrative</span>
+                <span className="font-body text-[10px] uppercase tracking-[1em] text-primary font-bold leading-none">The Narrative</span>
                 <div className="w-8 h-px bg-primary/40" />
               </div>
-              <h2 className="font-display text-4xl md:text-8xl font-light italic leading-tight text-white tracking-tighter max-w-5xl">
+              <h2 className="font-display text-4xl md:text-7xl font-light italic leading-tight text-white tracking-tighter max-w-4xl">
                 {headline}
               </h2>
             </motion.div>
