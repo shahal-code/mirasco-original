@@ -8,6 +8,34 @@ const Sound = () => {
 
   const headline = getContentValue('sound_headline', 'Elite Sound');
   const description = getContentValue('sound_description', 'Acoustic Excellence');
+  const heroImage = getContentValue('sound_hero_image', 'https://images.unsplash.com/photo-1590602847861-f357a9332bbc?q=80&w=2070&auto=format&fit=crop');
+  
+  const stackHeadline = getContentValue('sound_stack_headline', 'The Audio Experience.');
+  const stackDescription = getContentValue('sound_stack_description', "At Mirasco, we don't just amplify sound; we sculpt it. Our proprietary audio stack ensures every whisper of a vow and every beat of the celebration is experienced with crystal-clear fidelity.");
+  const stackImage = getContentValue('sound_stack_image', 'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?q=80&w=2070&auto=format&fit=crop');
+
+  const features = JSON.parse(getContentValue('sound_features', JSON.stringify([
+    { icon: 'Waves', title: "Line Array Precision", desc: "Symmetrically balanced line-arrays that ensure uniform sound pressure from the first row to the last." },
+    { icon: 'Sliders', title: "Digital Sculpting", desc: "Live-mixing by veteran engineers using Allen & Heath digital ecosystems for surgical frequency control." },
+    { icon: 'Radio', title: "RF Integrity", desc: "Advanced radio-frequency management for zero-latency, interference-free wireless microphone performance." }
+  ])));
+
+  const capabilitiesHeadline = getContentValue('sound_capabilities_headline', 'Sonic Superiority');
+  const capabilities = JSON.parse(getContentValue('sound_capabilities', JSON.stringify([
+    { title: "Point Source", desc: "High-definition point source systems for intimate garden weddings.", icon: 'Volume2' },
+    { icon: 'Music', title: "Concert Arrays", desc: "Massive scale line-arrays for fests and stadium-level ceremonies.", },
+    { icon: 'Activity', title: "Tuned Subs", desc: "Physically-felt low frequency management for high-energy dance floors.", },
+    { icon: 'Headphones', title: "Silent Disco", desc: "Creative wireless headphone solutions for after-parties and noise-sensitive zones." }
+  ])));
+
+  const specs = JSON.parse(getContentValue('sound_specs', JSON.stringify([
+    { label: "Hardware Ecosystem", value: "JBL Professional / RCF / Yamaha" },
+    { label: "Guest Capacity", value: "Up to 5000+ per setup" },
+    { label: "Mixing Protocol", value: "Dante Digital Audio Network" },
+    { label: "Processing", value: "Real-time Acoustic Analytics" }
+  ])));
+
+  const iconMap: any = { Waves, Sliders, Radio, Music, Volume2, Activity, Headphones };
 
   if (loading) {
     return (
@@ -32,7 +60,7 @@ const Sound = () => {
             className="absolute inset-0 z-0"
           >
             <img 
-              src="https://images.unsplash.com/photo-1590602847861-f357a9332bbc?q=80&w=2070&auto=format&fit=crop" 
+              src={heroImage} 
               alt="Professional Audio Engineering" 
               className="w-full h-full object-cover opacity-50 grayscale"
             />
@@ -59,33 +87,31 @@ const Sound = () => {
         <section className="py-24 md:py-40">
           <div className="mx-auto max-w-7xl px-6">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
-              <motion.div
-              >
+              <motion.div>
                 <div className="flex items-center gap-4 mb-6">
                   <div className="h-px w-12 bg-[#D4af37]" />
                   <p className="font-body text-xs uppercase tracking-[0.5em] text-[#D4af37]">Precision Engineering</p>
                 </div>
-                <h2 className="font-display text-4xl md:text-6xl font-bold mb-8">The Audio <span className="text-white/20">Experience.</span></h2>
+                <h2 className="font-display text-4xl md:text-6xl font-bold mb-8">{stackHeadline}</h2>
                 <p className="font-body text-white/60 text-lg leading-relaxed mb-12">
-                  At Mirasco, we don't just amplify sound; we sculpt it. Our proprietary audio stack ensures every whisper of a vow and every beat of the celebration is experienced with crystal-clear fidelity.
+                  {stackDescription}
                 </p>
                 
                 <div className="space-y-8">
-                  {[
-                    { icon: Waves, title: "Line Array Precision", desc: "Symmetrically balanced line-arrays that ensure uniform sound pressure from the first row to the last." },
-                    { icon: Sliders, title: "Digital Sculpting", desc: "Live-mixing by veteran engineers using Allen & Heath digital ecosystems for surgical frequency control." },
-                    { icon: Radio, title: "RF Integrity", desc: "Advanced radio-frequency management for zero-latency, interference-free wireless microphone performance." }
-                  ].map((feature, i) => (
-                    <div key={i} className="flex gap-6 group">
-                      <div className="shrink-0 text-[#D4af37] group-hover:scale-110 transition-transform">
-                        <feature.icon size={28} />
+                  {features.map((feature: any, i: number) => {
+                    const Icon = iconMap[feature.icon] || Waves;
+                    return (
+                      <div key={i} className="flex gap-6 group">
+                        <div className="shrink-0 text-[#D4af37] group-hover:scale-110 transition-transform">
+                          <Icon size={28} />
+                        </div>
+                        <div>
+                          <h4 className="font-display text-xl font-bold mb-2">{feature.title}</h4>
+                          <p className="font-body text-sm text-white/40">{feature.desc}</p>
+                        </div>
                       </div>
-                      <div>
-                        <h4 className="font-display text-xl font-bold mb-2">{feature.title}</h4>
-                        <p className="font-body text-sm text-white/40">{feature.desc}</p>
-                      </div>
-                    </div>
-                  ))}
+                    );
+                  })}
                 </div>
               </motion.div>
 
@@ -93,7 +119,7 @@ const Sound = () => {
                 className="relative rounded-3xl overflow-hidden border border-white/10 shadow-2xl"
               >
                 <img 
-                  src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?q=80&w=2070&auto=format&fit=crop" 
+                  src={stackImage} 
                   alt="Sound Engineering Unit" 
                   className="w-full aspect-square object-cover"
                 />
@@ -108,27 +134,29 @@ const Sound = () => {
           <div className="mx-auto max-w-7xl px-6">
             <div className="text-center mb-20">
               <p className="font-body text-xs uppercase tracking-[0.4em] text-[#D4af37] mb-4">The Rig</p>
-              <h2 className="font-display text-4xl md:text-7xl font-light italic">Sonic <span className="font-bold not-italic">Superiority</span></h2>
+              <h2 className="font-display text-4xl md:text-7xl font-light italic">
+                {capabilitiesHeadline.includes('Sonic') ? (
+                  <>Sonic <span className="font-bold not-italic">Superiority</span></>
+                ) : capabilitiesHeadline}
+              </h2>
             </div>
             
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-              {[
-                { title: "Point Source", desc: "High-definition point source systems for intimate garden weddings.", icon: Volume2 },
-                { icon: Music, title: "Concert Arrays", desc: "Massive scale line-arrays for fests and stadium-level ceremonies.", },
-                { icon: Activity, title: "Tuned Subs", desc: "Physically-felt low frequency management for high-energy dance floors.", },
-                { icon: Headphones, title: "Silent Disco", desc: "Creative wireless headphone solutions for after-parties and noise-sensitive zones." }
-              ].map((item, i) => (
-                <motion.div
-                  key={i}
-                  className="bg-white/5 rounded-2xl p-8 border border-white/5 group hover:border-[#D4af37]/30 transition-all text-center"
-                >
-                  <div className="mb-6 inline-block text-[#D4af37] group-hover:scale-110 transition-transform">
-                    <item.icon size={48} />
-                  </div>
-                  <h3 className="font-display text-xl font-bold mb-4">{item.title}</h3>
-                  <p className="font-body text-sm text-white/40 leading-relaxed">{item.desc}</p>
-                </motion.div>
-              ))}
+              {capabilities.map((item: any, i: number) => {
+                const Icon = iconMap[item.icon] || Volume2;
+                return (
+                  <motion.div
+                    key={i}
+                    className="bg-white/5 rounded-2xl p-8 border border-white/5 group hover:border-[#D4af37]/30 transition-all text-center"
+                  >
+                    <div className="mb-6 inline-block text-[#D4af37] group-hover:scale-110 transition-transform">
+                      <Icon size={48} />
+                    </div>
+                    <h3 className="font-display text-xl font-bold mb-4">{item.title}</h3>
+                    <p className="font-body text-sm text-white/40 leading-relaxed">{item.desc}</p>
+                  </motion.div>
+                );
+              })}
             </div>
           </div>
         </section>
@@ -138,12 +166,7 @@ const Sound = () => {
           <div className="mx-auto max-w-4xl bg-white/5 border border-white/10 rounded-3xl p-8 md:p-16">
             <h3 className="font-display text-3xl font-bold mb-12 text-center">Audio Standards</h3>
             <div className="space-y-6">
-              {[
-                { label: "Hardware Ecosystem", value: "JBL Professional / RCF / Yamaha" },
-                { label: "Guest Capacity", value: "Up to 5000+ per setup" },
-                { label: "Mixing Protocol", value: "Dante Digital Audio Network" },
-                { label: "Processing", value: "Real-time Acoustic Analytics" }
-              ].map((spec, i) => (
+              {specs.map((spec: any, i: number) => (
                 <div key={i} className="flex justify-between items-center py-4 border-b border-white/10">
                   <span className="font-body text-sm text-white/60">{spec.label}</span>
                   <span className="font-display text-sm font-bold text-[#D4af37]">{spec.value}</span>
@@ -170,5 +193,4 @@ const Sound = () => {
     </MainLayout>
   );
 };
-
 export default Sound;

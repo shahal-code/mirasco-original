@@ -8,6 +8,34 @@ const Lights = () => {
 
   const headline = getContentValue('lights_headline', 'Elite Lights');
   const description = getContentValue('lights_description', 'Luminescent Illumination');
+  const heroImage = getContentValue('lights_hero_image', 'https://images.unsplash.com/photo-1514525253344-99a42999aa2e?q=80&w=2070&auto=format&fit=crop');
+  
+  const archHeadline = getContentValue('lights_arch_headline', 'Painting With Light.');
+  const archDescription = getContentValue('lights_arch_description', "Lighting is the emotional heartbeat of an event. We design multi-layered luminescent environments that transform venues from static spaces into living, breathing cinematic experiences.");
+  const archImage = getContentValue('lights_arch_image', 'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?q=80&w=2070&auto=format&fit=crop');
+
+  const features = JSON.parse(getContentValue('lights_features', JSON.stringify([
+    { icon: 'Palette', title: "Dynamic Themes", desc: "Programmable LED ecosystems that transition from elegant sunset washes to high-energy party vibes." },
+    { icon: 'Layers', title: "Atmospheric Layers", desc: "Coordinating moving heads, architectural washes, and pin-spotting for perfect depth and focus." },
+    { icon: 'Sparkles', title: "Cinematic SFX", desc: "Cold pyrotechnics, intelligent lasers, and atmospheric haze designed to amplify visual drama." }
+  ])));
+
+  const armoryHeadline = getContentValue('lights_armory_headline', 'Luminous Engineering');
+  const fixtures = JSON.parse(getContentValue('lights_fixtures', JSON.stringify([
+    { title: "Intelligent Moving Heads", desc: "DMX-controlled beam, spot, and wash fixtures for dynamic motion graphics.", icon: 'Maximize2' },
+    { icon: 'Sun', title: "Architectural Uplighting", desc: "High-power wireless LED pars for painting venue facades and trees in light.", },
+    { icon: 'Zap', title: "Cold Pyrotechnics", desc: "Indoor-safe sparkular machines for grand entrances and stage highlights.", },
+    { icon: 'Eye', title: "Precision Lasers", desc: "Full-color laser architecture for high-tech fests and grand galas." }
+  ])));
+
+  const specs = JSON.parse(getContentValue('lights_specs', JSON.stringify([
+    { label: "Control Protocol", value: "MA Lighting (GrandMA) / DMX512" },
+    { label: "Fixture Count", value: "Scalable from 20 to 500+ Fixtures" },
+    { label: "Power Efficiency", value: "100% LED Low-Thermal Impact" },
+    { label: "Live Visuals", value: "Resolume Arena Media Integration" }
+  ])));
+
+  const iconMap: any = { Zap, Sun, Sparkles, Eye, Palette, Layers, Box, Maximize2 };
 
   if (loading) {
     return (
@@ -32,7 +60,7 @@ const Lights = () => {
             className="absolute inset-0 z-0"
           >
             <img 
-              src="https://images.unsplash.com/photo-1514525253344-99a42999aa2e?q=80&w=2070&auto=format&fit=crop" 
+              src={heroImage} 
               alt="Elite Lighting Production" 
               className="w-full h-full object-cover opacity-50 grayscale"
             />
@@ -59,33 +87,31 @@ const Lights = () => {
         <section className="py-24 md:py-40">
           <div className="mx-auto max-w-7xl px-6">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
-              <motion.div
-              >
+              <motion.div>
                 <div className="flex items-center gap-4 mb-6">
                   <div className="h-px w-12 bg-[#D4af37]" />
                   <p className="font-body text-xs uppercase tracking-[0.5em] text-[#D4af37]">Visual Mastery</p>
                 </div>
-                <h2 className="font-display text-4xl md:text-6xl font-bold mb-8">Painting With <span className="text-white/20">Light.</span></h2>
+                <h2 className="font-display text-4xl md:text-6xl font-bold mb-8">{archHeadline}</h2>
                 <p className="font-body text-white/60 text-lg leading-relaxed mb-12">
-                  Lighting is the emotional heartbeat of an event. We design multi-layered luminescent environments that transform venues from static spaces into living, breathing cinematic experiences.
+                  {archDescription}
                 </p>
                 
                 <div className="space-y-8">
-                  {[
-                    { icon: Palette, title: "Dynamic Themes", desc: "Programmable LED ecosystems that transition from elegant sunset washes to high-energy party vibes." },
-                    { icon: Layers, title: "Atmospheric Layers", desc: "Coordinating moving heads, architectural washes, and pin-spotting for perfect depth and focus." },
-                    { icon: Sparkles, title: "Cinematic SFX", desc: "Cold pyrotechnics, intelligent lasers, and atmospheric haze designed to amplify visual drama." }
-                  ].map((feature, i) => (
-                    <div key={i} className="flex gap-6 group">
-                      <div className="shrink-0 text-[#D4af37] group-hover:scale-110 transition-transform">
-                        <feature.icon size={28} />
+                  {features.map((feature: any, i: number) => {
+                    const Icon = iconMap[feature.icon] || Palette;
+                    return (
+                      <div key={i} className="flex gap-6 group">
+                        <div className="shrink-0 text-[#D4af37] group-hover:scale-110 transition-transform">
+                          <Icon size={28} />
+                        </div>
+                        <div>
+                          <h4 className="font-display text-xl font-bold mb-2">{feature.title}</h4>
+                          <p className="font-body text-sm text-white/40">{feature.desc}</p>
+                        </div>
                       </div>
-                      <div>
-                        <h4 className="font-display text-xl font-bold mb-2">{feature.title}</h4>
-                        <p className="font-body text-sm text-white/40">{feature.desc}</p>
-                      </div>
-                    </div>
-                  ))}
+                    );
+                  })}
                 </div>
               </motion.div>
 
@@ -93,7 +119,7 @@ const Lights = () => {
                 className="relative rounded-3xl overflow-hidden border border-white/10 shadow-2xl"
               >
                 <img 
-                  src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?q=80&w=2070&auto=format&fit=crop" 
+                  src={archImage} 
                   alt="Lighting Rig Setup" 
                   className="w-full aspect-[4/5] object-cover"
                 />
@@ -108,27 +134,29 @@ const Lights = () => {
           <div className="mx-auto max-w-7xl px-6">
             <div className="text-center mb-20">
               <p className="font-body text-xs uppercase tracking-[0.4em] text-[#D4af37] mb-4">The Armory</p>
-              <h2 className="font-display text-4xl md:text-7xl font-light italic">Luminous <span className="font-bold not-italic">Engineering</span></h2>
+              <h2 className="font-display text-4xl md:text-7xl font-light italic">
+                {armoryHeadline.includes('Luminous') ? (
+                  <>Luminous <span className="font-bold not-italic">Engineering</span></>
+                ) : armoryHeadline}
+              </h2>
             </div>
             
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-              {[
-                { title: "Intelligent Moving Heads", desc: "DMX-controlled beam, spot, and wash fixtures for dynamic motion graphics.", icon: Maximize2 },
-                { icon: Sun, title: "Architectural Uplighting", desc: "High-power wireless LED pars for painting venue facades and trees in light.", },
-                { icon: Zap, title: "Cold Pyrotechnics", desc: "Indoor-safe sparkular machines for grand entrances and stage highlights.", },
-                { icon: Eye, title: "Precision Lasers", desc: "Full-color laser architecture for high-tech fests and grand galas." }
-              ].map((item, i) => (
-                <motion.div
-                  key={i}
-                  className="bg-white/5 rounded-2xl p-8 border border-white/5 group hover:border-[#D4af37]/30 transition-all text-center"
-                >
-                  <div className="mb-6 inline-block text-[#D4af37] group-hover:scale-110 transition-transform">
-                    <item.icon size={48} />
-                  </div>
-                  <h3 className="font-display text-xl font-bold mb-4">{item.title}</h3>
-                  <p className="font-body text-sm text-white/40 leading-relaxed">{item.desc}</p>
-                </motion.div>
-              ))}
+              {fixtures.map((item: any, i: number) => {
+                const Icon = iconMap[item.icon] || Maximize2;
+                return (
+                  <motion.div
+                    key={i}
+                    className="bg-white/5 rounded-2xl p-8 border border-white/5 group hover:border-[#D4af37]/30 transition-all text-center"
+                  >
+                    <div className="mb-6 inline-block text-[#D4af37] group-hover:scale-110 transition-transform">
+                      <Icon size={48} />
+                    </div>
+                    <h3 className="font-display text-xl font-bold mb-4">{item.title}</h3>
+                    <p className="font-body text-sm text-white/40 leading-relaxed">{item.desc}</p>
+                  </motion.div>
+                );
+              })}
             </div>
           </div>
         </section>
@@ -138,12 +166,7 @@ const Lights = () => {
           <div className="mx-auto max-w-4xl bg-white/5 border border-white/10 rounded-3xl p-8 md:p-16">
             <h3 className="font-display text-3xl font-bold mb-12 text-center">Lighting Standards</h3>
             <div className="space-y-6">
-              {[
-                { label: "Control Protocol", value: "MA Lighting (GrandMA) / DMX512" },
-                { label: "Fixture Count", value: "Scalable from 20 to 500+ Fixtures" },
-                { label: "Power Efficiency", value: "100% LED Low-Thermal Impact" },
-                { label: "Live Visuals", value: "Resolume Arena Media Integration" }
-              ].map((spec, i) => (
+              {specs.map((spec: any, i: number) => (
                 <div key={i} className="flex justify-between items-center py-4 border-b border-white/10">
                   <span className="font-body text-sm text-white/60">{spec.label}</span>
                   <span className="font-display text-sm font-bold text-[#D4af37]">{spec.value}</span>
@@ -170,5 +193,4 @@ const Lights = () => {
     </MainLayout>
   );
 };
-
 export default Lights;

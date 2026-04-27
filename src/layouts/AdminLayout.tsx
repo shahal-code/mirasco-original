@@ -111,6 +111,8 @@ export default function AdminLayout() {
     { name: 'About Section', path: '/admin/about', icon: User },
     { name: 'Technical Section', path: '/admin/production', icon: Zap },
     { name: 'Stages Works', path: '/admin/stages', icon: LayoutDashboard },
+    { name: 'Sound Engineering', path: '/admin/sound', icon: Volume2 },
+    { name: 'Lights & SFX', path: '/admin/lights', icon: Zap },
     { name: 'Services', path: '/admin/services', icon: ImageIcon },
     { name: 'Testimonials', path: '/admin/testimonials', icon: Grid },
     { name: 'Social Reels', path: '/admin/reels', icon: ImageIcon },
@@ -122,6 +124,8 @@ export default function AdminLayout() {
     { name: 'Dashboard', path: '/admin/dashboard', icon: LayoutDashboard },
     { name: 'Bookings', path: '/admin/bookings', icon: Grid },
     { name: 'Stages', path: '/admin/stages', icon: LayoutDashboard },
+    { name: 'Sound', path: '/admin/sound', icon: Volume2 },
+    { name: 'Lights', path: '/admin/lights', icon: Zap },
     { name: 'Services', path: '/admin/services', icon: ImageIcon },
   ];
 

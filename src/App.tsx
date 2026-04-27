@@ -30,6 +30,8 @@ import ManageReels from "./pages/admin/ManageReels.tsx";
 import ManageAbout from "./pages/admin/ManageAbout.tsx";
 import ManageProduction from "./pages/admin/ManageProduction.tsx";
 import ManageStages from "./pages/admin/ManageStages.tsx";
+import ManageSound from "./pages/admin/ManageSound.tsx";
+import ManageLights from "./pages/admin/ManageLights.tsx";
 import Security from "./pages/admin/Security.tsx";
 
 import { ThemeProvider } from "./context/ThemeContext";
@@ -72,6 +74,8 @@ const App = () => (
                 <Route path="about" element={<ManageAbout />} />
                 <Route path="production" element={<ManageProduction />} />
                 <Route path="stages" element={<ManageStages />} />
+                <Route path="sound" element={<ManageSound />} />
+                <Route path="lights" element={<ManageLights />} />
                 <Route path="services" element={<ManageServices />} />
                 <Route path="testimonials" element={<ManageTestimonials />} />
                 <Route path="reels" element={<ManageReels />} />
