@@ -129,7 +129,7 @@ const BookingSection = ({ isModal = false }: { isModal?: boolean }) => {
               {[1, 2, 3].map((s) => (
                 <div key={s} className="flex items-center gap-6 group cursor-pointer" onClick={() => handleNextStep(s)}>
                   <div
-                    className={`relative flex h-14 w-14 items-center justify-center rounded-sm font-display text-lg transition-all duration-700 ${step >= s
+                    className={`relative flex h-14 w-14 items-center justify-center rounded-2xl font-display text-lg transition-all duration-700 ${step >= s
                         ? "bg-[#E8D5B5] text-[#0D0D0D]"
                         : "border border-white/10 text-white/40 bg-white/5"
                       }`}
@@ -138,7 +138,7 @@ const BookingSection = ({ isModal = false }: { isModal?: boolean }) => {
                     {step > s && (
                       <motion.div
                         layoutId="check"
-                        className="absolute inset-0 flex items-center justify-center bg-[#E8D5B5] rounded-sm"
+                        className="absolute inset-0 flex items-center justify-center bg-[#E8D5B5] rounded-2xl"
                       >
                         <CheckCircle2 size={24} className="text-[#0D0D0D]" />
                       </motion.div>
@@ -155,7 +155,7 @@ const BookingSection = ({ isModal = false }: { isModal?: boolean }) => {
           )}
 
           <div className={isModal ? "w-full" : "lg:col-span-9"}>
-            <div className={`relative rounded-sm p-8 md:p-16 overflow-hidden bg-[#1A1A1A] border border-white/5 shadow-2xl ${isModal ? "border-none bg-transparent shadow-none p-4" : ""}`}>
+            <div className={`relative rounded-2xl p-8 md:p-16 overflow-hidden bg-[#1A1A1A] border border-white/5 shadow-2xl ${isModal ? "border-none bg-transparent shadow-none p-4" : ""}`}>
               
               <AnimatePresence mode="wait">
                 {step === 1 && (
@@ -167,11 +167,11 @@ const BookingSection = ({ isModal = false }: { isModal?: boolean }) => {
                     className="space-y-12"
                   >
                     <div className="flex flex-col gap-2">
-                      <h3 className="font-display text-3xl font-bold text-white italic">SELECT GENRE</h3>
-                      <p className="font-body text-xs uppercase tracking-widest text-white/30">The backdrop of your story.</p>
+                      <h3 className="font-display text-2xl md:text-3xl font-bold text-white italic">SELECT GENRE</h3>
+                      <p className="font-body text-[10px] md:text-xs uppercase tracking-widest text-white/30">The backdrop of your story.</p>
                     </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div className="grid grid-cols-2 md:grid-cols-2 gap-3 md:gap-4">
                       {eventTypes.map((type) => (
                         <button
                           key={type}
@@ -179,14 +179,17 @@ const BookingSection = ({ isModal = false }: { isModal?: boolean }) => {
                             setValue("eventType", type);
                             trigger("eventType");
                           }}
-                          className={`group relative rounded-sm border p-8 text-left transition-all duration-500 overflow-hidden ${eventType === type
-                              ? "border-[#E8D5B5] bg-[#E8D5B5]/5"
+                          className={`group relative rounded-2xl border p-5 md:p-8 text-left transition-all duration-500 overflow-hidden ${eventType === type
+                              ? "border-primary bg-primary/10 shadow-[0_0_20px_rgba(212,175,55,0.15)]"
                               : "border-white/5 bg-white/5 hover:border-white/20"
                             }`}
                         >
-                          <span className={`relative font-display text-xl font-bold block mb-1 ${eventType === type ? "text-[#E8D5B5]" : "text-white/60"}`}>
+                          <span className={`relative font-display text-sm md:text-xl font-bold block ${eventType === type ? "text-primary" : "text-white/60"}`}>
                             {type}
                           </span>
+                          {eventType === type && (
+                            <motion.div layoutId="dot" className="absolute top-4 right-4 w-1.5 h-1.5 rounded-full bg-primary" />
+                          )}
                         </button>
                       ))}
                     </div>
@@ -194,7 +197,7 @@ const BookingSection = ({ isModal = false }: { isModal?: boolean }) => {
                     <button
                       onClick={() => handleNextStep(2)}
                       disabled={!eventType}
-                      className="group flex w-full items-center justify-center gap-4 bg-[#E8D5B5] py-6 rounded-sm font-body text-xs uppercase tracking-[0.4em] font-black text-[#0D0D0D] transition-all hover:bg-white disabled:opacity-20"
+                      className="group flex w-full items-center justify-center gap-4 bg-primary py-5 md:py-6 rounded-2xl font-body text-[10px] md:text-xs uppercase tracking-[0.4em] font-black text-black transition-all hover:bg-white disabled:opacity-20 shadow-[0_15px_30px_rgba(212,175,55,0.2)]"
                     >
                       Next Scene
                       <ArrowRight size={16} className="group-hover:translate-x-2 transition-transform" />
@@ -223,7 +226,7 @@ const BookingSection = ({ isModal = false }: { isModal?: boolean }) => {
                           type="date"
                           {...field}
                           style={{ colorScheme: 'dark' }}
-                          className="w-full rounded-sm border border-white/10 bg-white/5 p-8 font-display text-2xl text-[#E8D5B5] outline-none focus:border-[#E8D5B5]/50 transition-all"
+                          className="w-full rounded-2xl border border-white/10 bg-white/5 p-6 md:p-8 font-display text-xl md:text-2xl text-primary outline-none focus:border-primary/50 transition-all"
                         />
                       )}
                     />
@@ -231,14 +234,14 @@ const BookingSection = ({ isModal = false }: { isModal?: boolean }) => {
                     <div className="flex flex-col sm:flex-row gap-4">
                       <button
                         onClick={() => setStep(1)}
-                        className="flex items-center justify-center gap-4 rounded-sm border border-white/10 px-10 py-6 font-body text-[10px] uppercase tracking-widest text-white/40 hover:text-white transition-all"
+                        className="flex items-center justify-center gap-4 rounded-2xl border border-white/10 px-10 py-5 md:py-6 font-body text-[10px] uppercase tracking-widest text-white/40 hover:text-white transition-all"
                       >
                         <ArrowLeft size={16} /> Rewind
                       </button>
                       <button
-                        onClick={() => handleNextStep(3)}
+                        onClick={handleNextStep(3)}
                         disabled={!date}
-                        className="flex-1 flex items-center justify-center gap-4 bg-[#E8D5B5] py-6 rounded-sm font-body text-xs uppercase tracking-[0.4em] font-black text-[#0D0D0D] transition-all hover:bg-white disabled:opacity-20"
+                        className="flex-1 flex items-center justify-center gap-4 bg-primary py-5 md:py-6 rounded-2xl font-body text-[10px] md:text-xs uppercase tracking-[0.4em] font-black text-black transition-all hover:bg-white disabled:opacity-20 shadow-[0_15px_30px_rgba(212,175,55,0.2)]"
                       >
                         The Narrative
                         <ArrowRight size={16} />
@@ -255,12 +258,7 @@ const BookingSection = ({ isModal = false }: { isModal?: boolean }) => {
                     exit={{ opacity: 0, x: -20 }}
                     className="space-y-12"
                   >
-                    <div className="flex flex-col gap-2">
-                      <h3 className="font-display text-3xl font-bold text-white italic">DIRECTOR CONCIERGE</h3>
-                      <p className="font-body text-xs uppercase tracking-widest text-white/30">Connecting with our lead architects.</p>
-                    </div>
-
-                    <div className="space-y-6">
+                    <div className="space-y-4 md:space-y-6">
                       <Controller
                         name="name"
                         control={control}
@@ -269,7 +267,7 @@ const BookingSection = ({ isModal = false }: { isModal?: boolean }) => {
                             type="text"
                             {...field}
                             placeholder="YOUR NAME"
-                            className="w-full rounded-sm border border-white/10 bg-white/5 p-6 font-body text-white placeholder:text-white/10 outline-none focus:border-[#E8D5B5]/50 transition-all uppercase tracking-widest text-xs"
+                            className="w-full rounded-2xl border border-white/10 bg-white/5 p-5 md:p-6 font-body text-white placeholder:text-white/10 outline-none focus:border-primary/50 transition-all uppercase tracking-widest text-[10px] md:text-xs"
                           />
                         )}
                       />
@@ -282,7 +280,7 @@ const BookingSection = ({ isModal = false }: { isModal?: boolean }) => {
                             {...field}
                             onChange={(e) => field.onChange(e.target.value.replace(/\D/g, ''))}
                             placeholder="WHATSAPP NUMBER"
-                            className="w-full rounded-sm border border-white/10 bg-white/5 p-6 font-body text-white placeholder:text-white/10 outline-none focus:border-[#E8D5B5]/50 transition-all uppercase tracking-widest text-xs"
+                            className="w-full rounded-2xl border border-white/10 bg-white/5 p-5 md:p-6 font-body text-white placeholder:text-white/10 outline-none focus:border-primary/50 transition-all uppercase tracking-widest text-[10px] md:text-xs"
                           />
                         )}
                       />
@@ -293,8 +291,8 @@ const BookingSection = ({ isModal = false }: { isModal?: boolean }) => {
                           <textarea
                             {...field}
                             placeholder="THE VISION..."
-                            rows={4}
-                            className="w-full resize-none rounded-sm border border-white/10 bg-white/5 p-8 font-body text-white placeholder:text-white/10 outline-none focus:border-[#E8D5B5]/50 transition-all uppercase tracking-widest text-xs"
+                            rows={3}
+                            className="w-full resize-none rounded-2xl border border-white/10 bg-white/5 p-6 md:p-8 font-body text-white placeholder:text-white/10 outline-none focus:border-primary/50 transition-all uppercase tracking-widest text-[10px] md:text-xs"
                           />
                         )}
                       />
@@ -303,7 +301,7 @@ const BookingSection = ({ isModal = false }: { isModal?: boolean }) => {
                     <div className="flex flex-col sm:flex-row gap-4">
                       <button
                         onClick={() => setStep(2)}
-                        className="flex items-center justify-center gap-4 rounded-sm border border-white/10 px-10 py-6 font-body text-[10px] uppercase tracking-widest text-white/40 hover:text-white transition-all"
+                        className="flex items-center justify-center gap-4 rounded-2xl border border-white/10 px-10 py-5 md:py-6 font-body text-[10px] uppercase tracking-widest text-white/40 hover:text-white transition-all"
                         type="button"
                       >
                         <ArrowLeft size={16} /> Rewind
@@ -311,7 +309,7 @@ const BookingSection = ({ isModal = false }: { isModal?: boolean }) => {
                       <button
                         onClick={handleSubmit(onSubmit)}
                         disabled={isSubmitting || !name || phone.length < 10}
-                        className="flex-1 group flex items-center justify-center gap-4 bg-[#25D366] py-6 rounded-sm font-body text-xs uppercase tracking-[0.4em] font-black text-[#0D0D0D] hover:bg-white transition-all disabled:opacity-20"
+                        className="flex-1 group flex items-center justify-center gap-4 bg-[#25D366] py-5 md:py-6 rounded-2xl font-body text-[10px] md:text-xs uppercase tracking-[0.4em] font-black text-black hover:bg-white transition-all disabled:opacity-20 shadow-[0_15px_30px_rgba(37,211,102,0.2)]"
                       >
                         {isSubmitting ? (
                           <Loader2 className="animate-spin" size={18} />
