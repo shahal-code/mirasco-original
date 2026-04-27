@@ -126,39 +126,46 @@ const AboutSection = () => {
             </Link>
           </div>
 
-          {/* Modern Bento Production Grid */}
+          {/* Minimalist Directorial List Grid */}
           <div className="lg:col-span-7">
-            <div className="flex flex-col gap-3 mb-16">
+            <div className="flex flex-col gap-3 mb-12">
               <p className="font-body text-[10px] uppercase tracking-[0.6em] text-primary/60 font-bold">Production Suite</p>
               <h3 className="font-display text-3xl md:text-5xl font-bold text-white italic tracking-tighter">WHAT WE DO.</h3>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:auto-rows-[180px]">
+            <div className="flex flex-col">
               {services.map((service, i) => (
                 <motion.div
                   key={service.title}
-                  initial={{ opacity: 0, scale: 0.95 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ delay: i * 0.1, duration: 0.8 }}
+                  transition={{ delay: i * 0.1 }}
                   onClick={() => navigate(service.link)}
-                  className={`group relative overflow-hidden rounded-3xl p-8 flex flex-col justify-between cursor-pointer border border-white/5 hover:border-primary/30 transition-all duration-700 bg-gradient-to-br ${service.className} ${i % 2 === 0 ? 'bg-white/[0.03]' : 'bg-white/[0.01]'}`}
+                  className="group relative py-10 md:py-14 border-t border-white/5 last:border-b flex items-start justify-between cursor-pointer transition-all duration-500 hover:px-4"
                 >
-                  {/* Subtle Background Glow */}
-                  <div className={`absolute -right-20 -top-20 w-40 h-40 bg-gradient-to-br ${service.color} opacity-0 group-hover:opacity-10 blur-[80px] transition-opacity duration-1000`} />
-                  
-                  <div className="relative z-10 flex justify-between items-start">
-                    <div className="p-3 rounded-2xl bg-white/[0.03] border border-white/5 text-primary group-hover:scale-110 transition-transform duration-700">
-                      {service.icon}
+                  {/* Hover Background Reveal */}
+                  <div className="absolute inset-0 bg-primary/[0.02] scale-y-0 group-hover:scale-y-100 transition-transform duration-500 origin-bottom" />
+
+                  <div className="relative z-10 flex gap-8 md:gap-16">
+                    <span className="font-display text-xl md:text-2xl text-primary/30 group-hover:text-primary transition-colors duration-500 mt-1">
+                      0{i + 1}
+                    </span>
+                    
+                    <div className="flex flex-col gap-3">
+                      <h4 className="font-display text-2xl md:text-5xl font-light italic text-white group-hover:text-primary transition-all duration-500 tracking-tighter leading-none">
+                        {service.title}
+                      </h4>
+                      <p className="font-body text-[10px] md:text-xs text-white/30 uppercase tracking-[0.3em] font-medium transition-colors duration-500 group-hover:text-white/60">
+                        {service.description}
+                      </p>
                     </div>
-                    <ChevronRight size={20} className="text-white/10 group-hover:text-primary group-hover:translate-x-2 transition-all duration-500" />
                   </div>
 
-                  <div className="relative z-10 space-y-2">
-                    <h4 className="font-display text-xl md:text-2xl font-bold text-white tracking-tighter leading-none">{service.title}</h4>
-                    <p className="font-body text-[10px] text-white/40 uppercase tracking-[0.2em] font-medium leading-relaxed max-w-[200px]">
-                      {service.description}
-                    </p>
+                  <div className="relative z-10 hidden md:flex items-center gap-4 opacity-0 group-hover:opacity-100 transition-all duration-500 -translate-x-4 group-hover:translate-x-0">
+                    <span className="font-body text-[9px] uppercase tracking-[0.4em] text-primary font-black">Explore</span>
+                    <div className="w-8 h-px bg-primary" />
+                    <ChevronRight size={18} className="text-primary" />
                   </div>
                 </motion.div>
               ))}
