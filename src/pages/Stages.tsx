@@ -54,80 +54,66 @@ const Stages = () => {
     <MainLayout>
       <div className="bg-black text-white min-h-screen overflow-hidden selection:bg-primary/20 selection:text-primary">
 
-        {/* ── HERO: Split Screen ───────────────────────────── */}
-        <section className="relative min-h-screen flex flex-col md:flex-row overflow-hidden">
-
-          {/* Left: Image Panel */}
+        {/* ── HERO: Centered Overlay ───────────────────────── */}
+        <section className="relative h-screen w-full flex items-center justify-center overflow-hidden">
+          {/* Background Image */}
           <motion.div
-            initial={{ opacity: 0, x: -40 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 1.2, ease: "easeOut" }}
-            className="relative w-full md:w-[58%] h-[55vh] md:h-screen overflow-hidden"
+            initial={{ scale: 1.1, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            transition={{ duration: 1.5, ease: "easeOut" }}
+            className="absolute inset-0 z-0"
           >
             {heroImage ? (
               <img
                 src={heroImage}
                 alt="Mirasco Stage Hero"
-                className="w-full h-full object-cover"
-                decoding="async"
+                className="w-full h-full object-cover opacity-60"
               />
             ) : (
-              <div className="w-full h-full bg-white/5 flex items-center justify-center">
-                <p className="font-body text-[10px] uppercase tracking-[1em] text-white/20">Please upload a Hero Image in Admin</p>
-              </div>
+              <div className="w-full h-full bg-neutral-900" />
             )}
-            {/* Right-side fade into dark panel */}
-            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-black hidden md:block" />
-            {/* Bottom fade for mobile */}
-            <div className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent md:hidden" />
+            <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/20 to-black" />
           </motion.div>
 
-          {/* Right: Text Panel */}
-          <div className="relative w-full md:w-[42%] flex flex-col justify-center px-8 md:px-14 xl:px-20 py-14 md:py-0 bg-black">
+          {/* Centered Text Content */}
+          <div className="relative z-10 w-full max-w-4xl px-6 text-center flex flex-col items-center">
             <motion.div
-              initial={{ opacity: 0, y: 40 }}
+              initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1, delay: 0.5 }}
-              className="space-y-8 max-w-sm"
+              className="space-y-8"
             >
-              <p className="font-body text-[10px] uppercase tracking-[0.6em] text-primary font-bold">{description}</p>
+              <p className="font-body text-[10px] uppercase tracking-[0.8em] text-primary font-bold">{description}</p>
 
-              <h1 className="font-display font-light italic leading-[0.9] tracking-tighter text-[clamp(3.5rem,7vw,6rem)]">
+              <h1 className="font-display font-light italic leading-[0.9] tracking-tighter text-[clamp(4rem,10vw,8rem)] text-white">
                 {words.map((word, i) => (
-                  <span key={i} className={`block ${i === 1 ? 'text-primary font-bold not-italic' : ''}`}>
+                  <span key={i} className={`${i === 1 ? 'text-primary font-bold not-italic' : ''} ${i > 0 ? 'inline-block ml-4' : 'block'}`}>
                     {word}
                   </span>
                 ))}
               </h1>
 
-              <div className="w-10 h-px bg-primary/50" />
+              <div className="mx-auto w-10 h-px bg-primary/50" />
 
-              <p className="font-body text-white/40 text-sm leading-relaxed">
+              <p className="font-body text-white/50 text-sm md:text-lg max-w-2xl mx-auto leading-relaxed">
                 Every stage we design is an architectural statement — crafted to frame the most precious moments of your life.
               </p>
 
-              <div className="flex flex-col gap-3 pt-2">
-                {["500+ Stages Delivered", "Premium Global Materials", "24/7 On-Site Support"].map((stat, i) => (
-                  <div key={i} className="flex items-center gap-3">
-                    <div className="w-1.5 h-1.5 rounded-full bg-primary flex-shrink-0" />
-                    <span className="font-body text-[10px] text-white/50 uppercase tracking-widest">{stat}</span>
-                  </div>
-                ))}
+              <div className="pt-4">
+                <Link
+                  to="/book"
+                  className="inline-flex items-center gap-3 bg-primary text-black px-12 py-5 rounded-full font-body text-[10px] uppercase tracking-widest font-black hover:bg-white transition-all duration-300"
+                >
+                  Reserve Your Stage <ArrowUpRight size={14} />
+                </Link>
               </div>
-
-              <Link
-                to="/book"
-                className="inline-flex items-center gap-3 bg-primary text-black px-8 py-4 rounded-full font-body text-[10px] uppercase tracking-widest font-black hover:bg-white transition-all duration-300 w-fit"
-              >
-                Reserve Your Stage <ArrowUpRight size={14} />
-              </Link>
             </motion.div>
 
             {/* Scroll indicator */}
             <motion.div
               animate={{ y: [0, 8, 0] }}
               transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute bottom-8 left-8 md:left-14 xl:left-20 flex flex-col items-center gap-2 text-white/20"
+              className="absolute bottom-[-10vh] left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-white/20"
             >
               <ChevronDown size={18} />
               <span className="font-body text-[8px] uppercase tracking-[0.4em]">Scroll</span>
