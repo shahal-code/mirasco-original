@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link, Outlet, useLocation, Navigate } from 'react-router-dom';
-import { LayoutDashboard, Calendar, Image as ImageIcon, Settings, LogOut, Grid, Menu, X, Sun, Moon, ShieldCheck, User, Zap } from 'lucide-react';
+import { LayoutDashboard, Calendar, Image as ImageIcon, Settings, LogOut, Grid, Menu, X, Sun, Moon, ShieldCheck, User, Zap, Volume2 } from 'lucide-react';
 import { useAdminAuth } from '../hooks/useAdminAuth';
 import { motion, AnimatePresence } from 'framer-motion';
 import logo from '@/assets/mirasco-client-logo.png';
