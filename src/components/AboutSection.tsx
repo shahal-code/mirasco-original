@@ -54,32 +54,35 @@ const AboutSection = () => {
       <div className="mx-auto max-w-7xl px-6 pt-10 md:pt-24 lg:pt-32">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 md:gap-20 items-center">
           
-          {/* Left: Cinematic Image */}
-          <div className="lg:col-span-6 order-2 lg:order-1">
-            <div className="relative w-full h-[50vh] md:h-[70vh] lg:h-[80vh] overflow-hidden rounded-[2rem] md:rounded-[3.5rem] group shadow-2xl">
-              <div className="absolute inset-0 z-10 pointer-events-none rounded-[2rem] md:rounded-[3.5rem] border-[1.5px] border-white/5" />
-              <div className="absolute -inset-[2px] z-0 pointer-events-none rounded-[2rem] md:rounded-[3.5rem] opacity-50 bg-gradient-to-br from-primary/30 via-transparent to-primary/10" />
+          {/* Left: Cinematic Image with Premium Border */}
+          <div className="lg:col-span-7 order-2 lg:order-1">
+            <div className="relative group">
+              {/* Premium Border Design */}
+              <div className="absolute -inset-1 bg-gradient-to-br from-primary/40 via-transparent to-primary/20 rounded-[2.5rem] md:rounded-[4rem] blur-sm opacity-50 group-hover:opacity-100 transition-opacity duration-1000" />
+              <div className="absolute inset-0 z-20 pointer-events-none rounded-[2rem] md:rounded-[3.5rem] border border-primary/20" />
               
-              <motion.div
-                initial={{ scale: 1.1, opacity: 0 }}
-                animate={{ scale: 1, opacity: 1 }}
-                transition={{ duration: 2 }}
-                className="absolute inset-0"
-              >
-                {image ? (
-                  <img src={image} alt="Mirasco Narrative" className="w-full h-full object-cover grayscale-[20%] group-hover:grayscale-0 transition-all duration-1000" />
-                ) : (
-                  <div className="w-full h-full bg-neutral-900 flex items-center justify-center">
-                    <Sparkles className="text-white/10" size={80} strokeWidth={0.5} />
-                  </div>
-                )}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
-              </motion.div>
+              <div className="relative w-full h-[50vh] md:h-[70vh] lg:h-[85vh] overflow-hidden rounded-[2rem] md:rounded-[3.5rem] bg-neutral-900 shadow-2xl">
+                <motion.div
+                  initial={{ scale: 1.1, opacity: 0 }}
+                  animate={{ scale: 1, opacity: 1 }}
+                  transition={{ duration: 2 }}
+                  className="absolute inset-0"
+                >
+                  {image ? (
+                    <img src={image} alt="Mirasco Narrative" className="w-full h-full object-cover grayscale-[20%] group-hover:grayscale-0 transition-all duration-1000" />
+                  ) : (
+                    <div className="w-full h-full flex items-center justify-center">
+                      <Sparkles className="text-white/10" size={80} strokeWidth={0.5} />
+                    </div>
+                  )}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
+                </motion.div>
+              </div>
             </div>
           </div>
 
           {/* Right: Narrative & Headline */}
-          <div className="lg:col-span-6 order-1 lg:order-2 space-y-12 md:space-y-16">
+          <div className="lg:col-span-5 order-1 lg:order-2 space-y-12 md:space-y-16">
             <motion.div
               initial={{ opacity: 0, x: 30 }}
               animate={{ opacity: 1, x: 0 }}
