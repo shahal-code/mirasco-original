@@ -14,32 +14,36 @@ const AboutSection = () => {
 
   const services = [
     {
-      title: "STAGES",
+      title: "WE DECORATE STAGES",
       description: "Architectural grandeur that frames your story.",
-      icon: <Layers size={24} />,
-      color: "text-primary",
-      link: "/stages"
+      icon: <Layers size={28} />,
+      color: "from-primary/40 to-primary",
+      link: "/stages",
+      className: "md:col-span-2 md:row-span-2"
     },
     {
-      title: "SOUND",
-      description: "Immersive acoustics that resonate with emotion.",
-      icon: <Music size={24} />,
-      color: "text-white/60",
-      link: "/sound"
-    },
-    {
-      title: "LIGHTS",
+      title: "WE DESIGN LIGHTS",
       description: "Atmospheric illumination that directs the mood.",
       icon: <Zap size={24} />,
-      color: "text-primary",
-      link: "/lights"
+      color: "from-primary/20 to-primary/60",
+      link: "/lights",
+      className: "md:col-span-1 md:row-span-1"
     },
     {
-      title: "FX",
+      title: "WE ORCHESTRATE SOUND",
+      description: "Immersive acoustics that resonate with emotion.",
+      icon: <Music size={24} />,
+      color: "from-white/5 to-white/20",
+      link: "/sound",
+      className: "md:col-span-1 md:row-span-1"
+    },
+    {
+      title: "WE ENGINEER FX",
       description: "Special effects that bring the magic to life.",
       icon: <Wind size={24} />,
-      color: "text-white/60",
-      link: "/contact"
+      color: "from-primary/10 to-primary/30",
+      link: "/contact",
+      className: "md:col-span-2 md:row-span-1"
     }
   ];
 
@@ -47,10 +51,11 @@ const AboutSection = () => {
     <section id="about" className="relative bg-[#0D0D0D] overflow-hidden">
       
       {/* ── HERO IMAGE TOP ───────────────────────── */}
-      <div className="relative w-full px-6 pt-6 md:px-0 md:pt-0">
-        <div className="relative w-full h-[60vh] md:h-[80vh] overflow-hidden rounded-3xl md:rounded-none border border-white/5 md:border-none shadow-[0_0_50px_rgba(0,0,0,0.5)]">
-          {/* Modern Mobile Border Overlay */}
-          <div className="absolute inset-0 z-10 pointer-events-none rounded-3xl md:rounded-none border-t border-l border-white/10" />
+      <div className="relative w-full px-4 pt-4 md:px-0 md:pt-0">
+        <div className="relative w-full h-[60vh] md:h-[85vh] overflow-hidden rounded-[2rem] md:rounded-none group">
+          {/* Advanced Gradient Border (Mobile Only) */}
+          <div className="absolute inset-0 z-10 pointer-events-none rounded-[2rem] md:rounded-none border-[1.5px] border-white/5 md:border-none" />
+          <div className="absolute -inset-[2px] z-0 pointer-events-none rounded-[2rem] md:rounded-none opacity-50 bg-gradient-to-br from-primary/30 via-transparent to-primary/10 md:hidden" />
           
           <motion.div
             initial={{ scale: 1.1, opacity: 0 }}
@@ -59,24 +64,30 @@ const AboutSection = () => {
             className="absolute inset-0"
           >
             {image ? (
-              <img src={image} alt="Mirasco Narrative" className="w-full h-full object-cover" />
+              <img src={image} alt="Mirasco Narrative" className="w-full h-full object-cover grayscale-[20%] group-hover:grayscale-0 transition-all duration-1000" />
             ) : (
               <div className="w-full h-full bg-neutral-900 flex items-center justify-center">
                 <Sparkles className="text-white/10" size={80} strokeWidth={0.5} />
               </div>
             )}
+            {/* Cinematic Overlays */}
             <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-[#0D0D0D]" />
+            <div className="absolute inset-0 bg-gradient-to-r from-black/40 via-transparent to-black/40" />
           </motion.div>
 
-          <div className="absolute inset-0 flex flex-col items-center justify-end pb-12 md:pb-20 px-6 text-center z-20">
+          <div className="absolute inset-0 flex flex-col items-center justify-end pb-16 md:pb-24 px-6 text-center z-20">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 1 }}
-              className="space-y-4"
+              className="space-y-6"
             >
-              <span className="font-body text-[10px] uppercase tracking-[0.8em] text-primary font-bold">The Mirasco Narrative</span>
-              <h2 className="font-display text-4xl md:text-7xl font-light italic leading-tight text-white tracking-tighter">
+              <div className="flex items-center justify-center gap-4">
+                <div className="w-8 h-px bg-primary/40" />
+                <span className="font-body text-[10px] uppercase tracking-[1em] text-primary font-bold">The Narrative</span>
+                <div className="w-8 h-px bg-primary/40" />
+              </div>
+              <h2 className="font-display text-4xl md:text-8xl font-light italic leading-tight text-white tracking-tighter max-w-5xl">
                 {headline}
               </h2>
             </motion.div>
@@ -84,75 +95,100 @@ const AboutSection = () => {
         </div>
       </div>
 
-      <div className="mx-auto max-w-7xl px-6 py-24 md:py-40 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 md:gap-24 items-start">
+      <div className="mx-auto max-w-7xl px-6 py-24 md:py-48 relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-20 md:gap-32 items-start">
           
           {/* Narrative Content */}
-          <div className="lg:col-span-7 space-y-12">
-            <motion.p
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              className="font-body text-xl md:text-3xl text-white/80 leading-relaxed italic border-l-2 border-primary/30 pl-8 md:pl-12"
-            >
-              "{description}"
-            </motion.p>
-            
-            <motion.p
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.2 }}
-              className="font-body text-base md:text-lg text-white/40 leading-relaxed font-light max-w-2xl"
-            >
-              {paragraph}
-            </motion.p>
+          <div className="lg:col-span-5 space-y-16">
+            <div className="space-y-8">
+              <motion.p
+                initial={{ opacity: 0, x: -30 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                className="font-display text-2xl md:text-4xl text-white/90 leading-tight italic"
+              >
+                "{description}"
+              </motion.p>
+              
+              <motion.p
+                initial={{ opacity: 0 }}
+                whileInView={{ opacity: 1 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.2 }}
+                className="font-body text-base md:text-lg text-white/40 leading-relaxed font-light"
+              >
+                {paragraph}
+              </motion.p>
+            </div>
 
-            <Link to="/contact" className="inline-flex items-center gap-4 text-primary font-body text-[10px] uppercase tracking-[0.4em] font-black group pt-4">
-              THE HERITAGE <ArrowRight size={14} className="group-hover:translate-x-2 transition-transform" />
+            <Link to="/contact" className="inline-flex items-center gap-6 text-primary font-body text-[11px] uppercase tracking-[0.5em] font-black group">
+              THE HERITAGE <ArrowRight size={14} className="group-hover:translate-x-3 transition-transform" />
             </Link>
           </div>
 
-          {/* Services Checklist / Grid */}
-          <div className="lg:col-span-5">
-            <div className="flex flex-col gap-2 mb-12">
-              <h3 className="font-display text-2xl font-bold text-white italic uppercase tracking-tighter">WHAT WE DO</h3>
-              <div className="w-12 h-px bg-primary/30" />
+          {/* Modern Bento Production Grid */}
+          <div className="lg:col-span-7">
+            <div className="flex flex-col gap-3 mb-16">
+              <p className="font-body text-[10px] uppercase tracking-[0.6em] text-primary/60 font-bold">Production Suite</p>
+              <h3 className="font-display text-3xl md:text-5xl font-bold text-white italic tracking-tighter">WHAT WE DO.</h3>
             </div>
 
-            <div className="grid grid-cols-1 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:auto-rows-[180px]">
               {services.map((service, i) => (
                 <motion.div
                   key={service.title}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
+                  initial={{ opacity: 0, scale: 0.95 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
                   viewport={{ once: true }}
-                  transition={{ delay: i * 0.1 }}
+                  transition={{ delay: i * 0.1, duration: 0.8 }}
                   onClick={() => navigate(service.link)}
-                  className="group relative bg-white/[0.02] border border-white/5 p-6 rounded-2xl hover:bg-white/[0.05] hover:border-primary/20 transition-all duration-500 cursor-pointer"
+                  className={`group relative overflow-hidden rounded-3xl p-8 flex flex-col justify-between cursor-pointer border border-white/5 hover:border-primary/30 transition-all duration-700 bg-gradient-to-br ${service.className} ${i % 2 === 0 ? 'bg-white/[0.03]' : 'bg-white/[0.01]'}`}
                 >
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-6">
-                      <div className={`${service.color} opacity-40 group-hover:opacity-100 transition-opacity duration-500`}>
-                        {service.icon}
-                      </div>
-                      <div className="flex flex-col">
-                        <h4 className="font-display text-lg font-bold text-white tracking-widest">{service.title}</h4>
-                        <p className="font-body text-[10px] text-white/30 uppercase tracking-widest font-light">{service.description}</p>
-                      </div>
+                  {/* Subtle Background Glow */}
+                  <div className={`absolute -right-20 -top-20 w-40 h-40 bg-gradient-to-br ${service.color} opacity-0 group-hover:opacity-10 blur-[80px] transition-opacity duration-1000`} />
+                  
+                  <div className="relative z-10 flex justify-between items-start">
+                    <div className="p-3 rounded-2xl bg-white/[0.03] border border-white/5 text-primary group-hover:scale-110 transition-transform duration-700">
+                      {service.icon}
                     </div>
-                    <ChevronRight size={16} className="text-white/20 group-hover:text-primary group-hover:translate-x-1 transition-all" />
+                    <ChevronRight size={20} className="text-white/10 group-hover:text-primary group-hover:translate-x-2 transition-all duration-500" />
+                  </div>
+
+                  <div className="relative z-10 space-y-2">
+                    <h4 className="font-display text-xl md:text-2xl font-bold text-white tracking-tighter leading-none">{service.title}</h4>
+                    <p className="font-body text-[10px] text-white/40 uppercase tracking-[0.2em] font-medium leading-relaxed max-w-[200px]">
+                      {service.description}
+                    </p>
                   </div>
                 </motion.div>
               ))}
             </div>
           </div>
         </div>
+
+        {/* ── BIG LEGACY TITLE ───────────────────────── */}
+        <motion.div
+          initial={{ opacity: 0, y: 100 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 1.5 }}
+          className="mt-40 md:mt-64 text-center border-t border-white/5 pt-32"
+        >
+          <p className="font-body text-[10px] uppercase tracking-[1em] text-primary/40 mb-8 font-bold">The Final Word</p>
+          <h2 className="font-display text-[15vw] font-black text-white/5 uppercase tracking-tighter leading-none select-none">
+            THE MIRASCO LEGACY
+          </h2>
+          <div className="-translate-y-12 md:-translate-y-20">
+            <h3 className="font-display text-4xl md:text-7xl font-light italic text-white tracking-tighter">
+              Legacy of <span className="text-primary font-bold not-italic">Excellence.</span>
+            </h3>
+          </div>
+        </motion.div>
       </div>
 
       {/* Decorative vertical lines */}
-      <div className="absolute left-[10%] top-0 w-px h-full bg-white/[0.02] pointer-events-none" />
-      <div className="absolute right-[10%] top-0 w-px h-full bg-white/[0.02] pointer-events-none" />
+      <div className="absolute left-[10%] top-0 w-px h-full bg-white/[0.01] pointer-events-none" />
+      <div className="absolute right-[10%] top-0 w-px h-full bg-white/[0.01] pointer-events-none" />
     </section>
   );
 };

@@ -69,6 +69,19 @@ const StatsSection = () => {
             ))}
           </div>
         </div>
+
+        {/* ── BIG ABOUT US TITLE ───────────────────────── */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.9 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 1.5 }}
+          className="mt-40 text-center select-none"
+        >
+          <h2 className="font-display text-[20vw] font-black text-white/[0.03] uppercase tracking-tighter leading-none">
+            ABOUT US
+          </h2>
+        </motion.div>
       </div>
     </section>
   );
