@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, MessageSquare, Calendar, Home, Phone } from "lucide-react";
+import { Menu, X, MessageSquare, Calendar, Home, Phone, Instagram } from "lucide-react";
 import clientLogo from "@/assets/mirasco-logo-transparent.png";
 import { useSettings } from "../hooks/useSettings";
 
@@ -59,12 +59,23 @@ const Navbar = () => {
             ))}
           </div>
 
-          <Link
-            to="/book"
-            className="bg-[#E8D5B5] text-[#0D0D0D] px-8 py-3 rounded-full font-body text-[10px] uppercase tracking-[0.2em] font-black hover:scale-105 transition-transform"
-          >
-            Reserve Event
-          </Link>
+          <div className="flex items-center gap-6">
+            <motion.a
+              href="https://www.instagram.com/mirasco_events"
+              target="_blank"
+              rel="noopener noreferrer"
+              whileHover={{ scale: 1.1, color: "#E8D5B5" }}
+              className="text-white/40 transition-colors"
+            >
+              <Instagram size={20} />
+            </motion.a>
+            <Link
+              to="/book"
+              className="bg-[#E8D5B5] text-[#0D0D0D] px-8 py-3 rounded-full font-body text-[10px] uppercase tracking-[0.2em] font-black hover:scale-105 transition-transform"
+            >
+              Reserve Event
+            </Link>
+          </div>
         </div>
       </nav>
 
@@ -149,10 +160,21 @@ const Navbar = () => {
               ))}
             </div>
 
-            <div className="mt-auto pt-20 border-t border-white/5 flex flex-col gap-4">
-              <div className="flex items-center gap-4 text-white/40">
-                <Phone size={16} />
-                <span className="font-body text-xs">+{settings?.whatsappCountryCode || "91"} {settings?.whatsappNumber || "9999 999 999"}</span>
+            <div className="mt-auto pt-20 border-t border-white/5 flex flex-col gap-6">
+              <div className="flex flex-col gap-4">
+                <div className="flex items-center gap-4 text-white/40">
+                  <Phone size={16} />
+                  <span className="font-body text-xs">+{settings?.whatsappCountryCode || "91"} {settings?.whatsappNumber || "9999 999 999"}</span>
+                </div>
+                <a 
+                  href="https://www.instagram.com/mirasco_events" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-4 text-white/40 hover:text-[#E8D5B5] transition-colors"
+                >
+                  <Instagram size={16} />
+                  <span className="font-body text-xs">@mirasco_events</span>
+                </a>
               </div>
               <p className="font-body text-[10px] uppercase tracking-[0.3em] text-[#E8D5B5]">Kerala Perummanna</p>
             </div>
