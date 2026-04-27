@@ -16,7 +16,6 @@ const Stages = () => {
   const materialsSubheadline = getContentValue('stages_materials_subheadline', 'Material Excellence');
   const materialsDescription = getContentValue('stages_materials_description', 'We believe that the soul of a stage lies in its texture. Our curated collection of premium fabrics is sourced globally to ensure every drape reflects the cinematic vision of your event.');
   const materialsMainImage = getContentValue('stages_materials_main_image', '');
-  const materialsImageLabel = getContentValue('stages_materials_image_label', 'Bespoke Drape Artistry');
 
   // Parse gallery
   const galleryItem = content.find(i => i.key === 'stages_gallery');
@@ -48,295 +47,197 @@ const Stages = () => {
     );
   }
 
-  const words = (headline || "").split(' ');
-
   return (
     <MainLayout>
       <div className="bg-black text-white min-h-screen overflow-hidden selection:bg-primary/20 selection:text-primary">
 
-        {/* ── HERO: Split Screen ───────────────────────────── */}
-        <section className="relative min-h-screen flex flex-col md:flex-row overflow-hidden">
-
-          {/* Left: Image Panel */}
-          <motion.div
-            initial={{ opacity: 0, x: -40 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 1.2, ease: "easeOut" }}
-            className="relative w-full md:w-[58%] h-[55vh] md:h-screen overflow-hidden"
+        {/* ── HERO: Fullscreen Editorial ───────────────────── */}
+        <section className="relative h-screen w-full overflow-hidden flex items-center justify-center">
+          {/* Background Image with Parallax-ish feel */}
+          <motion.div 
+            initial={{ scale: 1.1 }}
+            animate={{ scale: 1 }}
+            transition={{ duration: 2, ease: "easeOut" }}
+            className="absolute inset-0 z-0"
           >
             {heroImage ? (
-              <img
-                src={heroImage}
-                alt="Mirasco Stage Hero"
-                className="w-full h-full object-cover"
-                decoding="async"
-              />
+              <img src={heroImage} alt="Hero" className="w-full h-full object-cover opacity-60" />
             ) : (
-              <div className="w-full h-full bg-white/5 flex items-center justify-center">
-                <p className="font-body text-[10px] uppercase tracking-[1em] text-white/20">Please upload a Hero Image in Admin</p>
-              </div>
+              <div className="w-full h-full bg-neutral-900" />
             )}
-            {/* Right-side fade into dark panel */}
-            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-black hidden md:block" />
-            {/* Bottom fade for mobile */}
-            <div className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent md:hidden" />
+            <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/20 to-black" />
           </motion.div>
 
-          {/* Right: Text Panel */}
-          <div className="relative w-full md:w-[42%] flex flex-col justify-center px-8 md:px-14 xl:px-20 py-14 md:py-0 bg-black">
+          {/* Diagonal Text Overlay */}
+          <div className="relative z-10 w-full max-w-[1400px] px-6 text-center">
             <motion.div
-              initial={{ opacity: 0, y: 40 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1, delay: 0.5 }}
-              className="space-y-8 max-w-sm"
+              initial={{ opacity: 0, rotate: -5, y: 100 }}
+              animate={{ opacity: 1, rotate: -2, y: 0 }}
+              transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
+              className="inline-block"
             >
-              <p className="font-body text-[10px] uppercase tracking-[0.6em] text-primary font-bold">{description}</p>
-
-              <h1 className="font-display font-light italic leading-[0.9] tracking-tighter text-[clamp(3.5rem,7vw,6rem)]">
-                {words.map((word, i) => (
-                  <span key={i} className={`block ${i === 1 ? 'text-primary font-bold not-italic' : ''}`}>
-                    {word}
-                  </span>
-                ))}
+              <h1 className="font-display text-[clamp(4rem,15vw,12rem)] leading-[0.8] tracking-tighter italic text-white mix-blend-difference">
+                {headline.split(' ')[0]} <br />
+                <span className="text-primary not-italic font-black block ml-[10%]">
+                   {headline.split(' ')[1] || 'Stages'}
+                </span>
               </h1>
-
-              <div className="w-10 h-px bg-primary/50" />
-
-              <p className="font-body text-white/40 text-sm leading-relaxed">
-                Every stage we design is an architectural statement — crafted to frame the most precious moments of your life.
+            </motion.div>
+            
+            <motion.div 
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 1, duration: 1 }}
+              className="mt-12 flex flex-col items-center gap-6"
+            >
+              <p className="font-body text-[10px] uppercase tracking-[0.8em] text-white/60 font-bold max-w-md mx-auto leading-relaxed">
+                {description}
               </p>
-
-              <div className="flex flex-col gap-3 pt-2">
-                {["500+ Stages Delivered", "Premium Global Materials", "24/7 On-Site Support"].map((stat, i) => (
-                  <div key={i} className="flex items-center gap-3">
-                    <div className="w-1.5 h-1.5 rounded-full bg-primary flex-shrink-0" />
-                    <span className="font-body text-[10px] text-white/50 uppercase tracking-widest">{stat}</span>
-                  </div>
-                ))}
-              </div>
-
               <Link
                 to="/book"
-                className="inline-flex items-center gap-3 bg-primary text-black px-8 py-4 rounded-full font-body text-[10px] uppercase tracking-widest font-black hover:bg-white transition-all duration-300 w-fit"
+                className="group relative flex items-center justify-center w-20 h-20 rounded-full border border-white/20 hover:border-primary transition-all duration-500 overflow-hidden"
               >
-                Reserve Your Stage <ArrowUpRight size={14} />
+                <div className="absolute inset-0 bg-primary translate-y-full group-hover:translate-y-0 transition-transform duration-500" />
+                <ArrowUpRight className="relative z-10 text-white group-hover:text-black transition-colors duration-500" size={24} />
               </Link>
             </motion.div>
-
-            {/* Scroll indicator */}
-            <motion.div
-              animate={{ y: [0, 8, 0] }}
-              transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute bottom-8 left-8 md:left-14 xl:left-20 flex flex-col items-center gap-2 text-white/20"
-            >
-              <ChevronDown size={18} />
-              <span className="font-body text-[8px] uppercase tracking-[0.4em]">Scroll</span>
-            </motion.div>
           </div>
-        </section>
 
-        {/* ── MARQUEE STRIP ───────────────────────────────── */}
-        <div className="overflow-hidden py-5 bg-white/[0.02] border-y border-white/[0.04]">
+          {/* Scroll indicator */}
           <motion.div
-            animate={{ x: ["0%", "-50%"] }}
-            transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
-            className="flex gap-12 whitespace-nowrap"
+            animate={{ y: [0, 10, 0] }}
+            transition={{ duration: 2, repeat: Infinity }}
+            className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-30"
           >
-            {[...Array(2)].map((_, rep) =>
-              ["Architectural Grandeur", "·", "Premium Fabrics", "·", "Cinematic Presence", "·", "Bespoke Design", "·", "Kerala's Finest", "·", "Global Sourcing", "·"].map((word, i) => (
-                <span
-                  key={`${rep}-${i}`}
-                  className={`font-body text-[10px] uppercase tracking-[0.4em] font-bold ${word === "·" ? "text-primary" : "text-white/25"}`}
-                >
-                  {word}
-                </span>
-              ))
-            )}
+            <span className="font-body text-[8px] uppercase tracking-[0.4em]">Explore</span>
+            <ChevronDown size={14} />
           </motion.div>
-        </div>
-
-        {/* ── MATERIAL EXCELLENCE ─────────────────────────── */}
-        <section className="py-24 md:py-40 bg-[#080808] relative overflow-hidden">
-          <div className="mx-auto max-w-7xl px-6">
-
-            {/* Section Header */}
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="flex flex-col md:flex-row md:items-end md:justify-between gap-8 mb-16 md:mb-24"
-            >
-              <div>
-                <span className="font-body text-[10px] uppercase tracking-[0.6em] text-primary mb-4 block font-bold">{materialsSubheadline}</span>
-                <h2 className="font-display text-5xl md:text-7xl font-light italic leading-tight tracking-tighter">
-                  {materialsHeadline.includes('Fabric') ? (
-                    <>The Fabric of <span className="font-bold not-italic">Grandeur.</span></>
-                  ) : materialsHeadline}
-                </h2>
-              </div>
-              <p className="font-body text-sm text-white/40 max-w-sm leading-relaxed md:text-right">
-                {materialsDescription}
-              </p>
-            </motion.div>
-
-            {/* Bento Grid */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
-
-              {/* Large Image Card */}
-              <motion.div
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                className="relative rounded-3xl overflow-hidden aspect-[4/5] bg-white/5 ring-1 ring-white/[0.08] shadow-[0_20px_60px_rgba(0,0,0,0.6)]"
-              >
-                {materialsMainImage ? (
-                  <>
-                    <img src={materialsMainImage} alt="Premium Stage Material" className="w-full h-full object-cover" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
-                    <div className="absolute bottom-8 left-8">
-                      <p className="font-display text-2xl font-bold text-white mb-1">{materialsImageLabel}</p>
-                      <p className="font-body text-xs text-primary uppercase tracking-widest">Global Sourcing</p>
-                    </div>
-                  </>
-                ) : (
-                  <div className="w-full h-full flex items-center justify-center">
-                    <span className="text-white/20 text-xs uppercase tracking-widest text-center px-8">Please Upload Material Showcase Image</span>
-                  </div>
-                )}
-              </motion.div>
-
-              {/* Material Cards 2x2 */}
-              <div className="grid grid-cols-2 gap-5">
-                {displayMaterials.slice(0, 4).map((item: any, i: number) => (
-                  <motion.div
-                    key={i}
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: i * 0.1 }}
-                    className="group p-7 rounded-3xl bg-white/[0.03] border border-white/[0.06] hover:border-primary/30 hover:bg-white/[0.06] transition-all duration-500"
-                  >
-                    <div className="w-10 h-10 rounded-2xl bg-primary/10 flex items-center justify-center text-primary mb-5 group-hover:scale-110 group-hover:bg-primary/20 transition-all">
-                      {typeof item.icon === 'string' ? (
-                        <div dangerouslySetInnerHTML={{ __html: item.icon }} />
-                      ) : item.icon}
-                    </div>
-                    <h3 className="font-display text-base font-bold mb-2">{item.title}</h3>
-                    <p className="font-body text-xs text-white/40 leading-relaxed">{item.desc}</p>
-                  </motion.div>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          <div className="absolute -right-20 top-40 w-96 h-96 bg-primary/5 rounded-full blur-[120px] pointer-events-none" />
         </section>
 
-        {/* ── GALLERY: Bento Grid + Mobile Swipe ──────────── */}
-        <section className="py-24 md:py-40 bg-black relative">
-          <div className="mx-auto max-w-[1600px] px-6">
+        {/* ── MATERIALS: Typographic / Blurred ─────────────── */}
+        <section className="relative py-40 md:py-60 overflow-hidden">
+          {/* Background Blurred Image */}
+          <div className="absolute inset-0 z-0">
+             {materialsMainImage ? (
+                <img src={materialsMainImage} className="w-full h-full object-cover blur-3xl opacity-20 scale-110" alt="Material background" />
+             ) : (
+                <div className="w-full h-full bg-primary/5" />
+             )}
+             <div className="absolute inset-0 bg-black/40" />
+          </div>
 
-            <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 md:mb-24 gap-8">
-              <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
-                <span className="font-body text-[10px] uppercase tracking-[0.5em] text-primary font-black block italic mb-4">Portfolio</span>
-                <h2 className="font-display text-5xl md:text-8xl font-light italic tracking-tighter">
-                  Client <span className="font-bold not-italic">Works.</span>
-                </h2>
-              </motion.div>
-              <p className="font-body text-white/30 text-[10px] max-w-[200px] leading-relaxed font-black uppercase tracking-[0.3em]">
-                Authentic structural designs from our most prestigious celebrations.
-              </p>
+          <div className="relative z-10 mx-auto max-w-7xl px-6">
+             <div className="flex flex-col items-center text-center space-y-12">
+                <motion.span 
+                  initial={{ opacity: 0 }}
+                  whileInView={{ opacity: 1 }}
+                  className="font-body text-[10px] uppercase tracking-[1em] text-primary font-black"
+                >
+                  {materialsSubheadline}
+                </motion.span>
+                
+                <motion.h2 
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  className="font-display text-[clamp(3rem,10vw,8rem)] font-black leading-none tracking-tighter uppercase text-white"
+                >
+                  {materialsHeadline}
+                </motion.h2>
+
+                <motion.p 
+                  initial={{ opacity: 0 }}
+                  whileInView={{ opacity: 1 }}
+                  className="font-body text-sm md:text-lg text-white/50 max-w-2xl leading-relaxed italic"
+                >
+                  {materialsDescription}
+                </motion.p>
+
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-8 w-full pt-20">
+                   {displayMaterials.slice(0, 4).map((item: any, i: number) => (
+                      <div key={i} className="flex flex-col items-center gap-4 group">
+                         <div className="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-black transition-all duration-500">
+                            {typeof item.icon === 'string' ? <div className="w-5 h-5" dangerouslySetInnerHTML={{ __html: item.icon }} /> : item.icon}
+                         </div>
+                         <h4 className="font-display text-lg font-bold text-white italic">{item.title}</h4>
+                      </div>
+                   ))}
+                </div>
+             </div>
+          </div>
+        </section>
+
+        {/* ── GALLERY: Editorial Masonry ──────────────────── */}
+        <section className="py-24 md:py-40 bg-black">
+          <div className="mx-auto max-w-[1600px] px-6">
+            
+            <div className="mb-24 flex flex-col md:flex-row items-baseline justify-between gap-6 border-b border-white/5 pb-10">
+               <h2 className="font-display text-6xl md:text-9xl font-light italic tracking-tighter">
+                 Portfolio <span className="text-primary not-italic font-black">Archive</span>
+               </h2>
+               <p className="font-body text-[10px] uppercase tracking-[0.5em] text-white/30 font-bold max-w-xs text-right">
+                 Curated architectural executions from our premier repertoire.
+               </p>
             </div>
 
             {gallery.length > 0 ? (
-              <>
-                {/* ── Desktop & Mobile: Option B Editorial Masonry ── */}
-                <div className="columns-1 md:columns-2 gap-5 md:gap-8 space-y-5 md:space-y-8">
-                  {gallery.map((item, i) => {
-                    const isPortrait = i % 3 === 0;
-                    
-                    return (
-                      <motion.div
-                        key={i}
-                        initial={{ opacity: 0, y: 40 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.8, delay: (i % 3) * 0.15 }}
-                        className="group break-inside-avoid flex flex-col gap-4"
-                      >
-                        <div className={`relative w-full overflow-hidden rounded-3xl bg-black ring-1 ring-white/[0.12] shadow-[0_20px_60px_rgba(0,0,0,0.8)] transition-all duration-700 ease-out cursor-pointer group-hover:ring-white/[0.22] group-hover:-translate-y-1 ${isPortrait ? 'aspect-[3/4]' : 'aspect-[4/3] md:aspect-video'}`}>
-                          <img
-                            src={item.url}
-                            alt={item.title}
-                            className="w-full h-full object-cover transition-transform duration-1000 scale-[1.01] group-hover:scale-105"
-                          />
-                          <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
-                          <div className="absolute top-6 right-6 w-10 h-10 bg-black/40 backdrop-blur-md rounded-full flex items-center justify-center text-white opacity-0 group-hover:opacity-100 scale-75 group-hover:scale-100 transition-all duration-500 border border-white/10">
-                            <ArrowUpRight size={16} />
-                          </div>
+              <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-2 gap-x-6 md:gap-x-12 gap-y-16 md:gap-y-32">
+                {gallery.map((item, i) => {
+                  const isPortrait = i % 2 === 0;
+                  return (
+                    <motion.div
+                      key={i}
+                      initial={{ opacity: 0, y: 50 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: (i % 2) * 0.2 }}
+                      className={`group flex flex-col gap-6 md:gap-10 ${isPortrait ? 'lg:mt-40' : ''}`}
+                    >
+                      <div className={`relative overflow-hidden rounded-sm bg-neutral-900 transition-all duration-700 shadow-2xl ${isPortrait ? 'aspect-[3/4]' : 'aspect-square md:aspect-[4/5]'}`}>
+                        <img
+                          src={item.url}
+                          alt={item.title}
+                          className="w-full h-full object-cover grayscale transition-all duration-1000 group-hover:grayscale-0 group-hover:scale-105"
+                        />
+                        <div className="absolute inset-0 bg-black/20 group-hover:opacity-0 transition-opacity duration-700" />
+                      </div>
+                      
+                      <div className="space-y-3 px-1">
+                        <div className="flex items-center gap-4">
+                           <span className="text-primary font-body text-[10px] uppercase tracking-[0.4em] font-black italic">Collection</span>
+                           <div className="h-px flex-1 bg-white/10" />
                         </div>
-                        
-                        <div className="px-2 flex flex-col gap-2 mb-2">
-                           <div className="flex items-center gap-3">
-                             <div className="h-px w-6 bg-primary/40" />
-                             <p className="font-body text-[9px] text-primary uppercase tracking-[0.4em] font-bold italic">Featured Architecture</p>
-                           </div>
-                           <h3 className="font-display font-bold italic tracking-tight text-white text-2xl md:text-3xl leading-tight">
-                             {item.title}
-                           </h3>
-                        </div>
-                      </motion.div>
-                    );
-                  })}
-                </div>
-              </>
+                        <h3 className="font-display text-3xl md:text-5xl font-black italic tracking-tighter text-white leading-tight uppercase">
+                          {item.title}
+                        </h3>
+                      </div>
+                    </motion.div>
+                  );
+                })}
+              </div>
             ) : (
-              <div className="py-40 text-center border-2 border-dashed border-white/5 rounded-3xl bg-white/[0.02]">
-                <p className="font-body text-[10px] uppercase tracking-[0.8em] text-primary font-black italic mb-4">Architecture Gallery Pending</p>
-                <p className="font-body text-xs text-white/30 max-w-xs mx-auto leading-relaxed">
-                  Please upload your stage design works from the Admin Panel.
-                </p>
+              <div className="py-40 text-center text-white/20 uppercase tracking-[1em] font-body text-[10px]">
+                Archive Empty
               </div>
             )}
           </div>
         </section>
 
-        {/* ── FINAL CTA ───────────────────────────────────── */}
-        <section className="py-32 md:py-48 bg-[#1A0406] relative overflow-hidden text-center">
-          <div className="absolute inset-0 bg-radial-gold opacity-5" />
-          <div className="relative z-10 mx-auto max-w-4xl px-6">
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="space-y-8"
-            >
-              <p className="font-body text-[10px] uppercase tracking-[0.5em] text-primary font-black">Elevate Your Occasion</p>
-              <h2 className="font-display text-5xl md:text-8xl font-light italic text-white leading-[0.9] tracking-tighter">
-                Ready to Decorate <br />
-                <span className="font-bold not-italic text-primary">Your Stage?</span>
+        {/* ── CTA: Minimalist ─────────────────────────────── */}
+        <section className="py-40 md:py-60 bg-black border-t border-white/5">
+           <div className="mx-auto max-w-7xl px-6 text-center space-y-12">
+              <h2 className="font-display text-4xl md:text-7xl italic text-white tracking-tighter leading-tight">
+                Design your <span className="font-black not-italic text-primary">Masterpiece</span> <br /> 
+                with our structural team.
               </h2>
-              <p className="font-body text-white/40 text-sm md:text-lg max-w-2xl mx-auto leading-relaxed italic">
-                Partner with Kerala's leading artisans and planners to create a sensory experience that defines luxury and professional excellence.
-              </p>
-              <div className="pt-8 flex flex-col md:flex-row items-center justify-center gap-6">
-                <Link
-                  to="/contact"
-                  className="bg-white text-[#1A0406] hover:bg-primary hover:text-black transition-all px-12 py-6 rounded-sm font-body text-xs uppercase tracking-widest font-bold shadow-2xl"
-                >
-                  Consult Our Team
-                </Link>
-                <Link
-                  to="/about"
-                  className="border border-white/20 text-white hover:bg-white hover:text-[#1A0406] transition-all px-12 py-6 rounded-sm font-body text-xs uppercase tracking-widest font-bold"
-                >
-                  Learn the Process
-                </Link>
+              <div className="flex flex-col md:flex-row items-center justify-center gap-8">
+                 <Link to="/contact" className="font-body text-[10px] uppercase tracking-[0.5em] font-black text-white hover:text-primary transition-colors">
+                    Get Consultation —
+                 </Link>
+                 <Link to="/book" className="bg-primary text-black px-12 py-5 font-body text-[10px] uppercase tracking-[0.5em] font-black hover:bg-white transition-all">
+                    Secure Dates
+                 </Link>
               </div>
-            </motion.div>
-          </div>
-          <div className="absolute left-[15%] top-0 w-px h-full bg-white/[0.03] pointer-events-none" />
-          <div className="absolute right-[15%] top-0 w-px h-full bg-white/[0.03] pointer-events-none" />
+           </div>
         </section>
 
       </div>
