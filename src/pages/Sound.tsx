@@ -1,8 +1,24 @@
 import { motion } from "framer-motion";
 import MainLayout from "@/layouts/MainLayout";
-import { Mic2, Radio, Music, Waves, Sliders, Volume2, Activity, Headphones } from "lucide-react";
+import { Mic2, Radio, Music, Waves, Sliders, Volume2, Activity, Headphones, Loader2 } from "lucide-react";
+import { useContent } from "@/hooks/useContent";
 
 const Sound = () => {
+  const { loading, getContentValue } = useContent();
+
+  const headline = getContentValue('sound_headline', 'Elite Sound');
+  const description = getContentValue('sound_description', 'Acoustic Excellence');
+
+  if (loading) {
+    return (
+      <MainLayout>
+        <div className="bg-[#1A0406] text-white min-h-screen flex items-center justify-center">
+          <Loader2 className="w-8 h-8 animate-spin text-[#D4af37]" />
+        </div>
+      </MainLayout>
+    );
+  }
+
   return (
     <MainLayout>
       <div className="bg-[#1A0406] text-white min-h-screen pt-20 overflow-hidden">
@@ -29,9 +45,11 @@ const Sound = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1 }}
             >
-              <p className="font-body text-xs uppercase tracking-[0.5em] text-[#D4af37] mb-6">Acoustic Excellence</p>
+              <p className="font-body text-xs uppercase tracking-[0.5em] text-[#D4af37] mb-6">{description}</p>
               <h1 className="font-display text-5xl md:text-8xl font-light italic leading-tight">
-                Elite <span className="text-[#D4af37] font-bold not-italic">Sound</span>
+                {headline.includes('Sound') ? (
+                  <>Elite <span className="text-[#D4af37] font-bold not-italic">Sound</span></>
+                ) : headline}
               </h1>
             </motion.div>
           </div>

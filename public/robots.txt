@@ -1,4 +1,10 @@
 User-agent: *
 Allow: /
 
+# Sitemap location
 Sitemap: https://www.mirasco.in/sitemap.xml
+
+# Exclude sensitive areas
+Disallow: /api/
+Disallow: /admin/
+Disallow: /private/

@@ -5,6 +5,7 @@ import cors from 'cors';
 import helmet from 'helmet';
 import axios from 'axios';
 import rateLimit from 'express-rate-limit';
+import compression from 'compression';
 
 dotenv.config();
 
@@ -29,6 +30,8 @@ app.use(helmet({
   contentSecurityPolicy: false, // Disable CSP for now as it can be too strict for cross-domain auth
   crossOriginResourcePolicy: { policy: "cross-origin" }
 })); // Sets security headers
+
+app.use(compression()); // Compress responses
 
 // Rate Limiting (Prevents Brute-Force trials on login)
 const loginLimiter = rateLimit({
@@ -112,6 +115,7 @@ import serviceRoutes from './routes/service.routes.js';
 import testimonialRoutes from './routes/testimonial.routes.js';
 import siteContentRoutes from './routes/siteContent.routes.js';
 import reelRoutes from './routes/reel.routes.js';
+import errorHandler from './middleware/errorMiddleware.js';
 
 app.use('/api/auth', authRoutes);
 app.use('/api/events', eventRoutes);
@@ -124,13 +128,7 @@ app.use('/api/content', siteContentRoutes);
 app.use('/api/reels', reelRoutes);
 
 // Global Error Handler
-app.use((err, req, res, next) => {
-  console.error("GLOBAL ERROR CATCH:", err);
-  res.status(500).json({
-    message: err.message || "An unexpected error occurred",
-    error: err
-  });
-});
+app.use(errorHandler);
 
 app.listen(PORT, '0.0.0.0', () => {
   console.log(`🚀 Server running on port ${PORT}`);
