@@ -1,5 +1,4 @@
-import { motion, useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
+import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import MainLayout from "@/layouts/MainLayout";
 import { ArrowUpRight, Loader2, ChevronDown } from "lucide-react";
@@ -8,10 +7,6 @@ import { stageMaterials } from "@/data/stageMaterials";
 
 const Stages = () => {
   const { content, loading, getContentValue } = useContent();
-  const targetRef = useRef<HTMLDivElement | null>(null);
-  const { scrollYProgress } = useScroll({
-    target: targetRef,
-  });
 
   const headline = getContentValue('stages_headline', 'Cinematic Stages');
   const description = getContentValue('stages_description', 'Architectural Grandeur');
@@ -33,8 +28,6 @@ const Stages = () => {
         : galleryItem.value;
     } catch { gallery = []; }
   }
-
-  const x = useTransform(scrollYProgress, [0, 1], ["0%", `-${(galleryItem && gallery.length > 1) ? (gallery.length - 1) * 100 : 0}%`]);
 
   // Parse materials
   const materialsItem = content.find(i => i.key === 'stages_materials');
@@ -120,7 +113,7 @@ const Stages = () => {
             <motion.div
               animate={{ y: [0, 8, 0] }}
               transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute bottom-[-10vh] left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-white/20"
+              className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-white/20"
             >
               <ChevronDown size={18} />
               <span className="font-body text-[8px] uppercase tracking-[0.4em]">Scroll</span>
@@ -162,7 +155,7 @@ const Stages = () => {
               <div>
                 <span className="font-body text-[10px] uppercase tracking-[0.6em] text-primary mb-4 block font-bold">{materialsSubheadline}</span>
                 <h2 className="font-display text-5xl md:text-7xl font-light italic leading-tight tracking-tighter">
-                  {materialsHeadline.includes('Fabric') ? (
+                   {materialsHeadline.includes('Fabric') ? (
                     <>The Fabric of <span className="font-bold not-italic">Grandeur.</span></>
                   ) : materialsHeadline}
                 </h2>
@@ -243,38 +236,72 @@ const Stages = () => {
 
             {gallery.length > 0 ? (
               <>
-                {/* ── Desktop & Mobile: Scroll-Triggered Horizontal Gallery ── */}
-                <div ref={targetRef} className="relative h-[300vh]">
-                  <div className="sticky top-0 h-screen flex items-center overflow-hidden">
-                    <motion.div
-                      style={{ x }}
-                      className="flex gap-10 px-10"
-                    >
-                      {gallery.map((item, i) => (
-                        <div
-                          key={i}
-                          className="relative w-[85vw] md:w-[60vw] aspect-[16/9] md:aspect-[21/9] flex-shrink-0 overflow-hidden rounded-[2.5rem] bg-neutral-900 ring-1 ring-white/[0.1] shadow-[0_40px_100px_rgba(0,0,0,0.8)]"
-                        >
-                          <img 
-                            src={item.url} 
-                            alt={item.title} 
-                            className="w-full h-full object-cover" 
-                          />
-                          <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent" />
-                          <div className="absolute bottom-0 left-0 p-10 md:p-20 w-full">
-                            <p className="font-body text-[10px] md:text-xs text-primary mb-2 md:mb-4 uppercase tracking-[0.5em] font-black italic">Collection Item No. {i + 1}</p>
-                            <h3 className="font-display text-4xl md:text-8xl font-black italic tracking-tighter text-white uppercase leading-none">{item.title}</h3>
-                          </div>
+                {/* ── Desktop: Asymmetric Bento ── */}
+                <div className="hidden md:grid grid-cols-3 auto-rows-[320px] gap-5">
+                  {gallery.map((item, i) => {
+                    // Every 3rd card (0, 3, 6…) spans 2 rows = featured
+                    const isFeatured = i % 3 === 0;
+                    return (
+                      <motion.div
+                        key={i}
+                        initial={{ opacity: 0, y: 40 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 0.8, delay: (i % 3) * 0.15 }}
+                        className={`group relative overflow-hidden rounded-3xl bg-black
+                          ring-1 ring-white/[0.1]
+                          shadow-[0_20px_60px_rgba(0,0,0,0.8)]
+                          hover:ring-white/[0.22]
+                          hover:shadow-[0_30px_80px_rgba(0,0,0,0.95)]
+                          hover:-translate-y-2
+                          transition-all duration-700 ease-out cursor-pointer
+                          ${isFeatured ? 'row-span-2' : ''}
+                        `}
+                      >
+                        <img
+                          src={item.url}
+                          alt={item.title}
+                          className="w-full h-full object-cover transition-transform duration-1000 scale-[1.01] group-hover:scale-110"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/10 to-transparent" />
+                        <div className="absolute bottom-0 left-0 p-8 w-full translate-y-3 group-hover:translate-y-0 transition-all duration-700">
+                          <p className="font-body text-[10px] text-primary mb-1 uppercase tracking-[0.4em] font-black opacity-0 group-hover:opacity-100 transition-all delay-75 italic">Featured Architecture</p>
+                          <h3 className={`font-display font-bold italic tracking-tight text-white ${isFeatured ? 'text-4xl' : 'text-2xl'}`}>
+                            {item.title}
+                          </h3>
                         </div>
-                      ))}
+                        <div className="absolute top-7 right-7 w-10 h-10 bg-white/10 backdrop-blur-md rounded-full flex items-center justify-center text-white opacity-0 group-hover:opacity-100 scale-75 group-hover:scale-100 transition-all duration-500">
+                          <ArrowUpRight size={16} />
+                        </div>
+                      </motion.div>
+                    );
+                  })}
+                </div>
+
+                {/* ── Mobile: Horizontal Swipe ── */}
+                <div className="md:hidden flex gap-5 overflow-x-auto pb-6 snap-x snap-mandatory -mx-6 px-6 no-scrollbar">
+                  {gallery.map((item, i) => (
+                    <motion.div
+                      key={i}
+                      initial={{ opacity: 0 }}
+                      whileInView={{ opacity: 1 }}
+                      viewport={{ once: true }}
+                      className="group flex-none w-[78vw] snap-start"
+                    >
+                      <div className="relative aspect-[4/5] rounded-3xl overflow-hidden ring-1 ring-white/[0.12] shadow-[0_20px_60px_rgba(0,0,0,0.8)] bg-black">
+                        <img src={item.url} alt={item.title} className="w-full h-full object-cover" />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/10 to-transparent" />
+                        <div className="absolute bottom-0 left-0 p-6 w-full">
+                          <p className="font-body text-[9px] text-primary mb-1 uppercase tracking-[0.4em] font-black italic">Featured Architecture</p>
+                          <h3 className="font-display text-2xl font-bold italic tracking-tight text-white">{item.title}</h3>
+                        </div>
+                      </div>
                     </motion.div>
-                  </div>
+                  ))}
                 </div>
-                
-                {/* Visual Hint */}
-                <div className="text-center py-10 opacity-20 animate-pulse">
-                   <p className="font-body text-[10px] uppercase tracking-[0.6em]">Scroll Down to Navigate Portfolio ↓</p>
-                </div>
+
+                {/* Mobile scroll hint */}
+                <p className="md:hidden text-center font-body text-[9px] uppercase tracking-[0.4em] text-white/20 mt-4">Swipe to explore →</p>
               </>
             ) : (
               <div className="py-40 text-center border-2 border-dashed border-white/5 rounded-3xl bg-white/[0.02]">
