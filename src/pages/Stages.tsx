@@ -212,12 +212,15 @@ const Stages = () => {
                     transition={{ duration: 0.8, delay: (i % 3) * 0.2 }}
                     className="group flex flex-col gap-6 md:block"
                   >
-                    <div className="relative aspect-[4/5] overflow-hidden rounded-3xl bg-white/5 md:aspect-[4/5] ring-1 ring-white/10 ring-inset">
+                    <div className="relative aspect-[4/5] overflow-hidden rounded-3xl bg-white/5 md:aspect-[4/5]">
                       <img 
                         src={item.url} 
                         alt={item.title} 
                         className="w-full h-full object-cover transition-all duration-1000 scale-[1.01] group-hover:scale-110" 
                       />
+                      
+                      {/* Fading Gradient Border Overlay */}
+                      <div className="absolute inset-0 rounded-3xl border border-white/20 [mask-image:linear-gradient(to_bottom,black_60%,transparent_100%)] pointer-events-none" />
                       
                       {/* Bottom Gradient for cinematic blend */}
                       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-60 pointer-events-none" />
