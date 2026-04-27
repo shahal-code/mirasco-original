@@ -3,7 +3,7 @@ import AdminLayout from '@/layouts/AdminLayout';
 import { useContent } from '@/hooks/useContent';
 import { Save, Upload, Trash2, Plus, Zap, Sun, Sparkles, Settings, Loader2, Palette, Layers, Box, Maximize2 } from 'lucide-react';
 import axios from 'axios';
-import { toast } from 'react-hot-toast';
+import { toast } from 'sonner';
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
 
