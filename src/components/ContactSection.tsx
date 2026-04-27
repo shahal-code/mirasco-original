@@ -27,8 +27,8 @@ const ContactSection = ({ onBookClick }: ContactSectionProps) => {
     {
       icon: Mail,
       title: "Email Inquiries",
-      value: "info@mirascoevents.com",
-      action: () => window.location.href = "mailto:info@mirascoevents.com",
+      value: "eventsmirasco@gmail.com",
+      action: () => window.location.href = "mailto:eventsmirasco@gmail.com",
       color: "hover:text-primary",
       tag: "Professional"
     },
