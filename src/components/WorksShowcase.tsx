@@ -70,43 +70,27 @@ const WorksShowcase = () => {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ delay: i * 0.1 }}
               onClick={() => setSelected(i)}
-              className="group flex flex-col gap-6 md:block cursor-pointer"
+              className="group relative cursor-pointer overflow-hidden rounded-2xl border border-white/5 aspect-[4/5]"
             >
-              <div className="relative aspect-[4/5] overflow-hidden rounded-3xl bg-black transition-all duration-700 ease-out ring-1 ring-white/[0.12] shadow-[0_0_0_1px_rgba(255,255,255,0.04),0_25px_60px_rgba(0,0,0,0.85)] group-hover:ring-white/[0.22] group-hover:shadow-[0_0_0_1px_rgba(255,255,255,0.08),0_40px_90px_rgba(0,0,0,0.95)] group-hover:-translate-y-2 md:aspect-[4/5]">
-                {work.isVideo ? (
-                  <video
-                    src={work.src}
-                    autoPlay
-                    muted
-                    loop
-                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
-                  />
-                ) : (
-                  <img
-                    src={work.src}
-                    alt={work.title}
-                    className="h-full w-full object-cover transition-all duration-1000 group-hover:scale-110"
-                  />
-                )}
-                {/* Bottom Gradient for cinematic blend */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/10 to-transparent pointer-events-none" />
-                
-                <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent opacity-70 group-hover:opacity-90 transition-opacity duration-700 hidden md:block" />
-                <div className="absolute bottom-0 left-0 right-0 p-10 translate-y-4 transition-transform duration-500 group-hover:translate-y-0 hidden md:block">
-                  <p className="text-[10px] uppercase tracking-[0.3em] text-primary font-black mb-2">{work.category}</p>
-                  <h3 className="font-display text-2xl font-bold text-white italic">{work.title}</h3>
-                </div>
-              </div>
-
-              {/* Mobile Visible Content */}
-              <div className="md:hidden space-y-3 pt-2">
-                <div className="flex items-center gap-3">
-                  <div className="h-px w-8 bg-primary/40" />
-                  <p className="font-body text-[10px] text-primary uppercase tracking-[0.4em] font-bold italic">{work.category}</p>
-                </div>
-                <h3 className="font-display text-4xl font-bold italic tracking-tight text-white leading-tight">
-                  {work.title}
-                </h3>
+              {work.isVideo ? (
+                <video
+                  src={work.src}
+                  autoPlay
+                  muted
+                  loop
+                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+                />
+              ) : (
+                <img
+                  src={work.src}
+                  alt={work.title}
+                  className="h-full w-full object-cover transition-all duration-1000 group-hover:scale-110"
+                />
+              )}
+              <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent opacity-80" />
+              <div className="absolute bottom-0 left-0 right-0 p-10 translate-y-4 transition-transform duration-500 group-hover:translate-y-0">
+                <p className="text-[10px] uppercase tracking-[0.3em] text-primary font-black mb-2">{work.category}</p>
+                <h3 className="font-display text-2xl font-bold text-white italic">{work.title}</h3>
               </div>
             </motion.div>
           ))}
