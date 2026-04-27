@@ -50,8 +50,8 @@ const AboutSection = () => {
       <div className="mx-auto max-w-7xl px-6 pt-16 md:pt-32">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-start">
           
-          {/* Left: Cinematic Image with Floating Tag */}
-          <div className="lg:col-span-5 order-2 lg:order-1">
+          {/* Left: Cinematic Image with Floating Tag (Displays First) */}
+          <div className="lg:col-span-5 order-1">
             <div className="relative group">
               <div className="relative w-full h-[55vh] md:h-[65vh] overflow-hidden rounded-[2.5rem] bg-neutral-900 shadow-2xl">
                 <motion.div
@@ -81,8 +81,8 @@ const AboutSection = () => {
             </div>
           </div>
 
-          {/* Right: Headline & Narrative */}
-          <div className="lg:col-span-7 order-1 lg:order-2 space-y-10 md:space-y-12">
+          {/* Right: Headline & Narrative (Displays Second) */}
+          <div className="lg:col-span-7 order-2 space-y-10 md:space-y-12">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
