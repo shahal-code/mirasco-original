@@ -5,10 +5,9 @@ import StatsSection from "../components/StatsSection";
 const About = () => {
   return (
     <MainLayout>
-      <div className="pt-20 min-h-screen bg-background text-foreground px-6 py-20">
+      <div className="min-h-screen bg-background">
         <AboutSection />
         <StatsSection />
-        {/* Additional full-page about content can go here */}
       </div>
     </MainLayout>
   );
