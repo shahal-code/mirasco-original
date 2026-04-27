@@ -1,11 +1,13 @@
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { Star, Target, Sparkles, Award, ArrowRight, Music, Zap, Layers, Wind, ChevronRight } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
+import { useState } from "react";
 import { useContent } from "../hooks/useContent";
 
 const AboutSection = () => {
   const { getContentValue } = useContent();
   const navigate = useNavigate();
+  const [hoveredIndex, setHoveredIndex] = useState(0);
 
   const headline = getContentValue('about_headline', 'Directing the Soul of Kerala\'s Events');
   const description = getContentValue('about_description', 'We don\'t just serve food; we choreograph a performance of heritage and modern luxury. From our base in Kozichena, Malappuram, to the grandest stages of the world, we redefine the cinematic event.');
@@ -16,34 +18,30 @@ const AboutSection = () => {
     {
       title: "WE DECORATE STAGES",
       description: "Architectural grandeur that frames your story.",
-      icon: <Layers size={28} />,
-      color: "from-primary/40 to-primary",
+      icon: <Layers size={24} />,
       link: "/stages",
-      className: "md:col-span-2 md:row-span-2"
+      image: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&q=80"
     },
     {
       title: "WE DESIGN LIGHTS",
       description: "Atmospheric illumination that directs the mood.",
       icon: <Zap size={24} />,
-      color: "from-primary/20 to-primary/60",
       link: "/lights",
-      className: "md:col-span-1 md:row-span-1"
+      image: "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&q=80"
     },
     {
       title: "WE ORCHESTRATE SOUND",
       description: "Immersive acoustics that resonate with emotion.",
       icon: <Music size={24} />,
-      color: "from-white/5 to-white/20",
       link: "/sound",
-      className: "md:col-span-1 md:row-span-1"
+      image: "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&q=80"
     },
     {
       title: "WE ENGINEER FX",
       description: "Special effects that bring the magic to life.",
       icon: <Wind size={24} />,
-      color: "from-primary/10 to-primary/30",
       link: "/contact",
-      className: "md:col-span-2 md:row-span-1"
+      image: "https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&q=80"
     }
   ];
 
@@ -70,9 +68,7 @@ const AboutSection = () => {
                 <Sparkles className="text-white/10" size={80} strokeWidth={0.5} />
               </div>
             )}
-            {/* Cinematic Overlays */}
             <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-[#0D0D0D]" />
-            <div className="absolute inset-0 bg-gradient-to-r from-black/40 via-transparent to-black/40" />
           </motion.div>
 
           <div className="absolute inset-0 flex flex-col items-center justify-end pb-12 md:pb-20 px-6 text-center z-20">
@@ -126,49 +122,58 @@ const AboutSection = () => {
             </Link>
           </div>
 
-          {/* Minimalist Directorial List Grid */}
-          <div className="lg:col-span-7">
-            <div className="flex flex-col gap-3 mb-12">
+          {/* ── OPTION 1: CINEMATIC SLATE ───────────────────────── */}
+          <div className="lg:col-span-7 flex flex-col gap-12">
+            <div className="flex flex-col gap-3">
               <p className="font-body text-[10px] uppercase tracking-[0.6em] text-primary/60 font-bold">Production Suite</p>
-              <h3 className="font-display text-3xl md:text-5xl font-bold text-white italic tracking-tighter">WHAT WE DO.</h3>
+              <h3 className="font-display text-3xl md:text-5xl font-bold text-white italic tracking-tighter uppercase">What we do.</h3>
             </div>
 
-            <div className="flex flex-col">
-              {services.map((service, i) => (
-                <motion.div
-                  key={service.title}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.1 }}
-                  onClick={() => navigate(service.link)}
-                  className="group relative py-10 md:py-14 border-t border-white/5 last:border-b flex items-start justify-between cursor-pointer transition-all duration-500 hover:px-4"
-                >
-                  {/* Hover Background Reveal */}
-                  <div className="absolute inset-0 bg-primary/[0.02] scale-y-0 group-hover:scale-y-100 transition-transform duration-500 origin-bottom" />
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-12 items-center">
+              {/* Left Column: Dynamic Hallmarks Image */}
+              <div className="md:col-span-6 hidden md:block relative aspect-[3/4] overflow-hidden rounded-[2rem] border border-white/5 shadow-2xl">
+                <AnimatePresence mode="wait">
+                  <motion.img
+                    key={hoveredIndex}
+                    initial={{ opacity: 0, scale: 1.1 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.95 }}
+                    transition={{ duration: 0.8, ease: "easeOut" }}
+                    src={services[hoveredIndex].image}
+                    alt={services[hoveredIndex].title}
+                    className="absolute inset-0 w-full h-full object-cover"
+                  />
+                </AnimatePresence>
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+              </div>
 
-                  <div className="relative z-10 flex gap-8 md:gap-16">
-                    <span className="font-display text-xl md:text-2xl text-primary/30 group-hover:text-primary transition-colors duration-500 mt-1">
-                      0{i + 1}
-                    </span>
-                    
-                    <div className="flex flex-col gap-3">
-                      <h4 className="font-display text-2xl md:text-5xl font-light italic text-white group-hover:text-primary transition-all duration-500 tracking-tighter leading-none">
-                        {service.title}
-                      </h4>
-                      <p className="font-body text-[10px] md:text-xs text-white/30 uppercase tracking-[0.3em] font-medium transition-colors duration-500 group-hover:text-white/60">
-                        {service.description}
-                      </p>
+              {/* Right Column: Interaction List */}
+              <div className="md:col-span-6 flex flex-col">
+                {services.map((service, i) => (
+                  <motion.div
+                    key={service.title}
+                    onMouseEnter={() => setHoveredIndex(i)}
+                    onClick={() => navigate(service.link)}
+                    className="group py-6 md:py-8 border-b border-white/5 last:border-none cursor-pointer"
+                  >
+                    <div className="flex items-start gap-4">
+                      <span className={`font-display text-xs transition-colors duration-500 ${hoveredIndex === i ? 'text-primary' : 'text-white/20'}`}>
+                        0{i + 1}
+                      </span>
+                      <div className="flex flex-col gap-2">
+                        <h4 className={`font-display text-xl md:text-2xl font-light italic transition-all duration-500 tracking-tighter ${hoveredIndex === i ? 'text-primary' : 'text-white/60 group-hover:text-white'}`}>
+                          {service.title}
+                        </h4>
+                        <div className={`overflow-hidden transition-all duration-500 ${hoveredIndex === i ? 'max-h-20 opacity-100' : 'max-h-0 opacity-0'}`}>
+                          <p className="font-body text-[10px] text-white/40 uppercase tracking-[0.2em] leading-relaxed pt-2">
+                            {service.description}
+                          </p>
+                        </div>
+                      </div>
                     </div>
-                  </div>
-
-                  <div className="relative z-10 hidden md:flex items-center gap-4 opacity-0 group-hover:opacity-100 transition-all duration-500 -translate-x-4 group-hover:translate-x-0">
-                    <span className="font-body text-[9px] uppercase tracking-[0.4em] text-primary font-black">Explore</span>
-                    <div className="w-8 h-px bg-primary" />
-                    <ChevronRight size={18} className="text-primary" />
-                  </div>
-                </motion.div>
-              ))}
+                  </motion.div>
+                ))}
+              </div>
             </div>
           </div>
         </div>
