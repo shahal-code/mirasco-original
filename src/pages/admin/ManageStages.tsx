@@ -16,6 +16,14 @@ export default function ManageStages() {
   // Gallery Section
   const [gallery, setGallery] = useState<{ url: string; title: string }[]>([]);
   
+  // Materials Section
+  const [materials, setMaterials] = useState<{ title: string; desc: string; icon: string }[]>([]);
+  const [materialsHeadline, setMaterialsHeadline] = useState('');
+  const [materialsSubheadline, setMaterialsSubheadline] = useState('');
+  const [materialsDescription, setMaterialsDescription] = useState('');
+  const [materialsMainImage, setMaterialsMainImage] = useState('');
+  const [materialsImageLabel, setMaterialsImageLabel] = useState('');
+  
   const [uploading, setUploading] = useState(false);
 
   useEffect(() => {
@@ -36,6 +44,18 @@ export default function ManageStages() {
             setGallery([]);
           }
         }
+        if (item.key === 'stages_materials') {
+          try {
+            setMaterials(JSON.parse(item.value));
+          } catch {
+            setMaterials([]);
+          }
+        }
+        if (item.key === 'stages_materials_headline') setMaterialsHeadline(item.value);
+        if (item.key === 'stages_materials_subheadline') setMaterialsSubheadline(item.value);
+        if (item.key === 'stages_materials_description') setMaterialsDescription(item.value);
+        if (item.key === 'stages_materials_main_image') setMaterialsMainImage(item.value);
+        if (item.key === 'stages_materials_image_label') setMaterialsImageLabel(item.value);
       });
     } catch (err) {
       toast.error('Failed to load content');
@@ -51,7 +71,13 @@ export default function ManageStages() {
         { key: 'stages_headline', value: headline },
         { key: 'stages_description', value: description },
         { key: 'stages_hero_image', value: heroImage },
-        { key: 'stages_gallery', value: JSON.stringify(gallery) }
+        { key: 'stages_gallery', value: JSON.stringify(gallery) },
+        { key: 'stages_materials', value: JSON.stringify(materials) },
+        { key: 'stages_materials_headline', value: materialsHeadline },
+        { key: 'stages_materials_subheadline', value: materialsSubheadline },
+        { key: 'stages_materials_description', value: materialsDescription },
+        { key: 'stages_materials_main_image', value: materialsMainImage },
+        { key: 'stages_materials_image_label', value: materialsImageLabel }
       ];
 
       for (const update of updates) {
@@ -177,6 +203,150 @@ export default function ManageStages() {
                 </div>
               )}
             </div>
+          </div>
+        </div>
+
+        {/* MATERIALS SECTION */}
+        <div className="bg-white dark:bg-white/5 backdrop-blur-xl border border-black/10 dark:border-white/10 rounded-[2rem] p-10">
+          <div className="flex items-center justify-between mb-8">
+            <div className="flex items-center space-x-4">
+              <div className="p-3 bg-primary/10 rounded-xl text-primary"><Plus size={24} /></div>
+              <h3 className="font-display text-2xl font-bold text-black dark:text-white">Material Excellence Section</h3>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 mb-10 border-b border-white/5 pb-10">
+            <div className="space-y-6">
+              <div className="space-y-3">
+                <label className="text-[10px] uppercase tracking-widest text-primary font-bold">Section Subheadline</label>
+                <input 
+                  type="text" 
+                  value={materialsSubheadline} 
+                  onChange={(e) => setMaterialsSubheadline(e.target.value)} 
+                  className="w-full bg-black/40 border border-white/10 rounded-xl p-4 text-white outline-none"
+                  placeholder="Material Excellence"
+                />
+              </div>
+              <div className="space-y-3">
+                <label className="text-[10px] uppercase tracking-widest text-primary font-bold">Section Headline</label>
+                <input 
+                  type="text" 
+                  value={materialsHeadline} 
+                  onChange={(e) => setMaterialsHeadline(e.target.value)} 
+                  className="w-full bg-black/40 border border-white/10 rounded-xl p-4 text-white font-display text-2xl italic outline-none"
+                  placeholder="The Fabric of Grandeur"
+                />
+              </div>
+              <div className="space-y-3">
+                <label className="text-[10px] uppercase tracking-widest text-primary font-bold">Section Description</label>
+                <textarea 
+                  value={materialsDescription} 
+                  onChange={(e) => setMaterialsDescription(e.target.value)} 
+                  className="w-full bg-black/40 border border-white/10 rounded-xl p-4 text-white text-sm outline-none h-32"
+                />
+              </div>
+            </div>
+
+            <div className="space-y-6">
+              <div className="space-y-3">
+                <label className="text-[10px] uppercase tracking-widest text-primary font-bold">Featured Showcase Image</label>
+                <div 
+                  onClick={async () => {
+                    const input = document.createElement('input');
+                    input.type = 'file';
+                    input.onchange = async (e: any) => {
+                      const file = e.target.files[0];
+                      if (!file) return;
+                      const formData = new FormData();
+                      formData.append('file', file);
+                      try {
+                        const res = await api.post('/media/upload', formData);
+                        setMaterialsMainImage(res.data.url);
+                        toast.success('Showcase image updated!');
+                      } catch {
+                        toast.error('Upload failed');
+                      }
+                    };
+                    input.click();
+                  }}
+                  className="border-2 border-dashed border-white/10 rounded-2xl p-4 cursor-pointer hover:border-primary transition-all aspect-video relative overflow-hidden"
+                >
+                  {materialsMainImage ? (
+                    <img src={materialsMainImage} className="w-full h-full object-cover rounded-xl" />
+                  ) : (
+                    <div className="flex flex-col items-center justify-center h-full">
+                      <UploadCloud size={32} className="text-white/20 mb-2" />
+                      <p className="text-white/20 text-[8px] uppercase">Upload Showcase Image</p>
+                    </div>
+                  )}
+                </div>
+              </div>
+              <div className="space-y-3">
+                <label className="text-[10px] uppercase tracking-widest text-primary font-bold">Image Label / Signature</label>
+                <input 
+                  type="text" 
+                  value={materialsImageLabel} 
+                  onChange={(e) => setMaterialsImageLabel(e.target.value)} 
+                  className="w-full bg-black/40 border border-white/10 rounded-xl p-4 text-white text-xs outline-none"
+                  placeholder="Bespoke Drape Artistry"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div className="flex items-center justify-between mb-6">
+            <h4 className="text-[10px] uppercase tracking-widest text-primary font-bold">Individual Material Cards</h4>
+            <button 
+              onClick={() => setMaterials([...materials, { title: 'New Material', desc: 'Description...', icon: 'layers' }])}
+              className="px-4 py-2 bg-primary/10 text-primary rounded-xl hover:bg-primary hover:text-black transition-all text-[10px] uppercase font-bold"
+            >
+              Add Card
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {materials.map((item, index) => (
+              <div key={index} className="p-6 bg-black/20 rounded-2xl border border-white/5 space-y-4">
+                <div className="flex justify-between items-start">
+                  <input
+                    type="text"
+                    value={item.title}
+                    onChange={(e) => {
+                      const newM = [...materials];
+                      newM[index].title = e.target.value;
+                      setMaterials(newM);
+                    }}
+                    className="bg-transparent border-b border-white/10 text-lg font-bold outline-none text-primary"
+                  />
+                  <button onClick={() => setMaterials(materials.filter((_, i) => i !== index))} className="text-red-500 hover:scale-110 transition-transform">
+                    <Trash2 size={18} />
+                  </button>
+                </div>
+                <textarea
+                  value={item.desc}
+                  onChange={(e) => {
+                    const newM = [...materials];
+                    newM[index].desc = e.target.value;
+                    setMaterials(newM);
+                  }}
+                  className="w-full bg-transparent text-sm text-white/60 outline-none h-20 resize-none"
+                />
+                <div className="flex items-center space-x-2">
+                  <label className="text-[8px] uppercase tracking-widest text-white/30">Icon Key:</label>
+                  <input
+                    type="text"
+                    value={item.icon}
+                    onChange={(e) => {
+                      const newM = [...materials];
+                      newM[index].icon = e.target.value;
+                      setMaterials(newM);
+                    }}
+                    className="bg-black/40 border border-white/10 rounded px-2 py-1 text-[10px] text-white/80 outline-none"
+                    placeholder="layers, wind, etc."
+                  />
+                </div>
+              </div>
+            ))}
           </div>
         </div>
 

@@ -9,8 +9,15 @@ const Stages = () => {
   const { content, loading, getContentValue } = useContent();
   
   const headline = getContentValue('stages_headline', 'Cinematic Stages');
-  const description = getContentValue('stages_description', 'Stage Architecture & Design');
+  const description = getContentValue('stages_description', 'Architectural Grandeur');
   const heroImage = getContentValue('stages_hero_image', '');
+  
+  // New Dynamic Material Sections
+  const materialsHeadline = getContentValue('stages_materials_headline', 'The Fabric of Grandeur.');
+  const materialsSubheadline = getContentValue('stages_materials_subheadline', 'Material Excellence');
+  const materialsDescription = getContentValue('stages_materials_description', 'We believe that the soul of a stage lies in its texture. Our curated collection of premium fabrics is sourced globally to ensure every drape reflects the cinematic vision of your event.');
+  const materialsMainImage = getContentValue('stages_materials_main_image', 'https://images.unsplash.com/photo-1505236858219-8359eb29e329?q=80&w=2070&auto=format&fit=crop');
+  const materialsImageLabel = getContentValue('stages_materials_image_label', 'Bespoke Drape Artistry');
   
   // Parse gallery from content
   const galleryItem = content.find(i => i.key === 'stages_gallery');
@@ -22,6 +29,19 @@ const Stages = () => {
         : galleryItem.value;
     } catch {
       gallery = [];
+    }
+  }
+
+  // Parse materials from content
+  const materialsItem = content.find(i => i.key === 'stages_materials');
+  let displayMaterials = stageMaterials;
+  if (materialsItem) {
+    try {
+      displayMaterials = typeof materialsItem.value === 'string'
+        ? JSON.parse(materialsItem.value)
+        : materialsItem.value;
+    } catch {
+      displayMaterials = stageMaterials;
     }
   }
 
@@ -94,32 +114,37 @@ const Stages = () => {
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
                 >
-                  <span className="font-body text-[10px] uppercase tracking-[0.6em] text-primary mb-6 block font-black italic font-bold">Material Excellence</span>
+                  <span className="font-body text-[10px] uppercase tracking-[0.6em] text-[#D4af37] mb-6 block font-bold">{materialsSubheadline}</span>
                   <h2 className="font-display text-5xl md:text-7xl font-light italic leading-tight text-white mb-8 tracking-tighter">
-                    The Fabric of <span className="font-bold not-italic">Grandeur.</span>
+                    {materialsHeadline.includes('Fabric') ? (
+                      <>The Fabric of <span className="font-bold not-italic">Grandeur.</span></>
+                    ) : materialsHeadline}
                   </h2>
                   <p className="font-body text-base text-white/40 max-w-lg leading-relaxed font-light">
-                    We believe that the soul of a stage lies in its texture. Our curated collection of premium fabrics is sourced globally to ensure every drape reflects the cinematic vision of your event.
+                    {materialsDescription}
                   </p>
                 </motion.div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                  {stageMaterials.map((item, i) => (
+                  {displayMaterials.map((item: any, i: number) => (
                     <motion.div
                       key={i}
                       initial={{ opacity: 0, y: 20 }}
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true }}
                       transition={{ delay: i * 0.1 }}
-                      className="group p-8 rounded-2xl bg-white/5 border border-white/5 hover:border-primary/20 transition-all duration-500"
+                      className="group p-8 rounded-2xl bg-white/5 border border-white/5 hover:border-[#D4af37]/30 transition-all"
                     >
-                      <div className="text-primary mb-6 group-hover:scale-110 transition-transform duration-500">
-                        {item.icon}
+                      <div className="w-12 h-12 rounded-full bg-[#D4af37]/10 flex items-center justify-center text-[#D4af37] mb-6 group-hover:scale-110 transition-transform">
+                        {/* Handle both Lucide components and string keys from DB */}
+                        {typeof item.icon === 'string' ? (
+                          <div dangerouslySetInnerHTML={{ __html: item.icon }} />
+                        ) : (
+                          item.icon
+                        )}
                       </div>
-                      <h3 className="font-display text-xl font-bold text-white mb-3 italic tracking-tight uppercase">{item.title}</h3>
-                      <p className="font-body text-[11px] text-white/30 leading-relaxed group-hover:text-white/50 transition-colors uppercase tracking-wider font-medium">
-                        {item.desc}
-                      </p>
+                      <h3 className="font-display text-xl font-bold mb-3">{item.title}</h3>
+                      <p className="font-body text-sm text-white/40 leading-relaxed">{item.desc}</p>
                     </motion.div>
                   ))}
                 </div>
@@ -127,23 +152,24 @@ const Stages = () => {
 
               {/* Right Image Showcase */}
               <motion.div
-                initial={{ opacity: 0, scale: 0.9 }}
-                whileInView={{ opacity: 1, scale: 1 }}
+                initial={{ opacity: 0, x: 30 }}
+                whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 1.5 }}
-                className="relative aspect-[3/4] rounded-2xl overflow-hidden border border-white/10"
+                className="relative"
               >
-                <img 
-                  src="/images/fabrics.png" 
-                  alt="Premium Stage Fabrics" 
-                  className="w-full h-full object-cover grayscale-[0.2] hover:grayscale-0 transition-all duration-1000 scale-[1.05] hover:scale-100"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-                
-                {/* Floating Detail Card */}
-                <div className="absolute bottom-8 left-8 right-8 p-6 bg-black/60 backdrop-blur-xl border border-white/10 rounded-xl">
-                  <p className="font-body text-[10px] text-primary uppercase tracking-[0.4em] font-black mb-1">Mirasco Select</p>
-                  <p className="font-display text-lg text-white font-bold italic">Bespoke Drape Artistry</p>
+                <div className="aspect-[3/4] rounded-[2rem] overflow-hidden border border-white/10 relative group">
+                  <img 
+                    src={materialsMainImage}
+                    alt="Premium Stage Fabrics" 
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
+                  
+                  {/* Floating Signature Card */}
+                  <div className="absolute bottom-8 left-8 right-8 p-6 bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl">
+                    <p className="font-body text-[8px] uppercase tracking-[0.4em] text-[#D4af37] mb-2 font-black">Mirasco Select</p>
+                    <p className="font-display text-xl text-white italic">{materialsImageLabel}</p>
+                  </div>
                 </div>
               </motion.div>
             </div>
