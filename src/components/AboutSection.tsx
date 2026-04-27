@@ -1,13 +1,66 @@
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { Star, Target, Sparkles, Award, ArrowRight, Music, Zap, Layers, Wind, ChevronRight } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
-import { useState } from "react";
+import { useRef } from "react";
 import { useContent } from "../hooks/useContent";
+
+const ParallaxStrip = ({ service, index, navigate }: any) => {
+  const ref = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start end", "end start"]
+  });
+
+  const y = useTransform(scrollYProgress, [0, 1], ["-20%", "20%"]);
+
+  return (
+    <div 
+      ref={ref}
+      onClick={() => navigate(service.link)}
+      className="relative w-full h-[40vh] md:h-[60vh] overflow-hidden cursor-pointer group border-b border-white/5 last:border-none"
+    >
+      {/* Background Image with Parallax */}
+      <motion.div style={{ y }} className="absolute inset-0 w-full h-[140%] -top-[20%]">
+        <img 
+          src={service.image} 
+          alt={service.title} 
+          className="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-1000"
+        />
+        <div className="absolute inset-0 bg-black/60 group-hover:bg-black/40 transition-colors duration-700" />
+      </motion.div>
+
+      {/* Content Overlay */}
+      <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center z-10">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="space-y-4"
+        >
+          <span className="font-body text-[10px] md:text-xs uppercase tracking-[0.8em] text-primary/80 font-black">
+            0{index + 1} // {service.id}
+          </span>
+          <h3 className="font-display text-4xl md:text-8xl font-black italic text-white tracking-tighter uppercase leading-none group-hover:scale-105 transition-transform duration-700">
+            {service.title}
+          </h3>
+          <p className="font-body text-[10px] md:text-xs text-white/40 uppercase tracking-[0.4em] font-medium max-w-md mx-auto opacity-0 group-hover:opacity-100 transition-all duration-500 translate-y-4 group-hover:translate-y-0">
+            {service.description}
+          </p>
+        </motion.div>
+      </div>
+
+      {/* Bottom Corner Reveal */}
+      <div className="absolute bottom-10 right-10 z-20 hidden md:flex items-center gap-4 opacity-0 group-hover:opacity-100 transition-all duration-500 translate-x-4 group-hover:translate-x-0">
+        <span className="font-body text-[9px] uppercase tracking-[0.4em] text-primary font-black italic">View Production</span>
+        <div className="w-12 h-px bg-primary" />
+      </div>
+    </div>
+  );
+};
 
 const AboutSection = () => {
   const { getContentValue } = useContent();
   const navigate = useNavigate();
-  const [hoveredIndex, setHoveredIndex] = useState(0);
 
   const headline = getContentValue('about_headline', 'Directing the Soul of Kerala\'s Events');
   const description = getContentValue('about_description', 'We don\'t just serve food; we choreograph a performance of heritage and modern luxury. From our base in Kozichena, Malappuram, to the grandest stages of the world, we redefine the cinematic event.');
@@ -16,30 +69,30 @@ const AboutSection = () => {
 
   const services = [
     {
+      id: "PRODUCTION",
       title: "WE DECORATE STAGES",
       description: "Architectural grandeur that frames your story.",
-      icon: <Layers size={24} />,
       link: "/stages",
       image: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&q=80"
     },
     {
+      id: "ATMOSPHERE",
       title: "WE DESIGN LIGHTS",
       description: "Atmospheric illumination that directs the mood.",
-      icon: <Zap size={24} />,
       link: "/lights",
       image: "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&q=80"
     },
     {
+      id: "ACOUSTICS",
       title: "WE ORCHESTRATE SOUND",
       description: "Immersive acoustics that resonate with emotion.",
-      icon: <Music size={24} />,
       link: "/sound",
       image: "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&q=80"
     },
     {
+      id: "MOMENTS",
       title: "WE ENGINEER FX",
       description: "Special effects that bring the magic to life.",
-      icon: <Wind size={24} />,
       link: "/contact",
       image: "https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&q=80"
     }
@@ -51,9 +104,7 @@ const AboutSection = () => {
       {/* ── HERO IMAGE TOP ───────────────────────── */}
       <div className="mx-auto max-w-7xl px-4 pt-4 md:px-6 md:pt-10">
         <div className="relative w-full h-[50vh] md:h-[70vh] overflow-hidden rounded-[2rem] md:rounded-[3rem] group">
-          {/* Advanced Gradient Border */}
           <div className="absolute inset-0 z-10 pointer-events-none rounded-[2rem] md:rounded-[3rem] border-[1.5px] border-white/5" />
-          <div className="absolute -inset-[2px] z-0 pointer-events-none rounded-[2rem] md:rounded-[3rem] opacity-50 bg-gradient-to-br from-primary/30 via-transparent to-primary/10" />
           
           <motion.div
             initial={{ scale: 1.1, opacity: 0 }}
@@ -92,16 +143,14 @@ const AboutSection = () => {
       </div>
 
       <div className="mx-auto max-w-7xl px-6 py-24 md:py-48 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-20 md:gap-32 items-start">
-          
-          {/* Narrative Content */}
-          <div className="lg:col-span-5 space-y-16">
-            <div className="space-y-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-20 items-start">
+          <div className="lg:col-span-12 space-y-16">
+            <div className="max-w-4xl space-y-8">
               <motion.p
                 initial={{ opacity: 0, x: -30 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
-                className="font-display text-2xl md:text-4xl text-white/90 leading-tight italic"
+                className="font-display text-2xl md:text-5xl text-white/90 leading-tight italic"
               >
                 "{description}"
               </motion.p>
@@ -116,75 +165,30 @@ const AboutSection = () => {
                 {paragraph}
               </motion.p>
             </div>
-
-            <Link to="/contact" className="inline-flex items-center gap-6 text-primary font-body text-[11px] uppercase tracking-[0.5em] font-black group">
-              THE HERITAGE <ArrowRight size={14} className="group-hover:translate-x-3 transition-transform" />
-            </Link>
-          </div>
-
-          {/* ── OPTION 1: CINEMATIC SLATE ───────────────────────── */}
-          <div className="lg:col-span-7 flex flex-col gap-12">
-            <div className="flex flex-col gap-3">
-              <p className="font-body text-[10px] uppercase tracking-[0.6em] text-primary/60 font-bold">Production Suite</p>
-              <h3 className="font-display text-3xl md:text-5xl font-bold text-white italic tracking-tighter uppercase">What we do.</h3>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-12 gap-12 items-center">
-              {/* Left Column: Dynamic Hallmarks Image */}
-              <div className="md:col-span-6 hidden md:block relative aspect-[3/4] overflow-hidden rounded-[2rem] border border-white/5 shadow-2xl">
-                <AnimatePresence mode="wait">
-                  <motion.img
-                    key={hoveredIndex}
-                    initial={{ opacity: 0, scale: 1.1 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.95 }}
-                    transition={{ duration: 0.8, ease: "easeOut" }}
-                    src={services[hoveredIndex].image}
-                    alt={services[hoveredIndex].title}
-                    className="absolute inset-0 w-full h-full object-cover"
-                  />
-                </AnimatePresence>
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-              </div>
-
-              {/* Right Column: Interaction List */}
-              <div className="md:col-span-6 flex flex-col">
-                {services.map((service, i) => (
-                  <motion.div
-                    key={service.title}
-                    onMouseEnter={() => setHoveredIndex(i)}
-                    onClick={() => navigate(service.link)}
-                    className="group py-6 md:py-8 border-b border-white/5 last:border-none cursor-pointer"
-                  >
-                    <div className="flex items-start gap-4">
-                      <span className={`font-display text-xs transition-colors duration-500 ${hoveredIndex === i ? 'text-primary' : 'text-white/20'}`}>
-                        0{i + 1}
-                      </span>
-                      <div className="flex flex-col gap-2">
-                        <h4 className={`font-display text-xl md:text-2xl font-light italic transition-all duration-500 tracking-tighter ${hoveredIndex === i ? 'text-primary' : 'text-white/60 group-hover:text-white'}`}>
-                          {service.title}
-                        </h4>
-                        <div className={`overflow-hidden transition-all duration-500 ${hoveredIndex === i ? 'max-h-20 opacity-100' : 'max-h-0 opacity-0'}`}>
-                          <p className="font-body text-[10px] text-white/40 uppercase tracking-[0.2em] leading-relaxed pt-2">
-                            {service.description}
-                          </p>
-                        </div>
-                      </div>
-                    </div>
-                  </motion.div>
-                ))}
-              </div>
-            </div>
           </div>
         </div>
+      </div>
 
-        {/* ── BIG LEGACY TITLE ───────────────────────── */}
+      {/* ── OPTION 2: PARALLAX IMAGE STRIPS ───────────────────────── */}
+      <div className="relative w-full flex flex-col">
+        {services.map((service, i) => (
+          <ParallaxStrip 
+            key={service.title} 
+            service={service} 
+            index={i} 
+            navigate={navigate} 
+          />
+        ))}
+      </div>
+
+      {/* ── BIG LEGACY TITLE ───────────────────────── */}
+      <div className="mx-auto max-w-7xl px-6 py-40 md:py-64">
         <motion.div
           initial={{ opacity: 0, y: 100 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 1.5 }}
-          className="mt-40 md:mt-64 text-center border-t border-white/5 pt-32"
+          className="text-center border-t border-white/5 pt-32"
         >
           <p className="font-body text-[10px] uppercase tracking-[1em] text-primary/40 mb-8 font-bold">The Final Word</p>
           <h2 className="font-display text-[15vw] font-black text-white/5 uppercase tracking-tighter leading-none select-none">
@@ -204,5 +208,7 @@ const AboutSection = () => {
     </section>
   );
 };
+
+export default AboutSection;
 
 export default AboutSection;

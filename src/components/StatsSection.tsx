@@ -78,7 +78,6 @@ const StatsSection = () => {
           transition={{ duration: 1 }}
           className="mt-32 text-center"
         >
-          <p className="font-body text-[10px] uppercase tracking-[0.6em] text-primary mb-6 font-black">ABOUT US</p>
           <h2 className="font-display text-5xl md:text-8xl font-light italic text-white tracking-tighter">
             About<span className="text-primary font-bold not-italic">Us.</span>
           </h2>
