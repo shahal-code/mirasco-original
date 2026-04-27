@@ -1,4 +1,5 @@
-import { motion } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { useRef } from "react";
 import { Link } from "react-router-dom";
 import MainLayout from "@/layouts/MainLayout";
 import { ArrowUpRight, Loader2, ChevronDown } from "lucide-react";
@@ -7,6 +8,10 @@ import { stageMaterials } from "@/data/stageMaterials";
 
 const Stages = () => {
   const { content, loading, getContentValue } = useContent();
+  const targetRef = useRef<HTMLDivElement | null>(null);
+  const { scrollYProgress } = useScroll({
+    target: targetRef,
+  });
 
   const headline = getContentValue('stages_headline', 'Cinematic Stages');
   const description = getContentValue('stages_description', 'Architectural Grandeur');
@@ -28,6 +33,8 @@ const Stages = () => {
         : galleryItem.value;
     } catch { gallery = []; }
   }
+
+  const x = useTransform(scrollYProgress, [0, 1], ["0%", `-${(galleryItem && gallery.length > 1) ? (gallery.length - 1) * 100 : 0}%`]);
 
   // Parse materials
   const materialsItem = content.find(i => i.key === 'stages_materials');
@@ -236,60 +243,37 @@ const Stages = () => {
 
             {gallery.length > 0 ? (
               <>
-                {/* ── Desktop: Automatic Horizontal Scroll (Marquee) ── */}
-                <div className="hidden md:block overflow-hidden py-10 -mx-6 px-6 relative">
-                  <motion.div
-                    animate={{ x: ["0%", "-50%"] }}
-                    transition={{ duration: 40, repeat: Infinity, ease: "linear" }}
-                    className="flex gap-8 whitespace-nowrap"
-                  >
-                    {[...Array(2)].map((_, rep) => (
-                      <div key={rep} className="flex gap-8">
-                        {gallery.map((item, i) => (
-                          <div
-                            key={`${rep}-${i}`}
-                            className="group relative w-[420px] aspect-[4/5] flex-shrink-0 overflow-hidden rounded-[2.5rem] bg-black ring-1 ring-white/[0.1] shadow-[0_20px_60px_rgba(0,0,0,0.8)] hover:ring-white/[0.22] hover:shadow-[0_30px_80px_rgba(0,0,0,0.95)] transition-all duration-700 ease-out cursor-pointer"
-                          >
-                            <img 
-                              src={item.url} 
-                              alt={item.title} 
-                              className="w-full h-full object-cover grayscale transition-all duration-1000 group-hover:grayscale-0 group-hover:scale-110" 
-                            />
-                            <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/10 to-transparent" />
-                            <div className="absolute bottom-0 left-0 p-10 w-full translate-y-3 group-hover:translate-y-0 transition-all duration-700">
-                              <p className="font-body text-[10px] text-primary mb-1 uppercase tracking-[0.4em] font-black italic">Archive Collection</p>
-                              <h3 className="font-display font-bold italic tracking-tight text-white text-3xl whitespace-normal leading-tight">{item.title}</h3>
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                    ))}
-                  </motion.div>
-                  {/* Side Gradients for smooth fade */}
-                  <div className="absolute inset-y-0 left-0 w-60 bg-gradient-to-r from-black via-black/50 to-transparent z-10 pointer-events-none" />
-                  <div className="absolute inset-y-0 right-0 w-60 bg-gradient-to-l from-black via-black/50 to-transparent z-10 pointer-events-none" />
-                </div>
-
-                {/* ── Mobile: Vertical Scroll (Stack) ── */}
-                <div className="md:hidden flex flex-col gap-12">
-                  {gallery.map((item, i) => (
+                {/* ── Desktop & Mobile: Scroll-Triggered Horizontal Gallery ── */}
+                <div ref={targetRef} className="relative h-[300vh]">
+                  <div className="sticky top-0 h-screen flex items-center overflow-hidden">
                     <motion.div
-                      key={i}
-                      initial={{ opacity: 0, y: 30 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true }}
-                      className="group flex flex-col gap-6"
+                      style={{ x }}
+                      className="flex gap-10 px-10"
                     >
-                      <div className="relative aspect-[4/5] rounded-[2rem] overflow-hidden ring-1 ring-white/[0.12] shadow-[0_20px_60px_rgba(0,0,0,0.8)] bg-black">
-                        <img src={item.url} alt={item.title} className="w-full h-full object-cover" />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/10 to-transparent" />
-                        <div className="absolute bottom-0 left-0 p-8 w-full">
-                          <p className="font-body text-[9px] text-primary mb-1 uppercase tracking-[0.4em] font-black italic">Archive Collection</p>
-                          <h3 className="font-display text-4xl font-bold italic tracking-tight text-white leading-tight">{item.title}</h3>
+                      {gallery.map((item, i) => (
+                        <div
+                          key={i}
+                          className="relative w-[85vw] md:w-[60vw] aspect-[16/9] md:aspect-[21/9] flex-shrink-0 overflow-hidden rounded-[2.5rem] bg-neutral-900 ring-1 ring-white/[0.1] shadow-[0_40px_100px_rgba(0,0,0,0.8)]"
+                        >
+                          <img 
+                            src={item.url} 
+                            alt={item.title} 
+                            className="w-full h-full object-cover" 
+                          />
+                          <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent" />
+                          <div className="absolute bottom-0 left-0 p-10 md:p-20 w-full">
+                            <p className="font-body text-[10px] md:text-xs text-primary mb-2 md:mb-4 uppercase tracking-[0.5em] font-black italic">Collection Item No. {i + 1}</p>
+                            <h3 className="font-display text-4xl md:text-8xl font-black italic tracking-tighter text-white uppercase leading-none">{item.title}</h3>
+                          </div>
                         </div>
-                      </div>
+                      ))}
                     </motion.div>
-                  ))}
+                  </div>
+                </div>
+                
+                {/* Visual Hint */}
+                <div className="text-center py-10 opacity-20 animate-pulse">
+                   <p className="font-body text-[10px] uppercase tracking-[0.6em]">Scroll Down to Navigate Portfolio ↓</p>
                 </div>
               </>
             ) : (
