@@ -1,4 +1,4 @@
-import { useState, useCallback, useRef } from "react";
+import { useState, useEffect } from "react";
 import HeroSection from "@/components/HeroSection";
 import LoadingScreen from "@/components/LoadingScreen";
 import TrustCore from "@/components/TrustCore";
@@ -15,20 +15,11 @@ import MainLayout from "@/layouts/MainLayout";
 
 const Index = () => {
   const [loading, setLoading] = useState(true);
-  const safetyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  // Called by HeroSection the moment the video fires canplay
-  const handleVideoReady = useCallback(() => {
-    // Clear the safety fallback timer if video loaded in time
-    if (safetyTimerRef.current) clearTimeout(safetyTimerRef.current);
-    setLoading(false);
+  useEffect(() => {
+    const timer = setTimeout(() => setLoading(false), 2800);
+    return () => clearTimeout(timer);
   }, []);
-
-  // Safety net: never show loading screen for more than 4 seconds
-  // in case the video URL is slow or blocked
-  if (loading && !safetyTimerRef.current) {
-    safetyTimerRef.current = setTimeout(() => setLoading(false), 4000);
-  }
 
   if (loading) return <LoadingScreen visible={true} />;
 
@@ -36,7 +27,7 @@ const Index = () => {
     <MainLayout>
       <div className="flex flex-col">
         {/* Cinematic Video Hero (Direct Landing) */}
-        <HeroSection onVideoReady={handleVideoReady} />
+        <HeroSection />
 
         {/* Core Values / Hygiene / Professionalism (Bar) */}
         <TrustCore />

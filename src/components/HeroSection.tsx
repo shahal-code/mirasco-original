@@ -8,15 +8,7 @@ import mirascoLogo from "../assets/mirasco-logo-transparent.png";
 
 const FALLBACK_VIDEO = "https://assets.mixkit.co/videos/preview/mixkit-grand-ballroom-with-chandeliers-and-tables-42790-large.mp4";
 
-// A tiny pure-black 1×1 pixel data URI used as the video poster.
-// This ensures there is zero flash of white/unstyled content before the video loads.
-const BLACK_POSTER = "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=";
-
-interface HeroSectionProps {
-  onVideoReady?: () => void;
-}
-
-const HeroSection = ({ onVideoReady }: HeroSectionProps) => {
+const HeroSection = () => {
   const [isLoaded, setIsLoaded] = useState(false);
   const { settings } = useSettings();
   const { getContentValue } = useContent();
@@ -84,9 +76,6 @@ const HeroSection = ({ onVideoReady }: HeroSectionProps) => {
           muted
           loop
           playsInline
-          preload="auto"
-          poster={BLACK_POSTER}
-          onCanPlay={onVideoReady}
           className="absolute inset-0 w-full h-full object-cover opacity-80"
           style={{
             objectFit: 'cover',
