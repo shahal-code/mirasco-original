@@ -1,406 +1,395 @@
-import React, { useState, useEffect } from 'react';
-import { useContent } from '@/hooks/useContent';
-import api from '@/lib/api';
-import { Save, Upload, Trash2, Plus, Music, Volume2, Mic2, Settings, Loader2 } from 'lucide-react';
+import { useState, useEffect, useCallback } from 'react';
+import { useDropzone } from 'react-dropzone';
+import { Save, Loader2, Image as ImageIcon, UploadCloud, Trash2, Plus, Grid } from 'lucide-react';
+import api from '../../lib/api';
 import { toast } from 'sonner';
 
-const ManageSound = () => {
-  const { loading: contentLoading, getContentValue, refreshContent } = useContent();
+export default function ManageSound() {
+  const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
-  const [uploading, setUploading] = useState<string | null>(null);
-
-  // Content States
+  
+  // Hero Section
   const [headline, setHeadline] = useState('');
   const [description, setDescription] = useState('');
   const [heroImage, setHeroImage] = useState('');
   
-  // Audio Stack States
+  // Gallery Section
+  const [gallery, setGallery] = useState<{ url: string; title: string }[]>([]);
+  
+  // Features Section
+  const [features, setFeatures] = useState<{ title: string; desc: string; icon: string }[]>([]);
   const [stackHeadline, setStackHeadline] = useState('');
+  const [stackSubheadline, setStackSubheadline] = useState('');
   const [stackDescription, setStackDescription] = useState('');
   const [stackImage, setStackImage] = useState('');
-  const [features, setFeatures] = useState<any[]>([]);
+  const [stackImageLabel, setStackImageLabel] = useState('');
   
-  // Capabilities States
-  const [capabilitiesHeadline, setCapabilitiesHeadline] = useState('');
-  const [capabilities, setCapabilities] = useState<any[]>([]);
-  
-  // Technical Specs
-  const [specs, setSpecs] = useState<any[]>([]);
+  const [uploading, setUploading] = useState(false);
 
   useEffect(() => {
-    if (!contentLoading) {
-      setHeadline(getContentValue('sound_headline', 'Elite Sound'));
-      setDescription(getContentValue('sound_description', 'Acoustic Excellence'));
-      setHeroImage(getContentValue('sound_hero_image', ''));
-      
-      setStackHeadline(getContentValue('sound_stack_headline', 'The Audio Experience.'));
-      setStackDescription(getContentValue('sound_stack_description', "At Mirasco, we don't just amplify sound; we sculpt it. Our proprietary audio stack ensures every whisper of a vow and every beat of the celebration is experienced with crystal-clear fidelity."));
-      setStackImage(getContentValue('sound_stack_image', ''));
-      
-      try {
-        const featData = getContentValue('sound_features', '[]');
-        setFeatures(JSON.parse(featData));
-      } catch (e) { setFeatures([]); }
+    fetchContent();
+  }, []);
 
-      setCapabilitiesHeadline(getContentValue('sound_capabilities_headline', 'Sonic Superiority'));
-      try {
-        const capData = getContentValue('sound_capabilities', '[]');
-        setCapabilities(JSON.parse(capData));
-      } catch (e) { setCapabilities([]); }
-
-      try {
-        const specData = getContentValue('sound_specs', '[]');
-        setSpecs(JSON.parse(specData));
-      } catch (e) { setSpecs([]); }
-    }
-  }, [contentLoading]);
-
-  const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>, setter: (url: string) => void, id: string) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-
-    setUploading(id);
-    const formData = new FormData();
-    formData.append('file', file);
-
+  const fetchContent = async () => {
     try {
-      const res = await api.post('/media/upload', formData, {
-        headers: { 'Content-Type': 'multipart/form-data' }
+      const { data } = await api.get('/content');
+      data.forEach((item: any) => {
+        if (item.key === 'sound_headline') setHeadline(item.value);
+        if (item.key === 'sound_description') setDescription(item.value);
+        if (item.key === 'sound_hero_image') setHeroImage(item.value);
+        if (item.key === 'sound_gallery') {
+          try {
+            setGallery(JSON.parse(item.value));
+          } catch {
+            setGallery([]);
+          }
+        }
+        if (item.key === 'sound_features') {
+          try {
+            setFeatures(JSON.parse(item.value));
+          } catch {
+            setFeatures([]);
+          }
+        }
+        if (item.key === 'sound_stack_headline') setStackHeadline(item.value);
+        if (item.key === 'sound_stack_subheadline') setStackSubheadline(item.value);
+        if (item.key === 'sound_stack_description') setStackDescription(item.value);
+        if (item.key === 'sound_stack_image') setStackImage(item.value);
+        if (item.key === 'sound_stack_image_label') setStackImageLabel(item.value);
       });
-      setter(res.data.url);
-      toast.success('Image uploaded successfully');
-    } catch (error) {
-      toast.error('Upload failed');
+    } catch (err) {
+      toast.error('Failed to load content');
     } finally {
-      setUploading(null);
+      setLoading(false);
     }
   };
 
-  const saveAll = async () => {
+  const handleSaveAll = async () => {
     setSaving(true);
     try {
       const updates = [
         { key: 'sound_headline', value: headline, section: 'sound' },
         { key: 'sound_description', value: description, section: 'sound' },
         { key: 'sound_hero_image', value: heroImage, section: 'sound' },
+        { key: 'sound_gallery', value: JSON.stringify(gallery), section: 'sound' },
+        { key: 'sound_features', value: JSON.stringify(features), section: 'sound' },
         { key: 'sound_stack_headline', value: stackHeadline, section: 'sound' },
+        { key: 'sound_stack_subheadline', value: stackSubheadline, section: 'sound' },
         { key: 'sound_stack_description', value: stackDescription, section: 'sound' },
         { key: 'sound_stack_image', value: stackImage, section: 'sound' },
-        { key: 'sound_features', value: JSON.stringify(features), section: 'sound' },
-        { key: 'sound_capabilities_headline', value: capabilitiesHeadline, section: 'sound' },
-        { key: 'sound_capabilities', value: JSON.stringify(capabilities), section: 'sound' },
-        { key: 'sound_specs', value: JSON.stringify(specs), section: 'sound' }
+        { key: 'sound_stack_image_label', value: stackImageLabel, section: 'sound' }
       ];
 
       for (const update of updates) {
         await api.post('/content', update);
       }
-
-      toast.success('Sound page updated successfully');
-      refreshContent();
-    } catch (error) {
+      
+      toast.success('Sound Page updated successfully!');
+    } catch (err) {
       toast.error('Failed to save changes');
     } finally {
       setSaving(false);
     }
   };
 
-  if (contentLoading) {
-    return (
-      <div className="flex items-center justify-center h-64">
-        <Loader2 className="animate-spin text-burgundy" />
-      </div>
-    );
-  }
+  const onHeroDrop = useCallback(async (acceptedFiles: File[]) => {
+    if (acceptedFiles.length === 0) return;
+    setUploading(true);
+    const formData = new FormData();
+    formData.append('file', acceptedFiles[0]);
+    try {
+      const res = await api.post('/media/upload', formData);
+      setHeroImage(res.data.url);
+      toast.success('Hero image uploaded!');
+    } catch {
+      toast.error('Upload failed');
+    } finally {
+      setUploading(false);
+    }
+  }, []);
+
+  const onGalleryDrop = useCallback(async (acceptedFiles: File[]) => {
+    if (acceptedFiles.length === 0) return;
+    setUploading(true);
+    try {
+      for (const file of acceptedFiles) {
+        const formData = new FormData();
+        formData.append('file', file);
+        const res = await api.post('/media/upload', formData);
+        setGallery(prev => [...prev, { url: res.data.url, title: 'New Work' }]);
+      }
+      toast.success('Gallery updated!');
+    } catch {
+      toast.error('Some uploads failed');
+    } finally {
+      setUploading(false);
+    }
+  }, []);
+
+  const { getRootProps: getHeroProps, getInputProps: getHeroInput } = useDropzone({
+    onDrop: onHeroDrop,
+    accept: { 'image/*': ['.jpeg', '.jpg', '.png', '.webp'] },
+    maxFiles: 1,
+  });
+
+  const { getRootProps: getGalleryProps, getInputProps: getGalleryInput } = useDropzone({
+    onDrop: onGalleryDrop,
+    accept: { 'image/*': ['.jpeg', '.jpg', '.png', '.webp'] },
+  });
+
+  if (loading) return <div className="flex items-center justify-center min-h-[400px]"><Loader2 className="animate-spin text-primary" size={40} /></div>;
 
   return (
-    <div className="max-w-6xl mx-auto space-y-12 pb-20">
-        
-        {/* Header Section */}
-        <div className="flex justify-between items-center bg-zinc-900/50 p-6 rounded-2xl border border-zinc-800 sticky top-4 z-50 backdrop-blur-md">
-          <div>
-            <h2 className="text-2xl font-display font-bold text-white flex items-center gap-3">
-              <Volume2 className="text-burgundy" /> Sound Production
-            </h2>
-            <p className="text-zinc-400 text-sm">Customize the audio excellence section</p>
-          </div>
-          <button
-            onClick={saveAll}
-            disabled={saving}
-            className="bg-burgundy hover:bg-burgundy/80 text-white px-8 py-3 rounded-full flex items-center gap-2 font-bold transition-all disabled:opacity-50"
-          >
-            {saving ? <Loader2 className="animate-spin w-4 h-4" /> : <Save size={18} />}
-            {saving ? 'Saving...' : 'Save All Changes'}
-          </button>
+    <div className="space-y-10 max-w-6xl animate-in fade-in slide-in-from-bottom-4 pb-20">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div>
+          <h2 className="font-display text-4xl font-bold text-black dark:text-white">Sound <span className="text-primary italic">Manager</span></h2>
+          <p className="text-black/90 dark:text-white/40 font-body text-[10px] uppercase tracking-[0.4em] mt-2">Design your acoustic showcase</p>
         </div>
+        <button
+          onClick={handleSaveAll}
+          disabled={saving}
+          className="flex items-center space-x-3 px-8 py-4 bg-primary text-black font-body text-[10px] uppercase tracking-[0.3em] font-black rounded-2xl shadow-2xl transition-all hover:bg-white active:scale-95 disabled:opacity-50"
+        >
+          {saving ? <Loader2 className="animate-spin h-4 w-4" /> : <Save size={18} />}
+          <span>{saving ? 'Syncing...' : 'Save All Changes'}</span>
+        </button>
+      </div>
 
-        {/* Hero Section Editor */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <div className="bg-zinc-900/30 p-8 rounded-3xl border border-zinc-800 space-y-6">
-            <h3 className="text-lg font-bold text-white flex items-center gap-2">
-              <Settings size={18} className="text-burgundy" /> Hero Configuration
-            </h3>
-            
-            <div className="space-y-4">
-              <div>
-                <label className="text-xs uppercase tracking-widest text-zinc-500 mb-2 block">Hero Headline</label>
+      <div className="grid grid-cols-1 gap-10">
+        {/* HERO CONFIG */}
+        <div className="bg-white dark:bg-white/5 backdrop-blur-xl border border-black/10 dark:border-white/10 rounded-[2rem] p-10">
+          <div className="flex items-center space-x-4 mb-8">
+            <div className="p-3 bg-primary/10 rounded-xl text-primary"><ImageIcon size={24} /></div>
+            <h3 className="font-display text-2xl font-bold text-black dark:text-white">Hero Background & Text</h3>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
+            <div className="space-y-8">
+              <div className="space-y-3">
+                <label className="font-body text-[10px] uppercase tracking-widest text-primary font-bold">Headline</label>
                 <input
+                  type="text"
                   value={headline}
                   onChange={(e) => setHeadline(e.target.value)}
-                  className="w-full bg-black border border-zinc-800 rounded-xl px-4 py-3 text-white focus:border-burgundy outline-none transition-all"
-                  placeholder="e.g. Elite Sound"
+                  className="w-full bg-transparent dark:bg-black/40 border border-black/10 dark:border-white/10 rounded-2xl p-6 text-black dark:text-white outline-none font-display text-2xl italic"
+                  placeholder="Elite Sound"
                 />
               </div>
-              <div>
-                <label className="text-xs uppercase tracking-widest text-zinc-500 mb-2 block">Hero Subheadline</label>
-                <input
+              <div className="space-y-3">
+                <label className="font-body text-[10px] uppercase tracking-widest text-primary font-bold">Short Slogan</label>
+                <textarea
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
-                  className="w-full bg-black border border-zinc-800 rounded-xl px-4 py-3 text-white focus:border-burgundy outline-none transition-all"
-                  placeholder="e.g. Acoustic Excellence"
+                  className="w-full bg-transparent dark:bg-black/40 border border-black/10 dark:border-white/10 rounded-2xl p-6 text-black dark:text-white outline-none font-body text-sm"
+                  rows={3}
                 />
               </div>
             </div>
-          </div>
 
-          <div className="bg-zinc-900/30 p-8 rounded-3xl border border-zinc-800 space-y-6">
-            <h3 className="text-lg font-bold text-white flex items-center gap-2">
-              <Upload size={18} className="text-burgundy" /> Hero Background
-            </h3>
-            <div className="relative group aspect-video rounded-2xl overflow-hidden bg-black border border-zinc-800">
+            <div {...getHeroProps()} className="border-2 border-dashed border-white/10 rounded-2xl p-4 cursor-pointer hover:border-primary transition-all">
+              <input {...getHeroInput()} />
               {heroImage ? (
-                <img src={heroImage} className="w-full h-full object-cover opacity-60" />
+                <div className="relative aspect-video">
+                  <img src={heroImage} className="w-full h-full object-cover rounded-xl" />
+                  <div className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity">
+                    <p className="text-white text-[10px] font-bold uppercase tracking-widest">Change Background</p>
+                  </div>
+                </div>
               ) : (
-                <div className="flex items-center justify-center h-full text-zinc-600 italic">No image selected</div>
-              )}
-              <label className="absolute inset-0 flex flex-col items-center justify-center cursor-pointer opacity-0 group-hover:opacity-100 transition-all bg-black/60">
-                <Upload className="text-white mb-2" />
-                <span className="text-white text-xs font-bold uppercase tracking-widest">Change Hero</span>
-                <input type="file" className="hidden" onChange={(e) => handleFileUpload(e, setHeroImage, 'hero')} />
-              </label>
-              {uploading === 'hero' && (
-                <div className="absolute inset-0 bg-black/80 flex items-center justify-center">
-                  <Loader2 className="animate-spin text-burgundy" />
+                <div className="flex flex-col items-center justify-center py-20">
+                  <UploadCloud size={40} className="text-white/20 mb-4" />
+                  <p className="text-white/40 text-[10px] uppercase tracking-widest">Upload Hero Image</p>
                 </div>
               )}
             </div>
           </div>
         </div>
 
-        {/* Audio Stack Section */}
-        <div className="bg-zinc-900/30 p-8 rounded-3xl border border-zinc-800 space-y-8">
-          <h3 className="text-xl font-bold text-white flex items-center gap-2 border-b border-zinc-800 pb-4">
-            <Mic2 className="text-burgundy" /> Audio Stack Section
-          </h3>
+        {/* FEATURES SECTION (AUDIO STACK) */}
+        <div className="bg-white dark:bg-white/5 backdrop-blur-xl border border-black/10 dark:border-white/10 rounded-[2rem] p-10">
+          <div className="flex items-center justify-between mb-8">
+            <div className="flex items-center space-x-4">
+              <div className="p-3 bg-primary/10 rounded-xl text-primary"><Plus size={24} /></div>
+              <h3 className="font-display text-2xl font-bold text-black dark:text-white">Audio Engineering Section</h3>
+            </div>
+          </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 mb-10 border-b border-white/5 pb-10">
             <div className="space-y-6">
-              <div>
-                <label className="text-xs uppercase tracking-widest text-zinc-500 mb-2 block">Stack Headline</label>
-                <input
-                  value={stackHeadline}
-                  onChange={(e) => setStackHeadline(e.target.value)}
-                  className="w-full bg-black border border-zinc-800 rounded-xl px-4 py-3 text-white focus:border-burgundy outline-none"
+              <div className="space-y-3">
+                <label className="text-[10px] uppercase tracking-widest text-primary font-bold">Section Subheadline</label>
+                <input 
+                  type="text" 
+                  value={stackSubheadline} 
+                  onChange={(e) => setStackSubheadline(e.target.value)} 
+                  className="w-full bg-black/40 border border-white/10 rounded-xl p-4 text-white outline-none"
+                  placeholder="Sonic Superiority"
                 />
               </div>
-              <div>
-                <label className="text-xs uppercase tracking-widest text-zinc-500 mb-2 block">Stack Description</label>
-                <textarea
-                  value={stackDescription}
-                  onChange={(e) => setStackDescription(e.target.value)}
-                  rows={4}
-                  className="w-full bg-black border border-zinc-800 rounded-xl px-4 py-3 text-white focus:border-burgundy outline-none resize-none"
+              <div className="space-y-3">
+                <label className="text-[10px] uppercase tracking-widest text-primary font-bold">Section Headline</label>
+                <input 
+                  type="text" 
+                  value={stackHeadline} 
+                  onChange={(e) => setStackHeadline(e.target.value)} 
+                  className="w-full bg-black/40 border border-white/10 rounded-xl p-4 text-white font-display text-2xl italic outline-none"
+                  placeholder="The Audio Experience."
                 />
               </div>
-              
-              <div className="space-y-4">
-                <div className="flex justify-between items-center">
-                  <h4 className="text-sm font-bold text-white uppercase tracking-widest">Stack Features</h4>
-                  <button 
-                    onClick={() => setFeatures([...features, { title: 'New Feature', desc: '', icon: 'Waves' }])}
-                    className="text-burgundy hover:text-white flex items-center gap-2 text-xs font-bold"
-                  >
-                    <Plus size={14} /> ADD FEATURE
-                  </button>
-                </div>
-                
-                {features.map((feat, idx) => (
-                  <div key={idx} className="bg-black/50 p-4 rounded-2xl border border-zinc-800 relative group">
-                    <button 
-                      onClick={() => setFeatures(features.filter((_, i) => i !== idx))}
-                      className="absolute top-4 right-4 text-zinc-600 hover:text-red-500"
-                    >
-                      <Trash2 size={14} />
-                    </button>
-                    <div className="grid grid-cols-2 gap-4 mb-4">
-                      <input
-                        value={feat.title}
-                        onChange={(e) => {
-                          const newF = [...features];
-                          newF[idx].title = e.target.value;
-                          setFeatures(newF);
-                        }}
-                        className="bg-zinc-900 border border-zinc-800 rounded-lg px-3 py-2 text-sm text-white outline-none"
-                        placeholder="Feature Title"
-                      />
-                      <select
-                        value={feat.icon}
-                        onChange={(e) => {
-                          const newF = [...features];
-                          newF[idx].icon = e.target.value;
-                          setFeatures(newF);
-                        }}
-                        className="bg-zinc-900 border border-zinc-800 rounded-lg px-3 py-2 text-sm text-white outline-none"
-                      >
-                        <option value="Waves">Waves</option>
-                        <option value="Sliders">Sliders</option>
-                        <option value="Radio">Radio</option>
-                        <option value="Music">Music</option>
-                        <option value="Volume2">Volume</option>
-                      </select>
+              <div className="space-y-3">
+                <label className="text-[10px] uppercase tracking-widest text-primary font-bold">Section Description</label>
+                <textarea 
+                  value={stackDescription} 
+                  onChange={(e) => setStackDescription(e.target.value)} 
+                  className="w-full bg-black/40 border border-white/10 rounded-xl p-4 text-white text-sm outline-none h-32"
+                />
+              </div>
+            </div>
+
+            <div className="space-y-6">
+              <div className="space-y-3">
+                <label className="text-[10px] uppercase tracking-widest text-primary font-bold">Featured Showcase Image</label>
+                <div 
+                  onClick={async () => {
+                    const input = document.createElement('input');
+                    input.type = 'file';
+                    input.onchange = async (e: any) => {
+                      const file = e.target.files[0];
+                      if (!file) return;
+                      const formData = new FormData();
+                      formData.append('file', file);
+                      try {
+                        const res = await api.post('/media/upload', formData);
+                        setStackImage(res.data.url);
+                        toast.success('Showcase image updated!');
+                      } catch {
+                        toast.error('Upload failed');
+                      }
+                    };
+                    input.click();
+                  }}
+                  className="border-2 border-dashed border-white/10 rounded-2xl p-4 cursor-pointer hover:border-primary transition-all aspect-video relative overflow-hidden"
+                >
+                  {stackImage ? (
+                    <img src={stackImage} className="w-full h-full object-cover rounded-xl" />
+                  ) : (
+                    <div className="flex flex-col items-center justify-center h-full">
+                      <UploadCloud size={32} className="text-white/20 mb-2" />
+                      <p className="text-white/20 text-[8px] uppercase">Upload Showcase Image</p>
                     </div>
-                    <textarea
-                      value={feat.desc}
-                      onChange={(e) => {
-                        const newF = [...features];
-                        newF[idx].desc = e.target.value;
-                        setFeatures(newF);
-                      }}
-                      className="w-full bg-zinc-900 border border-zinc-800 rounded-lg px-3 py-2 text-xs text-zinc-400 outline-none resize-none"
-                      placeholder="Feature description..."
-                      rows={2}
-                    />
-                  </div>
-                ))}
+                  )}
+                </div>
               </div>
-            </div>
-
-            <div className="space-y-6">
-              <label className="text-xs uppercase tracking-widest text-zinc-500 block">Featured Stack Image</label>
-              <div className="relative group aspect-square rounded-3xl overflow-hidden bg-black border border-zinc-800">
-                {stackImage ? (
-                  <img src={stackImage} className="w-full h-full object-cover opacity-80" />
-                ) : (
-                  <div className="flex items-center justify-center h-full text-zinc-600 italic">No image selected</div>
-                )}
-                <label className="absolute inset-0 flex flex-col items-center justify-center cursor-pointer opacity-0 group-hover:opacity-100 transition-all bg-black/60">
-                  <Upload className="text-white mb-2" />
-                  <span className="text-white text-xs font-bold uppercase tracking-widest">Change Image</span>
-                  <input type="file" className="hidden" onChange={(e) => handleFileUpload(e, setStackImage, 'stack')} />
-                </label>
-                {uploading === 'stack' && (
-                  <div className="absolute inset-0 bg-black/80 flex items-center justify-center">
-                    <Loader2 className="animate-spin text-burgundy" />
-                  </div>
-                )}
+              <div className="space-y-3">
+                <label className="text-[10px] uppercase tracking-widest text-primary font-bold">Image Label / Signature</label>
+                <input 
+                  type="text" 
+                  value={stackImageLabel} 
+                  onChange={(e) => setStackImageLabel(e.target.value)} 
+                  className="w-full bg-black/40 border border-white/10 rounded-xl p-4 text-white text-xs outline-none"
+                  placeholder="Acoustic Engineering"
+                />
               </div>
             </div>
           </div>
-        </div>
 
-        {/* Sonic Superiority / Capabilities Section */}
-        <div className="bg-zinc-900/30 p-8 rounded-3xl border border-zinc-800 space-y-8">
-          <div className="flex justify-between items-center border-b border-zinc-800 pb-4">
-            <h3 className="text-xl font-bold text-white flex items-center gap-2">
-              <Music className="text-burgundy" /> Sonic Superiority
-            </h3>
+          <div className="flex items-center justify-between mb-6">
+            <h4 className="text-[10px] uppercase tracking-widest text-primary font-bold">Individual Feature Cards</h4>
             <button 
-              onClick={() => setCapabilities([...capabilities, { title: 'New Category', desc: '', icon: 'Volume2' }])}
-              className="bg-zinc-800 hover:bg-zinc-700 text-white px-4 py-2 rounded-full text-xs font-bold transition-all flex items-center gap-2"
+              onClick={() => setFeatures([...features, { title: 'New Feature', desc: 'Description...', icon: 'Music' }])}
+              className="px-4 py-2 bg-primary/10 text-primary rounded-xl hover:bg-primary hover:text-black transition-all text-[10px] uppercase font-bold"
             >
-              <Plus size={14} /> ADD CAPABILITY
+              Add Card
             </button>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {capabilities.map((cap, idx) => (
-              <div key={idx} className="bg-black/40 p-6 rounded-2xl border border-zinc-800 relative group">
-                <button 
-                  onClick={() => setCapabilities(capabilities.filter((_, i) => i !== idx))}
-                  className="absolute top-6 right-6 text-zinc-600 hover:text-red-500"
-                >
-                  <Trash2 size={16} />
-                </button>
-                <div className="flex items-center gap-4 mb-4">
-                  <div className="bg-zinc-900 p-3 rounded-xl text-burgundy">
-                    <Volume2 size={24} />
-                  </div>
+            {features.map((item, index) => (
+              <div key={index} className="p-6 bg-black/20 rounded-2xl border border-white/5 space-y-4">
+                <div className="flex justify-between items-start">
                   <input
-                    value={cap.title}
+                    type="text"
+                    value={item.title}
                     onChange={(e) => {
-                      const newC = [...capabilities];
-                      newC[idx].title = e.target.value;
-                      setCapabilities(newC);
+                      const newM = [...features];
+                      newM[index].title = e.target.value;
+                      setFeatures(newM);
                     }}
-                    className="bg-transparent text-lg font-bold text-white outline-none w-full"
-                    placeholder="Capability Title"
+                    className="bg-transparent border-b border-white/10 text-lg font-bold outline-none text-primary"
                   />
+                  <button onClick={() => setFeatures(features.filter((_, i) => i !== index))} className="text-red-500 hover:scale-110 transition-transform">
+                    <Trash2 size={18} />
+                  </button>
                 </div>
                 <textarea
-                  value={cap.desc}
+                  value={item.desc}
                   onChange={(e) => {
-                    const newC = [...capabilities];
-                    newC[idx].desc = e.target.value;
-                    setCapabilities(newC);
+                    const newM = [...features];
+                    newM[index].desc = e.target.value;
+                    setFeatures(newM);
                   }}
-                  className="w-full bg-zinc-900/50 border border-zinc-800 rounded-xl px-4 py-3 text-sm text-zinc-400 outline-none resize-none"
-                  placeholder="Describe this capability..."
-                  rows={3}
+                  className="w-full bg-transparent text-sm text-white/60 outline-none h-20 resize-none"
                 />
+                <div className="flex items-center space-x-2">
+                  <label className="text-[8px] uppercase tracking-widest text-white/30">Icon Key:</label>
+                  <input
+                    type="text"
+                    value={item.icon}
+                    onChange={(e) => {
+                      const newM = [...features];
+                      newM[index].icon = e.target.value;
+                      setFeatures(newM);
+                    }}
+                    className="bg-black/40 border border-white/10 rounded px-2 py-1 text-[10px] text-white/80 outline-none"
+                    placeholder="Waves, Sliders, etc."
+                  />
+                </div>
               </div>
             ))}
           </div>
         </div>
 
-        {/* Technical Specs Section */}
-        <div className="bg-zinc-900/30 p-8 rounded-3xl border border-zinc-800 space-y-6">
-          <div className="flex justify-between items-center border-b border-zinc-800 pb-4">
-            <h3 className="text-xl font-bold text-white flex items-center gap-2">
-              <Settings className="text-burgundy" /> Technical Standards
-            </h3>
-            <button 
-              onClick={() => setSpecs([...specs, { label: 'New Spec', value: '' }])}
-              className="text-burgundy hover:text-white flex items-center gap-2 text-xs font-bold"
-            >
-              <Plus size={14} /> ADD SPEC
-            </button>
+        {/* WORKS GALLERY */}
+        <div className="bg-white dark:bg-white/5 backdrop-blur-xl border border-black/10 dark:border-white/10 rounded-[2rem] p-10">
+          <div className="flex items-center space-x-4 mb-8">
+            <div className="p-3 bg-primary/10 rounded-xl text-primary"><Grid size={24} /></div>
+            <h3 className="font-display text-2xl font-bold text-black dark:text-white">Sound Works Gallery</h3>
           </div>
 
-          <div className="space-y-4 max-w-2xl">
-            {specs.map((spec, idx) => (
-              <div key={idx} className="flex gap-4 items-center group">
-                <input
-                  value={spec.label}
-                  onChange={(e) => {
-                    const newS = [...specs];
-                    newS[idx].label = e.target.value;
-                    setSpecs(newS);
-                  }}
-                  className="flex-1 bg-black border border-zinc-800 rounded-xl px-4 py-3 text-sm text-white"
-                  placeholder="Label (e.g. Hardware)"
-                />
-                <input
-                  value={spec.value}
-                  onChange={(e) => {
-                    const newS = [...specs];
-                    newS[idx].value = e.target.value;
-                    setSpecs(newS);
-                  }}
-                  className="flex-1 bg-black border border-zinc-800 rounded-xl px-4 py-3 text-sm text-burgundy font-bold"
-                  placeholder="Value"
-                />
-                <button 
-                  onClick={() => setSpecs(specs.filter((_, i) => i !== idx))}
-                  className="p-3 text-zinc-600 hover:text-red-500"
-                >
-                  <Trash2 size={16} />
-                </button>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+            {gallery.map((item, index) => (
+              <div key={index} className="relative group aspect-[4/5] rounded-xl overflow-hidden border border-white/5">
+                <img src={item.url} className="w-full h-full object-cover" />
+                <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-all flex flex-col items-center justify-center p-4">
+                  <input
+                    type="text"
+                    value={item.title}
+                    onChange={(e) => {
+                      const newGallery = [...gallery];
+                      newGallery[index].title = e.target.value;
+                      setGallery(newGallery);
+                    }}
+                    className="w-full bg-black/40 border border-white/20 rounded-md text-[8px] p-2 text-white outline-none mb-2 text-center"
+                  />
+                  <button
+                    onClick={() => setGallery(gallery.filter((_, i) => i !== index))}
+                    className="p-2 bg-red-500/20 text-red-500 rounded-full hover:bg-red-500 transition-all"
+                  >
+                    <Trash2 size={16} />
+                  </button>
+                </div>
               </div>
             ))}
+            
+            <div {...getGalleryProps()} className="border-2 border-dashed border-white/10 rounded-xl flex flex-col items-center justify-center cursor-pointer hover:border-primary transition-all aspect-[4/5]">
+              <input {...getGalleryInput()} />
+              <Plus size={32} className="text-white/20" />
+              <p className="text-white/20 text-[8px] uppercase tracking-widest mt-2">Add Works</p>
+            </div>
           </div>
+        </div>
       </div>
     </div>
   );
-};
-
-export default ManageSound;
+}
