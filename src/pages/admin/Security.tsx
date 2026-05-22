@@ -1,13 +1,18 @@
 import { useState } from 'react';
 import api from '../../lib/api';
 import { toast } from 'sonner';
-import { ShieldCheck, Mail, Lock, Check } from 'lucide-react';
+import { ShieldCheck, Mail, Lock, Eye, EyeOff } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 export default function Security() {
   const [emailForm, setEmailForm] = useState({ currentPassword: '', newEmail: '' });
   const [passForm, setPassForm] = useState({ currentPassword: '', newPassword: '', confirmPassword: '' });
   const [loading, setLoading] = useState(false);
+
+  const [showIdentityPass, setShowIdentityPass] = useState(false);
+  const [showKeyCurrent, setShowKeyCurrent] = useState(false);
+  const [showKeyNew, setShowKeyNew] = useState(false);
+  const [showKeyConfirm, setShowKeyConfirm] = useState(false);
 
   const handleUpdateEmail = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -24,7 +29,11 @@ export default function Security() {
       toast.success('Admin identity updated successfully');
       setEmailForm({ currentPassword: '', newEmail: '' });
     } catch (error: any) {
-      toast.error(error.response?.data?.message || 'Update failed');
+      if (error.response?.data?.errors?.length > 0) {
+        error.response.data.errors.forEach((err: any) => toast.error(err.message));
+      } else {
+        toast.error(error.response?.data?.message || 'Update failed');
+      }
     } finally {
       setLoading(false);
     }
@@ -49,7 +58,11 @@ export default function Security() {
         window.location.href = '/admin/login';
       }, 2000);
     } catch (error: any) {
-      toast.error(error.response?.data?.message || 'Update failed');
+      if (error.response?.data?.errors?.length > 0) {
+        error.response.data.errors.forEach((err: any) => toast.error(err.message));
+      } else {
+        toast.error(error.response?.data?.message || 'Update failed');
+      }
     } finally {
       setLoading(false);
     }
@@ -82,13 +95,22 @@ export default function Security() {
           <form onSubmit={handleUpdateEmail} className="space-y-6">
             <div className="space-y-2">
               <label className="text-[9px] uppercase tracking-widest text-[#D4af37] font-black ml-1">Current Password</label>
-              <input 
-                type="password" 
-                value={emailForm.currentPassword}
-                onChange={(e) => setEmailForm({...emailForm, currentPassword: e.target.value})}
-                className="w-full bg-transparent dark:bg-black/40 border border-black/10 dark:border-black/10 dark:border-white/10 rounded-xl p-4 text-black dark:text-white focus:border-primary/50 outline-none transition-all font-body text-sm"
-                placeholder="Verify current key..."
-              />
+              <div className="relative">
+                <input 
+                  type={showIdentityPass ? "text" : "password"} 
+                  value={emailForm.currentPassword}
+                  onChange={(e) => setEmailForm({...emailForm, currentPassword: e.target.value})}
+                  className="w-full bg-transparent dark:bg-black/40 border border-black/10 dark:border-black/10 dark:border-white/10 rounded-xl p-4 pr-12 text-black dark:text-white focus:border-primary/50 outline-none transition-all font-body text-sm"
+                  placeholder="Verify current key..."
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowIdentityPass(!showIdentityPass)}
+                  className="absolute right-4 top-1/2 -translate-y-1/2 text-black/40 hover:text-black dark:text-white/40 dark:hover:text-white transition-colors"
+                >
+                  {showIdentityPass ? <EyeOff size={18} /> : <Eye size={18} />}
+                </button>
+              </div>
             </div>
             <div className="space-y-2">
               <label className="text-[9px] uppercase tracking-widest text-[#D4af37] font-black ml-1">New Admin Email</label>
@@ -124,34 +146,61 @@ export default function Security() {
           <form onSubmit={handleUpdatePassword} className="space-y-6">
             <div className="space-y-2">
               <label className="text-[9px] uppercase tracking-widest text-[#D4af37] font-black ml-1">Current Password</label>
-              <input 
-                type="password" 
-                value={passForm.currentPassword}
-                onChange={(e) => setPassForm({...passForm, currentPassword: e.target.value})}
-                className="w-full bg-transparent dark:bg-black/40 border border-black/10 dark:border-black/10 dark:border-white/10 rounded-xl p-4 text-black dark:text-white focus:border-primary/50 outline-none transition-all font-body text-sm"
-                placeholder="Current key..."
-              />
+              <div className="relative">
+                <input 
+                  type={showKeyCurrent ? "text" : "password"} 
+                  value={passForm.currentPassword}
+                  onChange={(e) => setPassForm({...passForm, currentPassword: e.target.value})}
+                  className="w-full bg-transparent dark:bg-black/40 border border-black/10 dark:border-black/10 dark:border-white/10 rounded-xl p-4 pr-12 text-black dark:text-white focus:border-primary/50 outline-none transition-all font-body text-sm"
+                  placeholder="Current key..."
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowKeyCurrent(!showKeyCurrent)}
+                  className="absolute right-4 top-1/2 -translate-y-1/2 text-black/40 hover:text-black dark:text-white/40 dark:hover:text-white transition-colors"
+                >
+                  {showKeyCurrent ? <EyeOff size={18} /> : <Eye size={18} />}
+                </button>
+              </div>
             </div>
             <div className="space-y-4 pt-2 border-t border-black/5 dark:border-black/5 dark:border-white/5">
               <div className="space-y-2">
                 <label className="text-[9px] uppercase tracking-widest text-[#D4af37] font-black ml-1">New Password</label>
-                <input 
-                  type="password" 
-                  value={passForm.newPassword}
-                  onChange={(e) => setPassForm({...passForm, newPassword: e.target.value})}
-                  className="w-full bg-transparent dark:bg-black/40 border border-black/10 dark:border-black/10 dark:border-white/10 rounded-xl p-4 text-black dark:text-white focus:border-primary/50 outline-none transition-all font-body text-sm"
-                  placeholder="Master key..."
-                />
+                <div className="relative">
+                  <input 
+                    type={showKeyNew ? "text" : "password"} 
+                    value={passForm.newPassword}
+                    onChange={(e) => setPassForm({...passForm, newPassword: e.target.value})}
+                    className="w-full bg-transparent dark:bg-black/40 border border-black/10 dark:border-black/10 dark:border-white/10 rounded-xl p-4 pr-12 text-black dark:text-white focus:border-primary/50 outline-none transition-all font-body text-sm"
+                    placeholder="Master key..."
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowKeyNew(!showKeyNew)}
+                    className="absolute right-4 top-1/2 -translate-y-1/2 text-black/40 hover:text-black dark:text-white/40 dark:hover:text-white transition-colors"
+                  >
+                    {showKeyNew ? <EyeOff size={18} /> : <Eye size={18} />}
+                  </button>
+                </div>
               </div>
               <div className="space-y-2">
                 <label className="text-[9px] uppercase tracking-widest text-[#D4af37] font-black ml-1">Confirm New Password</label>
-                <input 
-                  type="password" 
-                  value={passForm.confirmPassword}
-                  onChange={(e) => setPassForm({...passForm, confirmPassword: e.target.value})}
-                  className="w-full bg-transparent dark:bg-black/40 border border-black/10 dark:border-black/10 dark:border-white/10 rounded-xl p-4 text-black dark:text-white focus:border-primary/50 outline-none transition-all font-body text-sm"
-                  placeholder="Repeat master key..."
-                />
+                <div className="relative">
+                  <input 
+                    type={showKeyConfirm ? "text" : "password"} 
+                    value={passForm.confirmPassword}
+                    onChange={(e) => setPassForm({...passForm, confirmPassword: e.target.value})}
+                    className="w-full bg-transparent dark:bg-black/40 border border-black/10 dark:border-black/10 dark:border-white/10 rounded-xl p-4 pr-12 text-black dark:text-white focus:border-primary/50 outline-none transition-all font-body text-sm"
+                    placeholder="Repeat master key..."
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowKeyConfirm(!showKeyConfirm)}
+                    className="absolute right-4 top-1/2 -translate-y-1/2 text-black/40 hover:text-black dark:text-white/40 dark:hover:text-white transition-colors"
+                  >
+                    {showKeyConfirm ? <EyeOff size={18} /> : <Eye size={18} />}
+                  </button>
+                </div>
               </div>
             </div>
             <button 
