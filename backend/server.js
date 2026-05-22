@@ -52,13 +52,13 @@ app.use(cors({
 // ─── 3. Helmet — all security headers enabled ─────────────────────────────────
 const cspDirectives = {
   defaultSrc:     ["'self'"],
-  scriptSrc:      ["'self'"],
+  scriptSrc:      ["'self'", "https://www.instagram.com"],
   styleSrc:       ["'self'", "'unsafe-inline'"],
   imgSrc:         ["'self'", 'data:', 'https://res.cloudinary.com', 'https://www.mirasco.in'],
   mediaSrc:       ["'self'", 'https://res.cloudinary.com'],
   connectSrc:     ["'self'", 'https://api.mirasco.in'],
   fontSrc:        ["'self'", 'https://fonts.gstatic.com'],
-  frameSrc:       ["'none'"],
+  frameSrc:       ["'self'", "https://www.instagram.com"],
   objectSrc:      ["'none'"],
   baseUri:        ["'self'"],
   formAction:     ["'self'"],
