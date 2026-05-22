@@ -178,10 +178,8 @@ app.use('/api', (req, res, next) => {
 
 // ─── 11. Request logger (sanitized — no sensitive data) ──────────────────────
 app.use((req, _res, next) => {
-  if (!IS_PROD) {
-    // Only log in dev — never log auth headers or body in prod
-    console.log(`[${new Date().toISOString()}] ${req.method} ${req.path}`);
-  }
+  // Always log method and path (no sensitive auth headers or body)
+  console.log(`[${new Date().toISOString()}] ${req.method} ${req.path}`);
   next();
 });
 
