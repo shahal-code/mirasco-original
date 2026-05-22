@@ -2,7 +2,11 @@ import axios from 'axios';
 
 // In production (Vercel), use the Render backend URL.
 // In development, use the local Vite proxy (/api → localhost:5000).
-const BASE_URL = import.meta.env.VITE_API_URL || '/api';
+const BASE_URL =
+  import.meta.env.VITE_API_URL ||
+  (import.meta.env.PROD
+    ? 'https://mirasco-original.onrender.com/api'
+    : '/api');
 console.log('📡 API Base URL:', BASE_URL);
 
 const api = axios.create({
