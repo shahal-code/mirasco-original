@@ -38,8 +38,8 @@ const allowedOrigins = IS_PROD ? PROD_ORIGINS : DEV_ORIGINS;
 
 app.use(cors({
   origin: (origin, callback) => {
-    // Allow server-to-server requests (no origin) only in dev
-    if (!origin && !IS_PROD) return callback(null, true);
+    // Allow requests with no origin (like mobile apps, curl, or Render health checks)
+    if (!origin) return callback(null, true);
     if (allowedOrigins.includes(origin)) return callback(null, true);
     return callback(new Error(`CORS policy: origin '${origin}' not allowed`));
   },
