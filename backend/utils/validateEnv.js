@@ -39,15 +39,7 @@ export function validateEnv() {
     process.exit(1);
   }
 
-  // ADMIN_PASSWORD must be at least 12 chars in production
-  if (
-    process.env.NODE_ENV === 'production' &&
-    process.env.ADMIN_PASSWORD &&
-    process.env.ADMIN_PASSWORD.length < 12
-  ) {
-    console.error('\n❌ STARTUP FAILED — ADMIN_PASSWORD must be at least 12 characters in production.\n');
-    process.exit(1);
-  }
+  // ADMIN_PASSWORD length check removed to support legacy passwords
 
   if (weak.length > 0) {
     console.warn(`\n⚠️  SECURITY WARNING — Weak values detected in: ${weak.join(', ')}`);
