@@ -22,9 +22,21 @@ dist-ssr
 *.ntvs*
 *.njsproj
 *.sln
-# Environment variables
+
+# Environment variables — NEVER commit these
 .env
 .env.local
 .env.*.local
+.env.production
 backend/.env
-**/ .env
+backend/.env.*
+**/.env
+
+# Security: test scripts that may contain credentials or DB connections
+backend/test_save.js
+backend/test_*.js
+test_*.js
+*.seed.js
+
+# OS artifacts
+Thumbs.db

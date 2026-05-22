@@ -3,18 +3,23 @@ import {
   getBookings,
   createBooking,
   updateBookingStatus,
-  deleteBooking
+  deleteBooking,
 } from '../controllers/booking.controller.js';
 import { protectRoute } from '../middleware/auth.middleware.js';
+import {
+  validateCreateBooking,
+  validateMongoId,
+  validateStatusUpdate,
+} from '../middleware/validate.middleware.js';
 
 const router = express.Router();
 
 router.route('/')
   .get(protectRoute, getBookings)
-  .post(createBooking); // Public route for users to submit
+  .post(validateCreateBooking, createBooking); // Public — but fully validated
 
 router.route('/:id')
-  .put(protectRoute, updateBookingStatus)
-  .delete(protectRoute, deleteBooking);
+  .put(protectRoute, validateMongoId, validateStatusUpdate, updateBookingStatus)
+  .delete(protectRoute, validateMongoId, deleteBooking);
 
 export default router;

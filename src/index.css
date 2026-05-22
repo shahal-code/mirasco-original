@@ -5,7 +5,7 @@
 @tailwind utilities;
 
 @layer base {
-  :root {
+  :root, .dark {
     --background: 0 0% 5%; /* Obsidian */
     --foreground: 45 40% 98%; /* Pearl */
 
@@ -52,6 +52,55 @@
     --sidebar-accent-foreground: 45 40% 98%;
     --sidebar-border: 0 0% 15%;
     --sidebar-ring: 38 45% 81%;
+  }
+
+  .light {
+    --background: 40 15% 96%; /* Warm Pearl / Cream */
+    --foreground: 0 0% 5%; /* Obsidian */
+
+    --card: 40 20% 98%; /* Slightly lighter warm card */
+    --card-foreground: 0 0% 5%;
+
+    --popover: 40 20% 98%;
+    --popover-foreground: 0 0% 5%;
+
+    --primary: 38 45% 50%; /* Darker Gold for visibility on light */
+    --primary-foreground: 0 0% 98%;
+
+    --secondary: 40 15% 92%; /* Warm grey-beige */
+    --secondary-foreground: 0 0% 9%;
+
+    --muted: 40 15% 92%;
+    --muted-foreground: 40 5% 45%;
+
+    --accent: 38 45% 90%; /* Gold tinted */
+    --accent-foreground: 0 0% 9%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 40 15% 88%;
+    --input: 40 15% 88%;
+    --ring: 38 45% 50%;
+
+    --radius: 1.5rem;
+
+    --gold: 38 45% 50%;
+    --gold-light: 38 45% 70%;
+    --gold-dark: 38 45% 30%;
+    --cream: 45 40% 96%;
+    --charcoal: 0 0% 5%;
+    --glass: 40 20% 98%;
+    --glow-gold: 38 45% 50% / 0.15;
+
+    --sidebar-background: 40 15% 96%;
+    --sidebar-foreground: 0 0% 5%;
+    --sidebar-primary: 38 45% 50%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 40 15% 92%;
+    --sidebar-accent-foreground: 0 0% 5%;
+    --sidebar-border: 40 15% 88%;
+    --sidebar-ring: 38 45% 50%;
   }
 }
 

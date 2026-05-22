@@ -107,7 +107,7 @@ export default function ManageAbout() {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div>
           <h2 className="font-display text-4xl font-bold text-black dark:text-white">About Section <span className="text-primary italic">Customization</span></h2>
-          <p className="text-black/90 dark:text-white/40 font-body text-[10px] uppercase tracking-[0.4em] mt-2">Manage your philosophy and brand heritage</p>
+          <p className="text-black/90 dark:text-black/50 dark:text-white/40 font-body text-[10px] uppercase tracking-[0.4em] mt-2">Manage your philosophy and brand heritage</p>
         </div>
         <button
           onClick={handleSaveAll}
@@ -121,7 +121,7 @@ export default function ManageAbout() {
 
       <div className="grid grid-cols-1 gap-10">
         {/* Main Content */}
-        <div className="bg-white dark:bg-white/5 backdrop-blur-xl border border-black/10 dark:border-white/10 rounded-[2rem] p-10">
+        <div className="bg-white dark:bg-white shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:bg-white/5 dark:shadow-none backdrop-blur-xl border border-black/10 dark:border-black/10 dark:border-white/10 rounded-[2rem] p-10">
           <div className="flex items-center space-x-4 mb-8">
             <div className="p-3 bg-primary/10 rounded-xl text-primary">
               <Info size={24} />
@@ -136,7 +136,7 @@ export default function ManageAbout() {
                 type="text"
                 value={aboutHeadline}
                 onChange={(e) => setAboutHeadline(e.target.value)}
-                className="w-full bg-transparent dark:bg-black/40 border border-black/10 dark:border-white/10 rounded-2xl p-6 text-black dark:text-white outline-none font-display text-2xl italic"
+                className="w-full bg-transparent dark:bg-black/40 border border-black/10 dark:border-black/10 dark:border-white/10 rounded-2xl p-6 text-black dark:text-white outline-none font-display text-2xl italic"
                 placeholder="Directing the Extraordinary."
               />
             </div>
@@ -145,7 +145,7 @@ export default function ManageAbout() {
               <textarea
                 value={aboutDescription}
                 onChange={(e) => setAboutDescription(e.target.value)}
-                className="w-full bg-transparent dark:bg-black/40 border border-black/10 dark:border-white/10 rounded-2xl p-6 text-black dark:text-white outline-none font-body text-sm leading-relaxed"
+                className="w-full bg-transparent dark:bg-black/40 border border-black/10 dark:border-black/10 dark:border-white/10 rounded-2xl p-6 text-black dark:text-white outline-none font-body text-sm leading-relaxed"
                 rows={3}
               />
             </div>
@@ -154,7 +154,7 @@ export default function ManageAbout() {
               <textarea
                 value={aboutParagraph}
                 onChange={(e) => setAboutParagraph(e.target.value)}
-                className="w-full bg-transparent dark:bg-black/40 border border-black/10 dark:border-white/10 rounded-2xl p-6 text-black dark:text-white outline-none font-body text-sm leading-relaxed"
+                className="w-full bg-transparent dark:bg-black/40 border border-black/10 dark:border-black/10 dark:border-white/10 rounded-2xl p-6 text-black dark:text-white outline-none font-body text-sm leading-relaxed"
                 rows={5}
               />
             </div>
@@ -163,7 +163,7 @@ export default function ManageAbout() {
 
         {/* Media & Since Box */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
-          <div className="bg-white dark:bg-white/5 backdrop-blur-xl border border-black/10 dark:border-white/10 rounded-[2rem] p-10">
+          <div className="bg-white dark:bg-white shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:bg-white/5 dark:shadow-none backdrop-blur-xl border border-black/10 dark:border-black/10 dark:border-white/10 rounded-[2rem] p-10">
             <div className="flex items-center space-x-4 mb-8">
               <div className="p-3 bg-primary/10 rounded-xl text-primary">
                 <ImageIcon size={24} />
@@ -174,7 +174,7 @@ export default function ManageAbout() {
             <div
               {...getRootProps()}
               className={`border-2 border-dashed rounded-2xl p-8 text-center cursor-pointer transition-all ${
-                isDragActive ? 'border-primary bg-primary/10' : 'border-black/10 dark:border-white/10'
+                isDragActive ? 'border-primary bg-primary/10' : 'border-black/10 dark:border-black/10 dark:border-white/10'
               }`}
             >
               <input {...getInputProps()} />
@@ -182,19 +182,19 @@ export default function ManageAbout() {
                 <div className="relative group">
                   <img src={aboutImage} alt="Preview" className="w-full aspect-[4/5] object-cover rounded-xl" />
                   <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-all rounded-xl">
-                    <p className="text-white text-xs font-bold uppercase tracking-widest">Click to Change</p>
+                    <p className="text-black dark:text-white text-xs font-bold uppercase tracking-widest">Click to Change</p>
                   </div>
                 </div>
               ) : (
                 <div className="py-12 flex flex-col items-center">
-                  <UploadCloud size={40} className="text-white/20 mb-4" />
-                  <p className="text-white/40 text-xs uppercase tracking-widest">Upload Portrait Image</p>
+                  <UploadCloud size={40} className="text-black/30 dark:text-white/20 mb-4" />
+                  <p className="text-black/50 dark:text-white/40 text-xs uppercase tracking-widest">Upload Portrait Image</p>
                 </div>
               )}
             </div>
           </div>
 
-          <div className="bg-white dark:bg-white/5 backdrop-blur-xl border border-black/10 dark:border-white/10 rounded-[2rem] p-10">
+          <div className="bg-white dark:bg-white shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:bg-white/5 dark:shadow-none backdrop-blur-xl border border-black/10 dark:border-black/10 dark:border-white/10 rounded-[2rem] p-10">
             <div className="flex items-center space-x-4 mb-8">
               <div className="p-3 bg-primary/10 rounded-xl text-primary">
                 <Award size={24} />
@@ -209,7 +209,7 @@ export default function ManageAbout() {
                   type="text"
                   value={sinceYear}
                   onChange={(e) => setSinceYear(e.target.value)}
-                  className="w-full bg-transparent dark:bg-black/40 border border-black/10 dark:border-white/10 rounded-xl p-4 text-black dark:text-white font-display text-2xl outline-none"
+                  className="w-full bg-transparent dark:bg-black/40 border border-black/10 dark:border-black/10 dark:border-white/10 rounded-xl p-4 text-black dark:text-white font-display text-2xl outline-none"
                   placeholder="2014"
                 />
               </div>
@@ -218,7 +218,7 @@ export default function ManageAbout() {
                 <textarea
                   value={sinceText}
                   onChange={(e) => setSinceText(e.target.value)}
-                  className="w-full bg-transparent dark:bg-black/40 border border-black/10 dark:border-white/10 rounded-xl p-4 text-black dark:text-white outline-none font-body text-xs uppercase tracking-widest"
+                  className="w-full bg-transparent dark:bg-black/40 border border-black/10 dark:border-black/10 dark:border-white/10 rounded-xl p-4 text-black dark:text-white outline-none font-body text-xs uppercase tracking-widest"
                   rows={4}
                 />
               </div>
@@ -227,7 +227,7 @@ export default function ManageAbout() {
         </div>
 
         {/* Features Row */}
-        <div className="bg-white dark:bg-white/5 backdrop-blur-xl border border-black/10 dark:border-white/10 rounded-[2rem] p-10">
+        <div className="bg-white dark:bg-white shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:bg-white/5 dark:shadow-none backdrop-blur-xl border border-black/10 dark:border-black/10 dark:border-white/10 rounded-[2rem] p-10">
           <div className="flex items-center space-x-4 mb-8">
             <div className="p-3 bg-primary/10 rounded-xl text-primary">
               <Sparkles size={24} />
@@ -237,12 +237,12 @@ export default function ManageAbout() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {features.map((feature, i) => (
-              <div key={i} className="p-6 bg-black/20 border border-white/5 rounded-2xl space-y-4">
+              <div key={i} className="p-6 bg-transparent dark:bg-black/20 border border-black/5 dark:border-white/5 rounded-2xl space-y-4">
                 <div className="flex items-center gap-2">
                   <div className="p-2 bg-primary/20 rounded-lg text-primary">
                     {i === 0 ? <Target size={16} /> : i === 1 ? <Sparkles size={16} /> : <Award size={16} />}
                   </div>
-                  <span className="font-body text-[10px] uppercase tracking-widest text-white/40 font-black">Pillar {i + 1}</span>
+                  <span className="font-body text-[10px] uppercase tracking-widest text-black/50 dark:text-white/40 font-black">Pillar {i + 1}</span>
                 </div>
                 <input
                   type="text"
@@ -252,7 +252,7 @@ export default function ManageAbout() {
                     newFeatures[i].title = e.target.value;
                     setFeatures(newFeatures);
                   }}
-                  className="w-full bg-transparent border-b border-white/10 p-2 text-white font-display text-lg italic outline-none"
+                  className="w-full bg-transparent border-b border-black/10 dark:border-white/10 p-2 text-black dark:text-white font-display text-lg italic outline-none"
                   placeholder="Title"
                 />
                 <textarea
@@ -262,7 +262,7 @@ export default function ManageAbout() {
                     newFeatures[i].description = e.target.value;
                     setFeatures(newFeatures);
                   }}
-                  className="w-full bg-transparent p-2 text-white/60 font-body text-[10px] leading-relaxed outline-none"
+                  className="w-full bg-transparent p-2 text-black/70 dark:text-white/60 font-body text-[10px] leading-relaxed outline-none"
                   rows={4}
                   placeholder="Description..."
                 />

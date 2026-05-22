@@ -144,7 +144,7 @@ export default function ManageStages() {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div>
           <h2 className="font-display text-4xl font-bold text-black dark:text-white">Stages <span className="text-primary italic">Manager</span></h2>
-          <p className="text-black/90 dark:text-white/40 font-body text-[10px] uppercase tracking-[0.4em] mt-2">Design your architectural showcase</p>
+          <p className="text-black/90 dark:text-black/50 dark:text-white/40 font-body text-[10px] uppercase tracking-[0.4em] mt-2">Design your architectural showcase</p>
         </div>
         <button
           onClick={handleSaveAll}
@@ -158,7 +158,7 @@ export default function ManageStages() {
 
       <div className="grid grid-cols-1 gap-10">
         {/* HERO CONFIG */}
-        <div className="bg-white dark:bg-white/5 backdrop-blur-xl border border-black/10 dark:border-white/10 rounded-[2rem] p-10">
+        <div className="bg-white dark:bg-white shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:bg-white/5 dark:shadow-none backdrop-blur-xl border border-black/10 dark:border-black/10 dark:border-white/10 rounded-[2rem] p-10">
           <div className="flex items-center space-x-4 mb-8">
             <div className="p-3 bg-primary/10 rounded-xl text-primary"><ImageIcon size={24} /></div>
             <h3 className="font-display text-2xl font-bold text-black dark:text-white">Hero Background & Text</h3>
@@ -172,7 +172,7 @@ export default function ManageStages() {
                   type="text"
                   value={headline}
                   onChange={(e) => setHeadline(e.target.value)}
-                  className="w-full bg-transparent dark:bg-black/40 border border-black/10 dark:border-white/10 rounded-2xl p-6 text-black dark:text-white outline-none font-display text-2xl italic"
+                  className="w-full bg-transparent dark:bg-black/40 border border-black/10 dark:border-black/10 dark:border-white/10 rounded-2xl p-6 text-black dark:text-white outline-none font-display text-2xl italic"
                   placeholder="Stage Architecture"
                 />
               </div>
@@ -181,25 +181,25 @@ export default function ManageStages() {
                 <textarea
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
-                  className="w-full bg-transparent dark:bg-black/40 border border-black/10 dark:border-white/10 rounded-2xl p-6 text-black dark:text-white outline-none font-body text-sm"
+                  className="w-full bg-transparent dark:bg-black/40 border border-black/10 dark:border-black/10 dark:border-white/10 rounded-2xl p-6 text-black dark:text-white outline-none font-body text-sm"
                   rows={3}
                 />
               </div>
             </div>
 
-            <div {...getHeroProps()} className="border-2 border-dashed border-white/10 rounded-2xl p-4 cursor-pointer hover:border-primary transition-all">
+            <div {...getHeroProps()} className="border-2 border-dashed border-black/10 dark:border-white/10 rounded-2xl p-4 cursor-pointer hover:border-primary transition-all">
               <input {...getHeroInput()} />
               {heroImage ? (
                 <div className="relative aspect-video">
                   <img src={heroImage} className="w-full h-full object-cover rounded-xl" />
-                  <div className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity">
-                    <p className="text-white text-[10px] font-bold uppercase tracking-widest">Change Background</p>
+                  <div className="absolute inset-0 bg-transparent dark:bg-black/40 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity">
+                    <p className="text-black dark:text-white text-[10px] font-bold uppercase tracking-widest">Change Background</p>
                   </div>
                 </div>
               ) : (
                 <div className="flex flex-col items-center justify-center py-20">
-                  <UploadCloud size={40} className="text-white/20 mb-4" />
-                  <p className="text-white/40 text-[10px] uppercase tracking-widest">Upload Hero Image</p>
+                  <UploadCloud size={40} className="text-black/30 dark:text-white/20 mb-4" />
+                  <p className="text-black/50 dark:text-white/40 text-[10px] uppercase tracking-widest">Upload Hero Image</p>
                 </div>
               )}
             </div>
@@ -207,7 +207,7 @@ export default function ManageStages() {
         </div>
 
         {/* MATERIALS SECTION */}
-        <div className="bg-white dark:bg-white/5 backdrop-blur-xl border border-black/10 dark:border-white/10 rounded-[2rem] p-10">
+        <div className="bg-white dark:bg-white shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:bg-white/5 dark:shadow-none backdrop-blur-xl border border-black/10 dark:border-black/10 dark:border-white/10 rounded-[2rem] p-10">
           <div className="flex items-center justify-between mb-8">
             <div className="flex items-center space-x-4">
               <div className="p-3 bg-primary/10 rounded-xl text-primary"><Plus size={24} /></div>
@@ -215,7 +215,7 @@ export default function ManageStages() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 mb-10 border-b border-white/5 pb-10">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 mb-10 border-b border-black/5 dark:border-white/5 pb-10">
             <div className="space-y-6">
               <div className="space-y-3">
                 <label className="text-[10px] uppercase tracking-widest text-primary font-bold">Section Subheadline</label>
@@ -223,7 +223,7 @@ export default function ManageStages() {
                   type="text" 
                   value={materialsSubheadline} 
                   onChange={(e) => setMaterialsSubheadline(e.target.value)} 
-                  className="w-full bg-black/40 border border-white/10 rounded-xl p-4 text-white outline-none"
+                  className="w-full bg-transparent dark:bg-black/40 border border-black/10 dark:border-white/10 rounded-xl p-4 text-black dark:text-white outline-none"
                   placeholder="Material Excellence"
                 />
               </div>
@@ -233,7 +233,7 @@ export default function ManageStages() {
                   type="text" 
                   value={materialsHeadline} 
                   onChange={(e) => setMaterialsHeadline(e.target.value)} 
-                  className="w-full bg-black/40 border border-white/10 rounded-xl p-4 text-white font-display text-2xl italic outline-none"
+                  className="w-full bg-transparent dark:bg-black/40 border border-black/10 dark:border-white/10 rounded-xl p-4 text-black dark:text-white font-display text-2xl italic outline-none"
                   placeholder="The Fabric of Grandeur"
                 />
               </div>
@@ -242,7 +242,7 @@ export default function ManageStages() {
                 <textarea 
                   value={materialsDescription} 
                   onChange={(e) => setMaterialsDescription(e.target.value)} 
-                  className="w-full bg-black/40 border border-white/10 rounded-xl p-4 text-white text-sm outline-none h-32"
+                  className="w-full bg-transparent dark:bg-black/40 border border-black/10 dark:border-white/10 rounded-xl p-4 text-black dark:text-white text-sm outline-none h-32"
                 />
               </div>
             </div>
@@ -269,14 +269,14 @@ export default function ManageStages() {
                     };
                     input.click();
                   }}
-                  className="border-2 border-dashed border-white/10 rounded-2xl p-4 cursor-pointer hover:border-primary transition-all aspect-video relative overflow-hidden"
+                  className="border-2 border-dashed border-black/10 dark:border-white/10 rounded-2xl p-4 cursor-pointer hover:border-primary transition-all aspect-video relative overflow-hidden"
                 >
                   {materialsMainImage ? (
                     <img src={materialsMainImage} className="w-full h-full object-cover rounded-xl" />
                   ) : (
                     <div className="flex flex-col items-center justify-center h-full">
-                      <UploadCloud size={32} className="text-white/20 mb-2" />
-                      <p className="text-white/20 text-[8px] uppercase">Upload Showcase Image</p>
+                      <UploadCloud size={32} className="text-black/30 dark:text-white/20 mb-2" />
+                      <p className="text-black/30 dark:text-white/20 text-[8px] uppercase">Upload Showcase Image</p>
                     </div>
                   )}
                 </div>
@@ -287,7 +287,7 @@ export default function ManageStages() {
                   type="text" 
                   value={materialsImageLabel} 
                   onChange={(e) => setMaterialsImageLabel(e.target.value)} 
-                  className="w-full bg-black/40 border border-white/10 rounded-xl p-4 text-white text-xs outline-none"
+                  className="w-full bg-transparent dark:bg-black/40 border border-black/10 dark:border-white/10 rounded-xl p-4 text-black dark:text-white text-xs outline-none"
                   placeholder="Bespoke Drape Artistry"
                 />
               </div>
@@ -306,7 +306,7 @@ export default function ManageStages() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {materials.map((item, index) => (
-              <div key={index} className="p-6 bg-black/20 rounded-2xl border border-white/5 space-y-4">
+              <div key={index} className="p-6 bg-transparent dark:bg-black/20 rounded-2xl border border-black/5 dark:border-white/5 space-y-4">
                 <div className="flex justify-between items-start">
                   <input
                     type="text"
@@ -316,7 +316,7 @@ export default function ManageStages() {
                       newM[index].title = e.target.value;
                       setMaterials(newM);
                     }}
-                    className="bg-transparent border-b border-white/10 text-lg font-bold outline-none text-primary"
+                    className="bg-transparent border-b border-black/10 dark:border-white/10 text-lg font-bold outline-none text-primary"
                   />
                   <button onClick={() => setMaterials(materials.filter((_, i) => i !== index))} className="text-red-500 hover:scale-110 transition-transform">
                     <Trash2 size={18} />
@@ -329,10 +329,10 @@ export default function ManageStages() {
                     newM[index].desc = e.target.value;
                     setMaterials(newM);
                   }}
-                  className="w-full bg-transparent text-sm text-white/60 outline-none h-20 resize-none"
+                  className="w-full bg-transparent text-sm text-black/70 dark:text-white/60 outline-none h-20 resize-none"
                 />
                 <div className="flex items-center space-x-2">
-                  <label className="text-[8px] uppercase tracking-widest text-white/30">Icon Key:</label>
+                  <label className="text-[8px] uppercase tracking-widest text-black/40 dark:text-white/30">Icon Key:</label>
                   <input
                     type="text"
                     value={item.icon}
@@ -341,7 +341,7 @@ export default function ManageStages() {
                       newM[index].icon = e.target.value;
                       setMaterials(newM);
                     }}
-                    className="bg-black/40 border border-white/10 rounded px-2 py-1 text-[10px] text-white/80 outline-none"
+                    className="bg-transparent dark:bg-black/40 border border-black/10 dark:border-white/10 rounded px-2 py-1 text-[10px] text-black/90 dark:text-white/80 outline-none"
                     placeholder="layers, wind, etc."
                   />
                 </div>
@@ -351,7 +351,7 @@ export default function ManageStages() {
         </div>
 
         {/* WORKS GALLERY */}
-        <div className="bg-white dark:bg-white/5 backdrop-blur-xl border border-black/10 dark:border-white/10 rounded-[2rem] p-10">
+        <div className="bg-white dark:bg-white shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:bg-white/5 dark:shadow-none backdrop-blur-xl border border-black/10 dark:border-black/10 dark:border-white/10 rounded-[2rem] p-10">
           <div className="flex items-center space-x-4 mb-8">
             <div className="p-3 bg-primary/10 rounded-xl text-primary"><Grid size={24} /></div>
             <h3 className="font-display text-2xl font-bold text-black dark:text-white">Stage Works Gallery</h3>
@@ -359,9 +359,9 @@ export default function ManageStages() {
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
             {gallery.map((item, index) => (
-              <div key={index} className="relative group aspect-[4/5] rounded-xl overflow-hidden border border-white/5">
+              <div key={index} className="relative group aspect-[4/5] rounded-xl overflow-hidden border border-black/5 dark:border-white/5">
                 <img src={item.url} className="w-full h-full object-cover" />
-                <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-all flex flex-col items-center justify-center p-4">
+                <div className="absolute inset-0 bg-black/10 dark:bg-black/60 opacity-0 group-hover:opacity-100 transition-all flex flex-col items-center justify-center p-4">
                   <input
                     type="text"
                     value={item.title}
@@ -370,7 +370,7 @@ export default function ManageStages() {
                       newGallery[index].title = e.target.value;
                       setGallery(newGallery);
                     }}
-                    className="w-full bg-black/40 border border-white/20 rounded-md text-[8px] p-2 text-white outline-none mb-2 text-center"
+                    className="w-full bg-transparent dark:bg-black/40 border border-black/20 dark:border-white/20 rounded-md text-[8px] p-2 text-black dark:text-white outline-none mb-2 text-center"
                   />
                   <button
                     onClick={() => setGallery(gallery.filter((_, i) => i !== index))}
@@ -382,10 +382,10 @@ export default function ManageStages() {
               </div>
             ))}
             
-            <div {...getGalleryProps()} className="border-2 border-dashed border-white/10 rounded-xl flex flex-col items-center justify-center cursor-pointer hover:border-primary transition-all aspect-[4/5]">
+            <div {...getGalleryProps()} className="border-2 border-dashed border-black/10 dark:border-white/10 rounded-xl flex flex-col items-center justify-center cursor-pointer hover:border-primary transition-all aspect-[4/5]">
               <input {...getGalleryInput()} />
-              <Plus size={32} className="text-white/20" />
-              <p className="text-white/20 text-[8px] uppercase tracking-widest mt-2">Add Works</p>
+              <Plus size={32} className="text-black/30 dark:text-white/20" />
+              <p className="text-black/30 dark:text-white/20 text-[8px] uppercase tracking-widest mt-2">Add Works</p>
             </div>
           </div>
         </div>

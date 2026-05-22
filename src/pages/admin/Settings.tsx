@@ -96,18 +96,18 @@ export default function Settings() {
     <div className="max-w-3xl mx-auto space-y-10 animate-in fade-in slide-in-from-bottom-4">
       <div>
         <h2 className="font-display text-4xl font-bold text-black dark:text-white italic">Global <span className="text-primary">Directives</span></h2>
-        <p className="font-body text-[10px] uppercase tracking-[0.4em] text-black/90 dark:text-white/40 mt-2">Adjust the master parameters of your digital presence</p>
+        <p className="font-body text-[10px] uppercase tracking-[0.4em] text-black/90 dark:text-black/50 dark:text-white/40 mt-2">Adjust the master parameters of your digital presence</p>
       </div>
       
-      <form onSubmit={handleSave} className="bg-white shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:bg-white/5 dark:shadow-none backdrop-blur-xl border border-black/10 dark:border-white/10 p-12 rounded-[2rem] space-y-10 shadow-3xl">
+      <form onSubmit={handleSave} className="bg-white shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:bg-white/5 dark:shadow-none backdrop-blur-xl border border-black/10 dark:border-black/10 dark:border-white/10 p-12 rounded-[2rem] space-y-10 shadow-3xl">
         <div className="space-y-10">
-          <div className="flex items-center space-x-4 border-b border-black/5 dark:border-white/5 pb-8">
+          <div className="flex items-center space-x-4 border-b border-black/5 dark:border-black/5 dark:border-white/5 pb-8">
             <div className="p-3 bg-primary/10 rounded-2xl">
               <Globe className="text-primary" size={24} />
             </div>
             <div>
               <h3 className="font-display text-xl font-bold text-black dark:text-white uppercase tracking-tight">WhatsApp Linkage</h3>
-              <p className="font-body text-[10px] uppercase tracking-widest text-black/90 dark:text-white/20">Real-time client synchronization</p>
+              <p className="font-body text-[10px] uppercase tracking-widest text-black/90 dark:text-black/30 dark:text-white/20">Real-time client synchronization</p>
             </div>
           </div>
           
@@ -118,11 +118,11 @@ export default function Settings() {
                 <button 
                   type="button"
                   onClick={() => setShowCountryModal(true)}
-                  className="w-full flex items-center justify-between bg-transparent dark:bg-black/40 border border-black/10 dark:border-white/10 rounded-xl p-4 text-black dark:text-white hover:border-primary/50 transition-all group"
+                  className="w-full flex items-center justify-between bg-transparent dark:bg-black/40 border border-black/10 dark:border-black/10 dark:border-white/10 rounded-xl p-4 text-black dark:text-white hover:border-primary/50 transition-all group"
                 >
                   <span className="flex items-center font-body text-sm">
                     <span className="mr-3 scale-125">{countries.find(c => c.code === settings.whatsappCountryCode)?.flag || '🌐'}</span>
-                    <span className="text-black/90 dark:text-white/40 font-black">+{settings.whatsappCountryCode}</span>
+                    <span className="text-black/90 dark:text-black/50 dark:text-white/40 font-black">+{settings.whatsappCountryCode}</span>
                   </span>
                   <Edit2 size={14} className="text-primary/40 group-hover:text-primary transition-colors" />
                 </button>
@@ -134,7 +134,7 @@ export default function Settings() {
                   value={settings.whatsappNumber} 
                   onChange={e => {setSettings({...settings, whatsappNumber: e.target.value}); setError('')}}
                   placeholder="e.g. 501234567" 
-                  className={`w-full bg-transparent dark:bg-black/40 border ${error ? 'border-red-500' : 'border-black/10 dark:border-white/10'} rounded-xl p-4 text-black dark:text-white focus:border-primary/50 transition-all outline-none font-body text-sm font-medium tracking-widest`} 
+                  className={`w-full bg-transparent dark:bg-black/40 border ${error ? 'border-red-500' : 'border-black/10 dark:border-black/10 dark:border-white/10'} rounded-xl p-4 text-black dark:text-white focus:border-primary/50 transition-all outline-none font-body text-sm font-medium tracking-widest`} 
                 />
                 {error && <p className="text-red-500 text-[9px] uppercase tracking-widest mt-2 ml-1">{error}</p>}
               </div>
@@ -146,17 +146,17 @@ export default function Settings() {
                 rows={5}
                 value={settings.whatsappMessageTemplate} 
                 onChange={e => setSettings({...settings, whatsappMessageTemplate: e.target.value})}
-                className="w-full bg-transparent dark:bg-black/40 border border-black/10 dark:border-white/10 rounded-2xl p-6 text-black dark:text-white resize-none focus:border-primary/50 outline-none transition-all font-body text-sm leading-relaxed italic" 
+                className="w-full bg-transparent dark:bg-black/40 border border-black/10 dark:border-black/10 dark:border-white/10 rounded-2xl p-6 text-black dark:text-white resize-none focus:border-primary/50 outline-none transition-all font-body text-sm leading-relaxed italic" 
                 placeholder="Enter bridge message..."
               />
-              <p className="font-body text-[9px] text-black/90 dark:text-white/20 mt-3 italic uppercase tracking-[0.2em] px-1">Tip: This dialogue is presented to the client upon initiation.</p>
+              <p className="font-body text-[9px] text-black/90 dark:text-black/30 dark:text-white/20 mt-3 italic uppercase tracking-[0.2em] px-1">Tip: This dialogue is presented to the client upon initiation.</p>
             </div>
           </div>
         </div>
 
 
 
-        <div className="pt-8 border-t border-black/5 dark:border-white/5 flex justify-end">
+        <div className="pt-8 border-t border-black/5 dark:border-black/5 dark:border-white/5 flex justify-end">
           <button 
             type="submit" 
             disabled={saving}
@@ -183,27 +183,27 @@ export default function Settings() {
               initial={{ scale: 0.9, opacity: 0, y: 20 }}
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={{ scale: 0.9, opacity: 0, y: 20 }}
-              className="relative w-full max-w-md bg-background border border-black/10 dark:border-white/10 rounded-[2rem] shadow-3xl flex flex-col max-h-[80vh] overflow-hidden"
+              className="relative w-full max-w-md bg-background border border-black/10 dark:border-black/10 dark:border-white/10 rounded-[2rem] shadow-3xl flex flex-col max-h-[80vh] overflow-hidden"
             >
-              <div className="p-8 border-b border-black/5 dark:border-white/5 flex items-center justify-between">
+              <div className="p-8 border-b border-black/5 dark:border-black/5 dark:border-white/5 flex items-center justify-between">
                 <div>
                   <h3 className="font-display text-2xl font-bold text-black dark:text-white italic">Select <span className="text-primary italic">Origin</span></h3>
-                  <p className="font-body text-[9px] uppercase tracking-widest text-black/90 dark:text-white/20">Choose country code</p>
+                  <p className="font-body text-[9px] uppercase tracking-widest text-black/90 dark:text-black/30 dark:text-white/20">Choose country code</p>
                 </div>
-                <button onClick={() => setShowCountryModal(false)} className="p-3 bg-white shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:bg-white/5 dark:shadow-none text-black/90 dark:text-white/40 hover:text-black dark:text-white rounded-xl transition-all">
+                <button onClick={() => setShowCountryModal(false)} className="p-3 bg-white shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:bg-white/5 dark:shadow-none text-black/90 dark:text-black/50 dark:text-white/40 hover:text-black dark:text-white rounded-xl transition-all">
                   <X size={18} />
                 </button>
               </div>
               
               <div className="px-8 py-6 bg-white/[0.01]">
                 <div className="relative">
-                  <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-black/90 dark:text-white/20" size={16} />
+                  <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-black/90 dark:text-black/30 dark:text-white/20" size={16} />
                   <input 
                     type="text" 
                     placeholder="Search regional identifiers..."
                     value={searchTerm}
                     onChange={e => setSearchTerm(e.target.value)}
-                    className="w-full bg-transparent dark:bg-black/40 border border-black/10 dark:border-white/10 rounded-xl py-4 pl-12 pr-6 text-[11px] uppercase tracking-widest font-black text-black dark:text-white focus:border-primary/50 outline-none"
+                    className="w-full bg-transparent dark:bg-black/40 border border-black/10 dark:border-black/10 dark:border-white/10 rounded-xl py-4 pl-12 pr-6 text-[11px] uppercase tracking-widest font-black text-black dark:text-white focus:border-primary/50 outline-none"
                     autoFocus
                   />
                 </div>
@@ -233,7 +233,7 @@ export default function Settings() {
                   </button>
                 ))}
                 {filteredCountries.length === 0 && (
-                  <div className="text-center py-20 text-black/90 dark:text-white/20 font-body text-[9px] uppercase tracking-[0.4em] italic">
+                  <div className="text-center py-20 text-black/90 dark:text-black/30 dark:text-white/20 font-body text-[9px] uppercase tracking-[0.4em] italic">
                     Origin not identified
                   </div>
                 )}

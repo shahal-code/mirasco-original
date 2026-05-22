@@ -103,7 +103,7 @@ export default function ManageProduction() {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div>
           <h2 className="font-display text-4xl font-bold text-black dark:text-white">Technical Section <span className="text-primary italic">Customization</span></h2>
-          <p className="text-black/90 dark:text-white/40 font-body text-[10px] uppercase tracking-[0.4em] mt-2">Manage your Light, Fireworks, and SFX content</p>
+          <p className="text-black/90 dark:text-black/50 dark:text-white/40 font-body text-[10px] uppercase tracking-[0.4em] mt-2">Manage your Light, Fireworks, and SFX content</p>
         </div>
         <button
           onClick={handleSaveAll}
@@ -117,7 +117,7 @@ export default function ManageProduction() {
 
       <div className="grid grid-cols-1 gap-10">
         {/* Main Content */}
-        <div className="bg-white dark:bg-white/5 backdrop-blur-xl border border-black/10 dark:border-white/10 rounded-[2rem] p-10">
+        <div className="bg-white dark:bg-white shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:bg-white/5 dark:shadow-none backdrop-blur-xl border border-black/10 dark:border-black/10 dark:border-white/10 rounded-[2rem] p-10">
           <div className="flex items-center space-x-4 mb-8">
             <div className="p-3 bg-primary/10 rounded-xl text-primary">
               <Info size={24} />
@@ -132,7 +132,7 @@ export default function ManageProduction() {
                 type="text"
                 value={headline}
                 onChange={(e) => setHeadline(e.target.value)}
-                className="w-full bg-transparent dark:bg-black/40 border border-black/10 dark:border-white/10 rounded-2xl p-6 text-black dark:text-white outline-none font-display text-2xl italic"
+                className="w-full bg-transparent dark:bg-black/40 border border-black/10 dark:border-black/10 dark:border-white/10 rounded-2xl p-6 text-black dark:text-white outline-none font-display text-2xl italic"
                 placeholder="The Art of Light & Fireworks"
               />
             </div>
@@ -141,7 +141,7 @@ export default function ManageProduction() {
               <textarea
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
-                className="w-full bg-transparent dark:bg-black/40 border border-black/10 dark:border-white/10 rounded-2xl p-6 text-black dark:text-white outline-none font-body text-sm"
+                className="w-full bg-transparent dark:bg-black/40 border border-black/10 dark:border-black/10 dark:border-white/10 rounded-2xl p-6 text-black dark:text-white outline-none font-body text-sm"
                 rows={3}
               />
             </div>
@@ -149,7 +149,7 @@ export default function ManageProduction() {
         </div>
 
         {/* Image/Video Upload */}
-        <div className="bg-white dark:bg-white/5 backdrop-blur-xl border border-black/10 dark:border-white/10 rounded-[2rem] p-10">
+        <div className="bg-white dark:bg-white shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:bg-white/5 dark:shadow-none backdrop-blur-xl border border-black/10 dark:border-black/10 dark:border-white/10 rounded-[2rem] p-10">
           <div className="flex items-center space-x-4 mb-8">
             <div className="p-3 bg-primary/10 rounded-xl text-primary">
               <ImageIcon size={24} />
@@ -160,7 +160,7 @@ export default function ManageProduction() {
           <div
             {...getRootProps()}
             className={`border-2 border-dashed rounded-2xl p-8 text-center cursor-pointer transition-all ${
-              isDragActive ? 'border-primary bg-primary/10' : 'border-black/10 dark:border-white/10'
+              isDragActive ? 'border-primary bg-primary/10' : 'border-black/10 dark:border-black/10 dark:border-white/10'
             }`}
           >
             <input {...getInputProps()} />
@@ -172,21 +172,21 @@ export default function ManageProduction() {
                   <img src={mainImage} alt="Preview" className="w-full aspect-[4/5] object-cover rounded-xl shadow-2xl" />
                 )}
                 <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-all rounded-xl">
-                  <p className="text-white text-xs font-bold uppercase tracking-widest">Change Media</p>
+                  <p className="text-black dark:text-white text-xs font-bold uppercase tracking-widest">Change Media</p>
                 </div>
               </div>
             ) : (
               <div className="py-12 flex flex-col items-center">
-                <UploadCloud size={40} className="text-white/20 mb-4" />
-                <p className="text-white/40 text-xs uppercase tracking-widest">Upload Masterpiece (Image or Video)</p>
-                <p className="text-white/20 text-[8px] uppercase tracking-widest mt-2">MP4, MOV, WEBM or JPG, PNG</p>
+                <UploadCloud size={40} className="text-black/30 dark:text-white/20 mb-4" />
+                <p className="text-black/50 dark:text-white/40 text-xs uppercase tracking-widest">Upload Masterpiece (Image or Video)</p>
+                <p className="text-black/30 dark:text-white/20 text-[8px] uppercase tracking-widest mt-2">MP4, MOV, WEBM or JPG, PNG</p>
               </div>
             )}
           </div>
         </div>
 
         {/* 4 Feature Pillars */}
-        <div className="bg-white dark:bg-white/5 backdrop-blur-xl border border-black/10 dark:border-white/10 rounded-[2rem] p-10">
+        <div className="bg-white dark:bg-white shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:bg-white/5 dark:shadow-none backdrop-blur-xl border border-black/10 dark:border-black/10 dark:border-white/10 rounded-[2rem] p-10">
           <div className="flex items-center space-x-4 mb-8">
             <div className="p-3 bg-primary/10 rounded-xl text-primary">
               <Zap size={24} />
@@ -196,12 +196,12 @@ export default function ManageProduction() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {features.map((feature, i) => (
-              <div key={i} className="p-8 bg-black/20 border border-white/5 rounded-2xl space-y-6">
+              <div key={i} className="p-8 bg-transparent dark:bg-black/20 border border-black/5 dark:border-white/5 rounded-2xl space-y-6">
                 <div className="flex items-center gap-4">
                   <div className="p-3 bg-primary/20 rounded-xl text-primary">
                     {i === 0 ? <Flame size={20} /> : i === 1 ? <Zap size={20} /> : i === 2 ? <Sparkles size={20} /> : <Mic2 size={20} />}
                   </div>
-                  <span className="font-body text-[10px] uppercase tracking-widest text-white/40 font-black">Pillar {i + 1}</span>
+                  <span className="font-body text-[10px] uppercase tracking-widest text-black/50 dark:text-white/40 font-black">Pillar {i + 1}</span>
                 </div>
                 <div className="space-y-4">
                   <input
@@ -212,7 +212,7 @@ export default function ManageProduction() {
                       newFeatures[i].title = e.target.value;
                       setFeatures(newFeatures);
                     }}
-                    className="w-full bg-transparent border-b border-white/10 pb-2 text-white font-display text-xl italic outline-none"
+                    className="w-full bg-transparent border-b border-black/10 dark:border-white/10 pb-2 text-black dark:text-white font-display text-xl italic outline-none"
                     placeholder="Title"
                   />
                   <textarea
@@ -222,7 +222,7 @@ export default function ManageProduction() {
                       newFeatures[i].description = e.target.value;
                       setFeatures(newFeatures);
                     }}
-                    className="w-full bg-transparent text-white/60 font-body text-xs leading-relaxed outline-none"
+                    className="w-full bg-transparent text-black/70 dark:text-white/60 font-body text-xs leading-relaxed outline-none"
                     rows={3}
                     placeholder="Description..."
                   />

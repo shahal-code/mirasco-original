@@ -63,7 +63,7 @@ export default function Security() {
         </div>
         <div>
           <h2 className="font-display text-5xl font-bold text-black dark:text-white italic">Security <span className="text-primary italic">Matrix</span></h2>
-          <p className="font-body text-[10px] uppercase tracking-[0.5em] text-black/90 dark:text-white/40 mt-3">Advanced administrative credential oversight</p>
+          <p className="font-body text-[10px] uppercase tracking-[0.5em] text-black/90 dark:text-black/50 dark:text-white/40 mt-3">Advanced administrative credential oversight</p>
         </div>
       </div>
 
@@ -72,9 +72,9 @@ export default function Security() {
         <motion.div 
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
-          className="bg-white shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:bg-white/5 dark:shadow-none backdrop-blur-xl border border-black/10 dark:border-white/10 p-10 rounded-[2.5rem] space-y-8 shadow-2xl"
+          className="bg-white shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:bg-white/5 dark:shadow-none backdrop-blur-xl border border-black/10 dark:border-black/10 dark:border-white/10 p-10 rounded-[2.5rem] space-y-8 shadow-2xl"
         >
-          <div className="flex items-center space-x-4 border-b border-black/5 dark:border-white/5 pb-6">
+          <div className="flex items-center space-x-4 border-b border-black/5 dark:border-black/5 dark:border-white/5 pb-6">
              <div className="p-2 bg-white shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:bg-white/5 dark:shadow-none rounded-xl"><Mail className="text-primary/60" size={20} /></div>
              <h3 className="font-display text-lg font-bold text-black dark:text-white uppercase tracking-tight">Identity Update</h3>
           </div>
@@ -86,7 +86,7 @@ export default function Security() {
                 type="password" 
                 value={emailForm.currentPassword}
                 onChange={(e) => setEmailForm({...emailForm, currentPassword: e.target.value})}
-                className="w-full bg-transparent dark:bg-black/40 border border-black/10 dark:border-white/10 rounded-xl p-4 text-black dark:text-white focus:border-primary/50 outline-none transition-all font-body text-sm"
+                className="w-full bg-transparent dark:bg-black/40 border border-black/10 dark:border-black/10 dark:border-white/10 rounded-xl p-4 text-black dark:text-white focus:border-primary/50 outline-none transition-all font-body text-sm"
                 placeholder="Verify current key..."
               />
             </div>
@@ -96,7 +96,7 @@ export default function Security() {
                 type="email" 
                 value={emailForm.newEmail}
                 onChange={(e) => setEmailForm({...emailForm, newEmail: e.target.value})}
-                className="w-full bg-transparent dark:bg-black/40 border border-black/10 dark:border-white/10 rounded-xl p-4 text-black dark:text-white focus:border-primary/50 outline-none transition-all font-body text-sm"
+                className="w-full bg-transparent dark:bg-black/40 border border-black/10 dark:border-black/10 dark:border-white/10 rounded-xl p-4 text-black dark:text-white focus:border-primary/50 outline-none transition-all font-body text-sm"
                 placeholder="Enter new administrator email..."
               />
             </div>
@@ -114,9 +114,9 @@ export default function Security() {
         <motion.div 
           initial={{ opacity: 0, x: 20 }}
           animate={{ opacity: 1, x: 0 }}
-          className="bg-white shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:bg-white/5 dark:shadow-none backdrop-blur-xl border border-black/10 dark:border-white/10 p-10 rounded-[2.5rem] space-y-8 shadow-2xl"
+          className="bg-white shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:bg-white/5 dark:shadow-none backdrop-blur-xl border border-black/10 dark:border-black/10 dark:border-white/10 p-10 rounded-[2.5rem] space-y-8 shadow-2xl"
         >
-          <div className="flex items-center space-x-4 border-b border-black/5 dark:border-white/5 pb-6">
+          <div className="flex items-center space-x-4 border-b border-black/5 dark:border-black/5 dark:border-white/5 pb-6">
              <div className="p-2 bg-white shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:bg-white/5 dark:shadow-none rounded-xl"><Lock className="text-primary/60" size={20} /></div>
              <h3 className="font-display text-lg font-bold text-black dark:text-white uppercase tracking-tight">Secure Key Update</h3>
           </div>
@@ -128,18 +128,18 @@ export default function Security() {
                 type="password" 
                 value={passForm.currentPassword}
                 onChange={(e) => setPassForm({...passForm, currentPassword: e.target.value})}
-                className="w-full bg-transparent dark:bg-black/40 border border-black/10 dark:border-white/10 rounded-xl p-4 text-black dark:text-white focus:border-primary/50 outline-none transition-all font-body text-sm"
+                className="w-full bg-transparent dark:bg-black/40 border border-black/10 dark:border-black/10 dark:border-white/10 rounded-xl p-4 text-black dark:text-white focus:border-primary/50 outline-none transition-all font-body text-sm"
                 placeholder="Current key..."
               />
             </div>
-            <div className="space-y-4 pt-2 border-t border-black/5 dark:border-white/5">
+            <div className="space-y-4 pt-2 border-t border-black/5 dark:border-black/5 dark:border-white/5">
               <div className="space-y-2">
                 <label className="text-[9px] uppercase tracking-widest text-[#D4af37] font-black ml-1">New Password</label>
                 <input 
                   type="password" 
                   value={passForm.newPassword}
                   onChange={(e) => setPassForm({...passForm, newPassword: e.target.value})}
-                  className="w-full bg-transparent dark:bg-black/40 border border-black/10 dark:border-white/10 rounded-xl p-4 text-black dark:text-white focus:border-primary/50 outline-none transition-all font-body text-sm"
+                  className="w-full bg-transparent dark:bg-black/40 border border-black/10 dark:border-black/10 dark:border-white/10 rounded-xl p-4 text-black dark:text-white focus:border-primary/50 outline-none transition-all font-body text-sm"
                   placeholder="Master key..."
                 />
               </div>
@@ -149,7 +149,7 @@ export default function Security() {
                   type="password" 
                   value={passForm.confirmPassword}
                   onChange={(e) => setPassForm({...passForm, confirmPassword: e.target.value})}
-                  className="w-full bg-transparent dark:bg-black/40 border border-black/10 dark:border-white/10 rounded-xl p-4 text-black dark:text-white focus:border-primary/50 outline-none transition-all font-body text-sm"
+                  className="w-full bg-transparent dark:bg-black/40 border border-black/10 dark:border-black/10 dark:border-white/10 rounded-xl p-4 text-black dark:text-white focus:border-primary/50 outline-none transition-all font-body text-sm"
                   placeholder="Repeat master key..."
                 />
               </div>
@@ -166,7 +166,7 @@ export default function Security() {
       </div>
 
       <div className="text-center">
-         <p className="font-body text-[8px] uppercase tracking-[0.5em] text-black/90 dark:text-white/20 italic">Manual system override required for further lifecycle adjustments</p>
+         <p className="font-body text-[8px] uppercase tracking-[0.5em] text-black/90 dark:text-black/30 dark:text-white/20 italic">Manual system override required for further lifecycle adjustments</p>
       </div>
     </div>
   );
