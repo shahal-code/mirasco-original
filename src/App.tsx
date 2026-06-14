@@ -10,7 +10,6 @@ import Sound from "./pages/Sound";
 import Lights from "./pages/Lights";
 import Contact from "./pages/Contact";
 import ProductionDetails from "./pages/ProductionDetails";
-import Maintenance from "./pages/Maintenance";
 import BookingPage from "./pages/BookingPage";
 import NotFound from "./pages/NotFound.tsx";
 import ScrollToTop from "./components/ScrollToTop";
@@ -51,8 +50,8 @@ const App = () => (
         <BrowserRouter>
           <ScrollToTop />
           <Routes>
-            <Route path="/" element={isAdminSubdomain ? <Navigate to="/admin/login" replace /> : <Maintenance />} />
-            <Route path="/home" element={<Maintenance />} />
+            <Route path="/" element={isAdminSubdomain ? <Navigate to="/admin/login" replace /> : <Index />} />
+            <Route path="/home" element={<Index />} />
             <Route path="/main" element={<Index />} />
             <Route path="/about" element={<About />} />
             <Route path="/stages" element={<Stages />} />
